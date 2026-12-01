@@ -159,7 +159,8 @@ jobs:
 
   # Merges the group reports into one Allure report and publishes everything to the gh-pages branch (GitHub Pages).
   # It replaces ONLY allure/, extent/, run-info.txt and index.html there; card-checks.yml publishes card-checks/ and index.html.
-  # Pull requests build the merged Allure report (downloadable below) but publish nothing.
+  # Only runs on master that are not pull requests publish. Pull requests and manual runs on other branches build the merged
+  # Allure report (downloadable below, artifact allure-report-merged) but publish nothing.
   publish:
     needs: test
     # Still runs when a group failed; skipped only when the tests never ran (for example a compile error in check).
@@ -223,10 +224,10 @@ jobs:
         shell: pwsh
         run: git config --global core.longpaths true
 
-      # Not on pull requests (they publish nothing). Checked out before the Allure report is built:
+      # Only on master, not on pull requests or other branches (they publish nothing). Checked out before the Allure report is built:
       # the report published last time keeps its history on it, for the trend graphs.
       - name: Checkout gh-pages
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         uses: actions/checkout@v4
         with:
           clean: false
@@ -263,13 +264,13 @@ jobs:
           path: allure-report-single
           retention-days: 30
 
-      # ---- Publish (not on pull requests) ----
+      # ---- Publish (only on master, not on pull requests or other branches) ----
 
       # Builds this workflow's part of the site in publish-stage/ (NOT in the gh-pages checkout, which can be out of date by the
       # time we push: the Deploy step below copies these folders onto the newest gh-pages). The folders are allure/, extent/ and run-info.txt.
       # Each group's run folder is copied whole, untouched: its ExtentReport.html uses ../logs and ../screenshots relative links.
       - name: Assemble published site
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path publish-stage/extent | Out-Null
@@ -287,7 +288,7 @@ jobs:
           Copy-Item "$env:WORKDIR/src/main/resources/data/enabledTests.json" publish-stage/enabledTests.json
 
       - name: Deploy
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         shell: bash
         working-directory: gh-pages
         env:
@@ -332,7 +333,7 @@ jobs:
       # The per-group artifacts only exist to feed this job; the published site holds the reports. If any step above
       # failed, this step is skipped and they stay, so the job can be re-run without re-running the tests.
       - name: Delete the per-group artifacts
-        if: ${{ success() && github.event_name != 'pull_request' }}
+        if: ${{ success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         continue-on-error: true   # cleanup only: a failure here must not fail the run
         shell: bash
         env:
@@ -348,6 +349,11 @@ jobs:
         shell: bash
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BRANCH: ${{ github.ref_name }}
+          JOB_STATUS: ${{ job.status }}
         run: |
           runUrl="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           status="${{ needs.test.result }}"
@@ -363,14 +369,18 @@ jobs:
           commit_short="${GITHUB_SHA:0:7}"
           timestamp=$(TZ='Asia/Kolkata' date +"%Y-%m-%d %I:%M %p IST")
 
-          # Link to the report hub only on runs that publish (not pull requests) and only if no step above failed.
-          # Built from the repo name, so it follows a rename.
+          # Link to the report hub only on runs that publish (master, not a pull request) and only if no step above failed.
+          # Built from the repo name, so it follows a rename. Any other run publishes nothing, so the message says where the reports are.
           reportLine=""
-          if [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ job.status }}" = "success" ]; then
-            reportLine="\n [Report hub](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)"
+          if [ "$EVENT_NAME" != "pull_request" ] && [ "$REF" = "refs/heads/master" ]; then
+            if [ "$JOB_STATUS" = "success" ]; then
+              reportLine="\n [Report hub](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)"
+            fi
+          else
+            reportLine="\n Not published (not master). Download the reports from the run page, under Artifacts."
           fi
 
-          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"$status_emoji **Main suite** (${{ github.ref_name }}): tests $status\n Triggered by: ${{ github.actor }}\n Commit: \`$commit_short\`\n Completed at: $timestamp\n [View Full Run Details]($runUrl)$reportLine\"}" "$DISCORD_WEBHOOK"
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"$status_emoji **Main suite** ($BRANCH): tests $status\n Triggered by: ${{ github.actor }}\n Commit: \`$commit_short\`\n Completed at: $timestamp\n [View Full Run Details]($runUrl)$reportLine\"}" "$DISCORD_WEBHOOK"
 
       # Only when a step above failed (for example the deploy). The message above reports the test result, not this.
       - name: Notify Discord – Publish failed

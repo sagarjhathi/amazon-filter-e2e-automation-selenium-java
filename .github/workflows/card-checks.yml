@@ -4,7 +4,8 @@ name: Card checks
 # Each test gets its search terms from data/filterCoverage.json; 2 terms run at a time inside a shard.
 # Runs on a push to master, on a pull request to master (reports built and downloadable, nothing published), by hand (Actions > Card checks > Run workflow),
 # and nightly at 14:37 UTC (8:07 PM IST), about 3 hours before main-suite.yml's 17:50 UTC run.
-# Push, manual and nightly runs publish to gh-pages (the report job); pull requests do not.
+# Only runs on master that are not pull requests publish to gh-pages (the report job): push, nightly, and manual runs started on master.
+# Pull requests and manual runs on other branches build the reports and upload them as the artifact card-checks-site, but publish nothing.
 # Jobs: check (compile + unit tests) -> card-checks (one job per shard) -> report (merged Allure report + one site, published to gh-pages).
 on:
   push:
@@ -199,7 +200,7 @@ jobs:
       # The gh-pages branch holds the previously published reports; the last Allure report of the card checks (card-checks/allure)
       # keeps its history there, which is copied back so the trend graphs carry over.
       - name: Check out gh-pages
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         uses: actions/checkout@v4
         with:
           ref: gh-pages
@@ -229,7 +230,7 @@ jobs:
       # ---- Publish ----
 
       - name: Publish to gh-pages
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         shell: bash
         env:
           RUN_NUMBER: ${{ github.run_number }}
@@ -270,7 +271,7 @@ jobs:
       # The per-shard reports and Allure results only exist to feed this job; card-checks-site holds the reports.
       # If any step above failed, this step is skipped and they stay, so the job can be re-run without re-running the checks.
       - name: Delete the per-shard artifacts
-        if: ${{ success() }}
+        if: ${{ success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}   # a run that publishes nothing keeps its per-shard artifacts
         continue-on-error: true   # cleanup only: a failure here must not fail the run
         env:
           GH_TOKEN: ${{ github.token }}

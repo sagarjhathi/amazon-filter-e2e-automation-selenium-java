@@ -93,7 +93,7 @@ This framework is built using a rich, modern, and production oriented technology
 - **Parallel test sharding** using a matrix build: tests are split into three meaningfully named TestNG groups, each running on its own runner.
 - **CI aware configuration toggling** that adjusts execution scale based on the trigger source.
 - **Artifact storage** for preserving logs, screenshots, and Allure results.
-- **GitHub Pages deployment** of one landing page with two sections (Main suite and Card checks). Each links its merged Allure report (with trend history) and its Extent reports (one per CI group / per search term). Each workflow publishes only its own folders: `allure/`, `extent/` for the Main suite; `card-checks/` for the card checks.
+- **GitHub Pages deployment** of one landing page with two sections (Main suite and Card checks). Each links its merged Allure report (with trend history) and its Extent reports (one per CI group / per search term). Each workflow publishes only its own folders: `allure/`, `extent/` for the Main suite; `card-checks/` for the card checks. Only runs on `master` publish (a push, the nightly run, or a manual run started on `master`). Pull requests and manual runs on other branches publish nothing; their reports stay downloadable under Artifacts on the run page (the merged Allure report, and for the Main suite the per-group Extent reports, which are then not deleted).
 - **Downloadable merged Allure report**: each run also uploads it as a single HTML file (artifact `allure-report-merged`, kept 30 days) that opens without a server.
 
 ## Team Communication and Alerting
@@ -101,7 +101,7 @@ This framework is built using a rich, modern, and production oriented technology
   - A start alert per shard
   - An alert when the compile or unit-test check fails (so no browser test ran)
   - A completion message with a status mark, the trigger, the commit and a link to the run
-  - A link to the report hub on runs that publish
+  - A link to the report hub on runs that publish (master, not a pull request); any other run gets the line "Not published (not master). Download the reports from the run page, under Artifacts." instead
   - An alert when publishing the reports fails
 
 ## Code Quality and Maintainability
@@ -131,7 +131,7 @@ The framework reads from a central properties file to decide how extensively the
 The CI pipeline identifies whether the run originated from a code push or from the nightly CRON job. Based on this, the framework automatically adjusts configuration values. Push based runs stay fast while nightly runs are thorough. This removes manual toggling and keeps the pipeline efficient.
 
 ## Real Time Discord Notifications
-Whenever a shard of the main suite starts, a message is sent to Discord with the shard name, the triggering user, the branch, the start time and a link to the run. When the run finishes, a completion message shows the status, the trigger, the commit, the completion time, a link to the run and, on runs that publish, a link to the report hub on GitHub Pages. If the check job fails, or the publish step fails, there is a message for that too. The notification steps never fail a job: a missing webhook secret (a pull request from a fork) or an unreachable webhook is ignored. The card checks workflow sends no Discord messages.
+Whenever a shard of the main suite starts, a message is sent to Discord with the shard name, the triggering user, the branch, the start time and a link to the run. When the run finishes, a completion message shows the status, the trigger, the commit, the completion time, a link to the run and, on runs that publish (master, not a pull request), a link to the report hub on GitHub Pages; a run that does not publish says "Not published (not master). Download the reports from the run page, under Artifacts." instead. If the check job fails, or the publish step fails, there is a message for that too. The notification steps never fail a job: a missing webhook secret (a pull request from a fork) or an unreachable webhook is ignored. The card checks workflow sends no Discord messages.
 
 ## Parallel CI Shards
 Tests are tagged with TestNG groups (`BatteryProcessorStorage`, `BrandsScreenSizeTypeCamEtc`, `DeliveryPriceOs`). CI runs one job per group in parallel, so the full suite finishes in roughly the time of its slowest shard instead of the sum of all tests. Group names describe what is being tested, so anyone can also run a single group locally.
@@ -228,7 +228,7 @@ Card checks   CardFilterChecks     10        50     CardFilterChecks.xml (+ -Dgr
 Unit tests    3 classes            -         41     UnitTests.xml                       check job of both workflows
 ```
 
-The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Both workflows share that one site:
+The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Only a run on `master` that is not a pull request publishes; a pull request or a manual run on another branch builds the same reports and uploads them as artifacts (`allure-report-merged` for the Main suite, `card-checks-site` for the card checks) without touching the site. Both workflows share that one site:
 
 ```text
 gh-pages
@@ -264,7 +264,8 @@ Completion
    Status mark and test result of the shards
    Branch, triggered by, commit, completion time
    Link to the run
-   Link to the report hub (only on runs that publish and when no step failed)
+   Link to the report hub (only on runs that publish, i.e. master and not a pull request, and when no step failed);
+   other runs: "Not published (not master). Download the reports from the run page, under Artifacts."
 
 Publish failed (only if a publish step fails)
    Branch, time, link to the run
