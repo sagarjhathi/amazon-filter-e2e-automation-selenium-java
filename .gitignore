@@ -37,3 +37,9 @@ eclipse-workspace/Intro/collected/
 # Claude Code setup: skills, agents, settings and personal notes stay on the owner machine (CLAUDE.md is tracked)
 .claude/
 CLAUDE.local.md
+
+# Secrets: never track these
+.env
+.env.*
+*.pem
+*.key
