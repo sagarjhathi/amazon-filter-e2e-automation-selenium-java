@@ -1,0 +1,463 @@
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - WebDriverManager: chromedriver setup OK
+11:52:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - ChromeDriver initialized successfully for thread: 35
+11:52:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] TEST: Speaker: Brands filter, checked on the cards
+11:52:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] ==================== RULE: Speaker Brands: every option is applied; the brand, or a known alias of it, is a whole word of the card's title; at least 90% of the cards must fit ====================
+11:52:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Opening amazon Landing page
+11:52:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeFindElement method
+11:52:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //a[@id='nav-logo-sprites']]
+11:52:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 190 ms
+11:52:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Giving input within the search bar
+11:52:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicking on the submit in the search bar
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 31 ms
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] SEARCH 'Speaker' -> https://www.amazon.in/s?k=Speaker&ref=nb_sb_noss
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within filterCheckUnderList method
+11:52:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Found the Filter within the filter check List
+11:52:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Brands' options on the page: [JBL | boAt | Bose | Sony | ZEBRONICS | Portronics | PHILIPS | Tribit | Logitech | YAMAHA | Creative | Edifier | Klipsch | Sonos | Ahuja | Polk Audio | Bang & Olufsen | Samsung | Intex | Carvaan | OBAGE | Honeywell | PIONEER | Bowers & Wilkins | Mackie | Altec Lansing | Skullcandy | Focal | KEF | GOVO | Studiomaster | Elac | EarFun | Toreto | TRONICA | Clarion | FRONTECH | Sonodyne | Redragon | iGear]
+11:52:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] FILTER 'Brands': checking 40 of 40 option(s)
+11:52:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'JBL' (1 of 40)
+11:52:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 53 ms
+11:52:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'JBL' applied after 1354 ms
+11:52:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:52:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'JBL': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:52:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:52:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 60 ms
+11:52:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'JBL' cleared
+11:52:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'boAt' (2 of 40)
+11:52:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 58 ms
+11:52:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'boAt' applied after 1295 ms
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'boAt': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 54 ms
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'boAt' cleared
+11:52:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Bose' (3 of 40)
+11:52:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 56 ms
+11:52:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bose' applied after 1266 ms
+11:52:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:52:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bose': 16 card(s): 16 with a price, 16 with a rating, 0 with a printed discount, 15 with a delivery line, 0 with no main offer
+11:52:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:52:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 60 ms
+11:52:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bose' cleared
+11:52:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Sony' (4 of 40)
+11:52:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 63 ms
+11:52:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sony' applied after 1473 ms
+11:52:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:52:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sony': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:52:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:52:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:52:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sony' cleared
+11:52:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'ZEBRONICS' (5 of 40)
+11:52:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 52 ms
+11:52:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'ZEBRONICS' applied after 1288 ms
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'ZEBRONICS': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'ZEBRONICS' cleared
+11:52:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Portronics' (6 of 40)
+11:52:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 50 ms
+11:52:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Portronics' applied after 1260 ms
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Portronics': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 76 ms
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Portronics' cleared
+11:53:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'PHILIPS' (7 of 40)
+11:53:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 49 ms
+11:53:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PHILIPS' applied after 1740 ms
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PHILIPS': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 56 ms
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PHILIPS' cleared
+11:53:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Tribit' (8 of 40)
+11:53:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 53 ms
+11:53:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Tribit' applied after 1296 ms
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 13 card(s) on screen
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Tribit': 13 card(s): 13 with a price, 13 with a rating, 13 with a printed discount, 13 with a delivery line, 0 with no main offer
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 48 ms
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Tribit' cleared
+11:53:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Logitech' (9 of 40)
+11:53:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 68 ms
+11:53:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Logitech' applied after 1334 ms
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 11 card(s) on screen
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Logitech': 11 card(s): 10 with a price, 10 with a rating, 10 with a printed discount, 11 with a delivery line, 0 with no main offer
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 64 ms
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Logitech' cleared
+11:53:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'YAMAHA' (10 of 40)
+11:53:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 64 ms
+11:53:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'YAMAHA' applied after 1754 ms
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'YAMAHA': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'YAMAHA' cleared
+11:53:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Creative' (11 of 40)
+11:53:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 68 ms
+11:53:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Creative' applied after 1257 ms
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Creative': 16 card(s): 16 with a price, 16 with a rating, 12 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 71 ms
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Creative' cleared
+11:53:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Edifier' (12 of 40)
+11:53:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 55 ms
+11:53:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Edifier' applied after 1361 ms
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Edifier': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 56 ms
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Edifier' cleared
+11:53:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Klipsch' (13 of 40)
+11:53:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 53 ms
+11:53:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Klipsch' applied after 1742 ms
+11:53:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Klipsch': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 76 ms
+11:53:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Klipsch' cleared
+11:53:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Sonos' (14 of 40)
+11:53:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 57 ms
+11:53:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonos' applied after 1295 ms
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonos': 16 card(s): 16 with a price, 15 with a rating, 4 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 56 ms
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonos' cleared
+11:53:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Ahuja' (15 of 40)
+11:53:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 62 ms
+11:53:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Ahuja' applied after 1729 ms
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Ahuja': 16 card(s): 15 with a price, 16 with a rating, 13 with a printed discount, 15 with a delivery line, 0 with no main offer
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 57 ms
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Ahuja' cleared
+11:54:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Polk Audio' (16 of 40)
+11:54:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 59 ms
+11:54:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Polk Audio' applied after 1312 ms
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Polk Audio': 16 card(s): 16 with a price, 16 with a rating, 12 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 57 ms
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Polk Audio' cleared
+11:54:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Bang & Olufsen' (17 of 40)
+11:54:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 59 ms
+11:54:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bang & Olufsen' applied after 1750 ms
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bang & Olufsen': 16 card(s): 16 with a price, 16 with a rating, 6 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 62 ms
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bang & Olufsen' cleared
+11:54:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Samsung' (18 of 40)
+11:54:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 78 ms
+11:54:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Samsung' applied after 1307 ms
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Samsung': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 63 ms
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Samsung' cleared
+11:54:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Intex' (19 of 40)
+11:54:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 73 ms
+11:54:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Intex' applied after 1293 ms
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Intex': 16 card(s): 15 with a price, 15 with a rating, 15 with a printed discount, 12 with a delivery line, 0 with no main offer
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 61 ms
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Intex' cleared
+11:54:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Carvaan' (20 of 40)
+11:54:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 74 ms
+11:54:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Carvaan' applied after 1381 ms
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Carvaan': 16 card(s): 16 with a price, 16 with a rating, 13 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 85 ms
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Carvaan' cleared
+11:54:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'OBAGE' (21 of 40)
+11:54:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 78 ms
+11:54:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'OBAGE' applied after 1234 ms
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 10 card(s) on screen
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'OBAGE': 10 card(s): 10 with a price, 9 with a rating, 9 with a printed discount, 9 with a delivery line, 0 with no main offer
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 63 ms
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'OBAGE' cleared
+11:54:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Honeywell' (22 of 40)
+11:54:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 89 ms
+11:54:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Honeywell' applied after 1358 ms
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Honeywell': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 61 ms
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Honeywell' cleared
+11:54:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'PIONEER' (23 of 40)
+11:54:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:54:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PIONEER' applied after 1716 ms
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PIONEER': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 68 ms
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'PIONEER' cleared
+11:54:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Bowers & Wilkins' (24 of 40)
+11:54:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:54:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bowers & Wilkins' applied after 1701 ms
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 8 card(s) on screen
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bowers & Wilkins': 8 card(s): 8 with a price, 6 with a rating, 4 with a printed discount, 8 with a delivery line, 0 with no main offer
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 60 ms
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Bowers & Wilkins' cleared
+11:55:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Mackie' (25 of 40)
+11:55:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:55:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Mackie' applied after 1267 ms
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Mackie': 16 card(s): 16 with a price, 14 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 64 ms
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Mackie' cleared
+11:55:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Altec Lansing' (26 of 40)
+11:55:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 67 ms
+11:55:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Altec Lansing' applied after 1266 ms
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Altec Lansing': 16 card(s): 16 with a price, 15 with a rating, 5 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 66 ms
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Altec Lansing' cleared
+11:55:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Skullcandy' (27 of 40)
+11:55:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 68 ms
+11:55:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Skullcandy' applied after 1198 ms
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 2 card(s) on screen
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Skullcandy': 2 card(s): 2 with a price, 2 with a rating, 1 with a printed discount, 2 with a delivery line, 0 with no main offer
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Skullcandy' cleared
+11:55:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Focal' (28 of 40)
+11:55:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 67 ms
+11:55:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Focal' applied after 1327 ms
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Focal': 16 card(s): 16 with a price, 14 with a rating, 11 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 66 ms
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Focal' cleared
+11:55:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'KEF' (29 of 40)
+11:55:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 69 ms
+11:55:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'KEF' applied after 1732 ms
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'KEF': 16 card(s): 16 with a price, 13 with a rating, 8 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 65 ms
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'KEF' cleared
+11:55:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'GOVO' (30 of 40)
+11:55:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 69 ms
+11:55:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'GOVO' applied after 1208 ms
+11:55:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:55:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'GOVO': 16 card(s): 15 with a price, 15 with a rating, 15 with a printed discount, 14 with a delivery line, 0 with no main offer
+11:55:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 66 ms
+11:55:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'GOVO' cleared
+11:55:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Studiomaster' (31 of 40)
+11:55:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 70 ms
+11:55:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Studiomaster' applied after 1209 ms
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 4 card(s) on screen
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Studiomaster': 4 card(s): 3 with a price, 3 with a rating, 2 with a printed discount, 3 with a delivery line, 0 with no main offer
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 66 ms
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Studiomaster' cleared
+11:55:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Elac' (32 of 40)
+11:55:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 72 ms
+11:55:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Elac' applied after 1720 ms
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 11 card(s) on screen
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Elac': 11 card(s): 8 with a price, 11 with a rating, 7 with a printed discount, 8 with a delivery line, 0 with no main offer
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 71 ms
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Elac' cleared
+11:55:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'EarFun' (33 of 40)
+11:55:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 69 ms
+11:55:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'EarFun' applied after 1208 ms
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 4 card(s) on screen
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'EarFun': 4 card(s): 3 with a price, 4 with a rating, 2 with a printed discount, 2 with a delivery line, 0 with no main offer
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 71 ms
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'EarFun' cleared
+11:55:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Toreto' (34 of 40)
+11:55:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 70 ms
+11:55:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Toreto' applied after 1300 ms
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Toreto': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 76 ms
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Toreto' cleared
+11:56:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'TRONICA' (35 of 40)
+11:56:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 74 ms
+11:56:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'TRONICA' applied after 1723 ms
+11:56:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:56:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'TRONICA': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:56:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 76 ms
+11:56:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'TRONICA' cleared
+11:56:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Clarion' (36 of 40)
+11:56:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 73 ms
+11:56:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Clarion' applied after 1238 ms
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 11 card(s) on screen
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Clarion': 11 card(s): 10 with a price, 10 with a rating, 7 with a printed discount, 10 with a delivery line, 0 with no main offer
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 70 ms
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Clarion' cleared
+11:56:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'FRONTECH' (37 of 40)
+11:56:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 75 ms
+11:56:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'FRONTECH' applied after 1536 ms
+11:56:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 16 card(s) on screen
+11:56:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'FRONTECH': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 15 with a delivery line, 0 with no main offer
+11:56:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 70 ms
+11:56:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'FRONTECH' cleared
+11:56:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Sonodyne' (38 of 40)
+11:56:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 80 ms
+11:56:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonodyne' applied after 1218 ms
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 6 card(s) on screen
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonodyne': 6 card(s): 6 with a price, 2 with a rating, 6 with a printed discount, 6 with a delivery line, 0 with no main offer
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 72 ms
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Sonodyne' cleared
+11:56:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'Redragon' (39 of 40)
+11:56:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 74 ms
+11:56:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Redragon' applied after 1750 ms
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 11 card(s) on screen
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Redragon': 11 card(s): 11 with a price, 11 with a rating, 5 with a printed discount, 11 with a delivery line, 0 with no main offer
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 71 ms
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'Redragon' cleared
+11:56:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] OPTION 'iGear' (40 of 40)
+11:56:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 75 ms
+11:56:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'iGear' applied after 1719 ms
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 13 card(s) on screen
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'iGear': 13 card(s): 13 with a price, 12 with a rating, 13 with a printed discount, 13 with a delivery line, 0 with no main offer
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Within safeClick method
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Clicked the  [[ChromeDriver: chrome on windows (81d518e274ad37d170991d089458a12a)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Cleared 'Brands' (the Clear link is gone)
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] clearBlockers took 70 ms
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] 'iGear' cleared
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] DONE: 40 option(s) read, not applied: []
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Saved what was read to collected\Speaker__Brands.json
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'JBL': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'boAt': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Bose': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Sony': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'ZEBRONICS': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Portronics': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'PHILIPS': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Tribit': 13 of 13 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Logitech': 11 of 11 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'YAMAHA': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Creative': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Edifier': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Klipsch': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Sonos': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Ahuja': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Polk Audio': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Bang & Olufsen': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Samsung': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Intex': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Carvaan': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'OBAGE': 10 of 10 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Honeywell': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'PIONEER': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Bowers & Wilkins': 8 of 8 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Mackie': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Altec Lansing': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Skullcandy': 2 of 2 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Focal': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'KEF': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'GOVO': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Studiomaster': 4 of 4 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Elac': 11 of 11 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'EarFun': 4 of 4 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Toreto': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'TRONICA': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Clarion': 11 of 11 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'FRONTECH': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Sonodyne': 6 of 6 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'Redragon': 11 of 11 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] CHECK Speaker Brands 'iGear': 12 of 13 judged fit (needs at least 0.9), 0 show no value
+11:56:40 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Speaker Brands 'iGear': do not fit: Trinity Solar-Powered MP3 Player & 3-Band Radio wi
+11:56:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_11-52-15 - [brandsFilterCheckedOnTheCards_Speaker_11-52-15] Finished 'brandsFilterCheckedOnTheCards': passed in 264003 ms

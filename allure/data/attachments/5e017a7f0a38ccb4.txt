@@ -1,0 +1,207 @@
+11:49:25 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:49:25 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - WebDriverManager: chromedriver setup OK
+11:49:27 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - ChromeDriver initialized successfully for thread: 34
+11:49:30 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Opening amazon Landing page
+11:49:30 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within safeFindElement method
+11:49:30 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //a[@id='nav-logo-sprites']]
+11:49:30 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] clearBlockers took 143 ms
+11:49:31 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Giving input within the search bar
+11:49:31 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within safeClick method
+11:49:35 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Clicked the  [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:49:35 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Clicking on the submit in the search bar
+11:49:35 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] clearBlockers took 290 ms
+11:49:36 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within validateDeliveryFilterOptionsWithResult method
+11:49:36 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within safeClick method
+11:49:37 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Clicked the  [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Eligible for Free Delivery']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Free Shipping']]   using safeClick
+11:49:37 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within getMoreButtonByFilterTypeAndName method
+11:49:37 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Eligible for Free Delivery']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Free Shipping']
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within safeFindElements 
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Returning the  [[[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (261fa3ab029a8d1f03d7fa9efd4eea13)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']]] from the safeFindElements method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] this is the set  [FREE delivery]
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 0, text: Samsung Galaxy Tab A11+ [Smartchoice], 11-inch (27.82 CM), LCD Display, 6GB RAM, 128GB ROM, Wi-Fi, Quad Speakers, Dolby Atmos, Gray, AI Enabled
+4.4
+(416)
+1K+ bought in past month
+₹24,999
+M.R.P:
+₹27,999 (11% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 1, text: Redmi Pad 2, 11-inch (27.94 CM), LCD Display - 2.5K Sharp & Clear, 4GB RAM, 128GB ROM, Wi-Fi, Quad Speakers, Dolby Atmos, Sky Blue, AI Enabled
+4.2
+(300)
+500+ bought in past month
+₹19,999
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 2, text: Lenovo Idea Tab (Smartchoice) with Tab Pen | WiFi Only |11" 2.5K IPS Display |6GB RAM + 128GB ROM (Expandable Upto 2TB)| MediaTek Dimensity 6300|7040mAh|4 Speakers| Grey
+4.2
+(159)
+1K+ bought in past month
+₹24,998
+M.R.P:
+₹48,000 (48% off)
+You pay ₹23,998 with coupon
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 3, text: OnePlus, Pad Go 2 [Smartchoice], 12.1 inch (30.73 CM), LCD, 8GB RAM, 256GB ROM, Wi-Fi + 5G, Quad Speakers, Eye Care,Shadow Black, AI Enabled
+4.3
+(1.2K)
+1K+ bought in past month
+₹35,999
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Tue, 8 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 4, text: DOMO Slate SL39 10.1-Inch Tablet PC, Dual SIM Slot, Octa Core CPU, GPS, 4G, Bluetooth, 4GB RAM + 32GB Inbuilt Storage, 1TB Expandable, (Green)
+5.0
+(3)
+Limited time deal
+₹7,549
+M.R.P:
+₹24,990 (70% off)
+FREE delivery Tue, 8 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 5, text: Android 16 10 inch Tablets, 20GB RAM 128GB ROM 2TB Expandable, 2.0GHz Quad-core Processor, 2 in 1 Tablet with Stylus Mouse Keyboard Case, 5G WiFi6, BT 5.0, 6000mAh, Widevine L1
+3.7
+(175)
+100+ bought in past month
+₹11,690
+M.R.P:
+₹19,999 (42% off)
+FREE delivery 14 - 16 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 6, text: DOMO Slate SL40 2C Android 10 Inch Tablet, IPS Display, 4G Dual SIM, 4GB RAM, 32GB Storage (Expandable to 1TB), Octa-Core Processor, WiFi, GPS, Bluetooth, for Students Foundation Exams (Grey)
+5.0
+(1)
+Limited time deal
+₹7,990
+M.R.P:
+₹24,990 (68% off)
+FREE delivery Tue, 8 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 7, text: Lenovo Idea Tab (Smartchoice) with Folio Keyboard + Tab Pen | Wi-Fi + 5G |11" Display, 2.5K Resolution, 90Hz Refresh|8GB RAM, 256GB ROM| MediaTek Dimensity 6300| 7040mAh|4 Speakers| USB-C| Luna Grey
+4.4
+(184)
+500+ bought in past month
+₹38,999
+M.R.P:
+₹52,000 (25% off)
+Flat INR 500 Off on ALL Banks Cards
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 8, text: OnePlus,Pad Lite, 11-inch (27.94 CM), LCD, 6GB RAM, 128GB ROM, WiFi, Quad Speakers, 9340mAh Battery, Blue, Not AI Enabled
+4.5
+(15)
+400+ bought in past month
+Limited time deal
+₹22,999
+M.R.P:
+₹29,999 (23% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 9, text: Lenovo Tab (Smartchoice) | 10.1 Inch Display| Wi-Fi Only| 4 GB RAM + 64 GB ROM (Expandable up to 1 TB)| Metal Body| Dual Speakers with Dolby Atmos| Android 14| Color: Polar Blue
+4.2
+(449)
+500+ bought in past month
+₹17,999
+M.R.P:
+₹18,000
+You pay ₹16,999 with coupon
+FREE delivery Mon, 7 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 10, text: Samsung Galaxy Tab A11, 22.05 cm (8.7 inch) TFT LCD Display, 4 GB RAM, 64 GB Storage, Wi-Fi + LTE Tablet, Gray
+4.2
+(105)
+200+ bought in past month
+₹18,695
+M.R.P:
+₹29,999 (38% off)
+FREE delivery Wed, 9 Dec
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 11, text: Redmi Pad SE 4G | Mediatek Helio G55| 8.7-Inc Display |Wi-Fi 6650mAH Battery | 90Hz Smooth Refresh Rate| 4GB, 128GB | 1340 X 800 Display | 1 Billion Colours | Dolby Atmos | Dual Speakers | Ocean Blue
+4.2
+(452)
+50+ bought in past month
+₹16,790
+M.R.P:
+₹16,999 (1% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:38 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 12, text: Lenovo Idea Tab ( Smartchoice) with Tab Pen | WiFi+5G |11" 2.5K IPS Display |6GB RAM + 128GB ROM (Expandable Upto 2TB)| MediaTek Dimensity 6300|7040mAh|4 Speakers| Grey
+4.0
+(118)
+500+ bought in past month
+₹27,999
+M.R.P:
+₹53,000 (47% off)
+You pay ₹25,999 with coupon
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 13, text: Moto Pad 60 Neo 5G (Pantone Bronze Green, 128, GB, 8, GB)
+4.1
+(6)
+300+ bought in past month
+One-time purchase
+₹26,999
+M.R.P:
+₹60,000 (55% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Thu, 10 Dec
+Only 1 left in stock.
+Add to cart
+Get it faster
+₹27,370
+M.R.P:
+₹60,000 (54% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 14, text: Lenovo {Smartchoice} Idea Tab Pro with Pen Plus & Keyboard|12.7" 3K Display|144 Hz Refresh|12 GB RAM, 256 GB ROM| AI-Enabled| MediaTek Dimensity 8300|4 JBL Speakers|10200 mAh Battery with 45 W Charger
+4.5
+(122)
+500+ bought in past month
+₹41,999
+M.R.P:
+₹48,999 (14% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Checking if the allowedDateParts have the assert text — index 15, text: Samsung Galaxy Tab S10 Lite [Smartchoice], 10.9-inch (27.7 CM), LCD Display, 6GB RAM, 128GB ROM, Wi-Fi+5G, Dual Speakers, S Pen, Gray, AI Enabled
+4.4
+(376)
+500+ bought in past month
+₹36,999
+M.R.P:
+₹41,999 (12% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Returning the list with boolean values   Within validateDeliveryFilterOptionsWithResult method
+11:49:39 [TestNG-test-Test-1] INFO  verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25 - [verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25] Asserting delivery filter: isValid=true, index=-1, text=All the things are valid no errors

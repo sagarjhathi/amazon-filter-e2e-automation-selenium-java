@@ -1,0 +1,207 @@
+11:49:39 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:49:39 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - WebDriverManager: chromedriver setup OK
+11:49:40 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - ChromeDriver initialized successfully for thread: 34
+11:49:42 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Opening amazon Landing page
+11:49:42 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within safeFindElement method
+11:49:42 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //a[@id='nav-logo-sprites']]
+11:49:43 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] clearBlockers took 401 ms
+11:49:43 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Giving input within the search bar
+11:49:43 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within safeClick method
+11:49:45 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Clicked the  [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:49:45 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Clicking on the submit in the search bar
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] clearBlockers took 114 ms
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within validateDeliveryFilterOptionsWithResult method
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within safeClick method
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Clicked the  [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It in 2 Days']]   using safeClick
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within getMoreButtonByFilterTypeAndName method
+11:49:46 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It in 2 Days']
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within safeFindElements 
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Returning the  [[[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (20b23b7bbbafc0a79e3343afcaa4577e)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']]] from the safeFindElements method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] this is the set  [6 Dec, Today, 5 Dec, Tomorrow, 7 Dec]
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 0, text: Redmi 15C 5G Prime Edition (Moonlight Blue, 6GB + 128GB) | Massive 6000mAh Battery | Segment's Largest Display 17.53cm Up to 120Hz | MediaTek Dimensity 6300 | 33W Fast Charging | 50MP AI Dual Camera
+4.0
+(1.6K)
+3K+ bought in past month
+Limited time deal
+₹18,999
+M.R.P:
+₹31,999 (41% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 1, text: iQOO Z11x 5G (Eclipse Black, 8GB RAM, 256GB Storage)
+4.2
+(1.2K)
+500+ bought in past month
+₹34,999
+M.R.P:
+₹56,999 (39% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 2, text: realme narzo 100 Lite 5G (Thunder Black,4GB+128GB) | 7000mAh Titan Battery | 4 Years, Zero Lag | 144 Hz Ultra Bright Display | 6 nm Octa-core 5G Chipset | Color Pop Design | VC Cooling
+4.0
+(537)
+300+ bought in past month
+₹17,499
+M.R.P:
+₹27,999 (38% off)
+10% Off on select cards
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 3, text: OnePlus Nord CE6 Lite | 8GB+256GB | Vivid Mint | Segment's Fastest Dimensity 7400 Apex Processor | 7000mAh Battery | Segment's Highest 144Hz Refresh Rate | 50MP Main Camera, 4K Video Recording
+4.3
+(1K)
+1K+ bought in past month
+₹36,999
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 4, text: OnePlus 15R | 12GB+256GB | Charcoal Black | World's First Snapdragon® 8 Gen 5 | 7400mAh Battery | Personalised AI | Game-Changing 165Hz Display | IP68 IP69 IP66 & IP69K | 4K 120fps Video
+4.5
+(2.1K)
+1K+ bought in past month
+₹59,999
+M.R.P:
+₹61,000 (2% off)
+Save extra with No Cost EMI
+FREE delivery Tue, 8 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 5, text: OnePlus N6 | 4GB+128GB | Midnight Green | Segment's Biggest 8000mAh Battery | Segment's Fastest 45W Charging | 48-Month Smoothness | Smooth 120Hz Display | 50MP Camera | Military-Grade Durability
+3.6
+(794)
+2K+ bought in past month
+₹24,999
+M.R.P:
+₹30,999 (19% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:47 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 6, text: OnePlus N6x | 6GB+128GB | Ice Blue | 7000mAh Battery | Power for Days | Smooth 120Hz Display | Largest 5300mm2 Cooling System | Military-Grade Durability
+3.9
+(259)
+1K+ bought in past month
+₹24,999
+M.R.P:
+₹30,999 (19% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 7, text: OnePlus Nord CE6 | 8GB+256GB | Fresh Blue | Snapdragon 7s Gen 4 | Segment's Fastest Touch Response | 8000mAh Battery | 144Hz 1.5K AMOLED Display | 50MP Main + 32MP Selfie 4K Cameras | IP66,68,69,69K
+4.3
+(4.4K)
+1K+ bought in past month
+₹42,999
+M.R.P:
+₹43,999 (2% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 8, text: Lava Bold N4 Lite (Empire Gold, 3GB RAM, 32GB Storage) | 6.56" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box
+3.6
+(229)
+2K+ bought in past month
+₹8,299
+M.R.P:
+₹9,999 (17% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 9, text: Lava Bold N4 Lite (Ghost Silver, 3GB RAM, 32GB Storage) | 6.56" qHD Display | 8MP Rear Camera | 5000 mAh Battery | Free Service @ Home | Fingerprint Reader | Charger & Phone-Cover in Box
+3.6
+(229)
+2K+ bought in past month
+₹8,299
+M.R.P:
+₹9,999 (17% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 10, text: iQOO Z11 Lite 44W 5G (Solar Flame, 6GB RAM, 256GB Storage) | 6500mAh Battery with 44W Fast Charging* | Dimensity 6300 with 579k+ AnTuTu Score* | OriginOS 6.0 with AI Creation* & Private Space*
+4.0
+(251)
+500+ bought in past month
+₹26,499
+M.R.P:
+₹42,499 (38% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 11, text: Samsung Galaxy A56 5G Mobile (Awesome Violet Glow, 8GB, 256GB) | Segment Most Complete Triple Camera | 50MP | AI Editing | 4nm Processor | sAMOLED | 5000mAh | Gorilla Glass Victus+| Knox Security
+4.4
+(1.6K)
+2K+ bought in past month
+₹45,999
+M.R.P:
+₹52,999 (13% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 12, text: Apple iPhone 16 128 GB: 5G Mobile Phone with Camera Control, A18 Chip and a Big Boost in Battery Life. Works with AirPods; Pink
+4.5
+(3.1K)
+400+ bought in past month
+₹76,990
+M.R.P:
+₹89,900 (14% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 13, text: OnePlus N6 Lite 4G | 4GB+64GB | Neo Green | Massive 7000mAh Long-Lasting Battery | 120Hz Ultra Smooth Display | 36 Months Fast & Smooth | Military-Grade Durability
+3.4
+(290)
+1K+ bought in past month
+₹16,999
+M.R.P:
+₹24,999 (32% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 14, text: iQOO Z11xa 5G (Titan Black, 8GB RAM, 128 GB Storage) | Massive 7200mAh Battery | Dimensity 7400 Turbo Processor | OriginOS 6 with 4 Years of Security Updates*
+4.1
+(779)
+3K+ bought in past month
+₹28,999
+M.R.P:
+₹40,999 (29% off)
+You pay ₹26,999 with coupon
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Checking if the allowedDateParts have the assert text — index 15, text: Samsung Galaxy M17e 5G Mobile (Vibe Violet, 4GB RAM, 128GB Storage, Monster 6000mAh Battery) | 120 Hz Refresh Rate | IP54 Rating | 6 Gen OS Upgrades | 50MP Dual Camera | Knox Security | AI
+3.9
+(1.6K)
+2K+ bought in past month
+₹17,999
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Returning the list with boolean values   Within validateDeliveryFilterOptionsWithResult method
+11:49:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39 - [verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39] Asserting delivery filter: isValid=true, index=-1, text=All the things are valid no errors

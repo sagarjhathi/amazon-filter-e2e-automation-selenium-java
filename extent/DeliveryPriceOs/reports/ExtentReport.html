@@ -1,0 +1,1842 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Selenium + Java | Amazon Filter E2E</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa -report dark">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Amazon Filter E2E - Selenium + Java Automation Report</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 5, 2026 11:48:38 AM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<a class="dropdown-item" status="skip" href="#"><span>Skip</span><span class="status warning"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="pass" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38</p>
+            <p class="text-sm">
+              <span>11:48:53 AM</span> / <span>00:00:18:322</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38</h5>
+<span class='badge badge-success'>12.05.2026 11:48:53 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:12 AM</span>
+<span class='badge badge-default'>00:00:18:322</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:48:53 AM</td>
+        <td>
+          Test Input Parameter: <b>Mobile</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:12 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:12 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:12 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38/verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38.log' target='_blank'>verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:12 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:12 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38/Mobile251075290900.png' src="../screenshots/verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38/Mobile251075290900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="2"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38</p>
+            <p class="text-sm">
+              <span>11:48:54 AM</span> / <span>00:00:28:354</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38</h5>
+<span class='badge badge-success'>12.05.2026 11:48:54 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:22 AM</span>
+<span class='badge badge-default'>00:00:28:354</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:48:54 AM</td>
+        <td>
+          Test Input Parameter: <b>Mobile</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          Test Skipped
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          Skip reason: Filter 'Get It Today' is not in the left navigation for 'Mobile' in this session. The page showed: Popular Shopping Ideas, Delivery Day, Eligible for Free Delivery, Customer Reviews, Brands, Price, Deals & Discounts, Discount, Colour, Pay On Delivery, Cell Phone Brands, Item Condition, Availability, New Arrivals, Seller, Flash, Purpose, Jack Type, Display Type, GPS Navigation, RAM Size, SIM Card Slot Count, Front Camera Resolution, Connectivity, Security Feature, Included Components, Video Capture Resolution, Supported Satellite Navigation System, Cellular Technology, Connector Type, Rear Camera Photo Sensor Resolution, Camera Resolution, Battery Capacity, Wireless Network Technology, Weight, Processor Speed, Display Refresh Rate in Hertz, Mobile Phone Primary Camera Resolution, Battery Life, Battery Type, Input, Storage Capacity, Sim Card Size, Camera Modes, GenAI Model, Camera Feature, Screen Size, Display Resolution, Market Version, Operating System, Country of Origin, Aspect Ratio, Carrier Lock Status. URL: https://www.amazon.in/s?k=Mobile&ref=nb_sb_noss. Title: 'Amazon.in : Mobile'.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38.log' target='_blank'>verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile240637951500.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile240637951500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile246144568900.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile246144568900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile251663447600.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38/Mobile251663447600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="3"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38</p>
+            <p class="text-sm">
+              <span>11:48:54 AM</span> / <span>00:00:18:701</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38</h5>
+<span class='badge badge-success'>12.05.2026 11:48:54 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:13 AM</span>
+<span class='badge badge-default'>00:00:18:701</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:48:54 AM</td>
+        <td>
+          Test Input Parameter: <b>Mobile</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38.log' target='_blank'>verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38/Mobile250037565200.png' src="../screenshots/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38/Mobile250037565200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:13 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38/Mobile252272852100.png' src="../screenshots/verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38/Mobile252272852100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="4"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12</p>
+            <p class="text-sm">
+              <span>11:49:15 AM</span> / <span>00:00:09:393</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12</h5>
+<span class='badge badge-success'>12.05.2026 11:49:15 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:25 AM</span>
+<span class='badge badge-default'>00:00:09:393</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:15 AM</td>
+        <td>
+          Test Input Parameter: <b>Laptop</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12/verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12.log' target='_blank'>verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12/Laptop264054130200.png' src="../screenshots/verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12/Laptop264054130200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="5"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14</p>
+            <p class="text-sm">
+              <span>11:49:16 AM</span> / <span>00:00:08:664</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14</h5>
+<span class='badge badge-success'>12.05.2026 11:49:16 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:25 AM</span>
+<span class='badge badge-default'>00:00:08:664</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:16 AM</td>
+        <td>
+          Test Input Parameter: <b>Laptop</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14.log' target='_blank'>verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14/Laptop263435755200.png' src="../screenshots/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14/Laptop263435755200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14/Laptop264183093300.png' src="../screenshots/verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14/Laptop264183093300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="6"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23</p>
+            <p class="text-sm">
+              <span>11:49:25 AM</span> / <span>00:00:22:378</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23</h5>
+<span class='badge badge-success'>12.05.2026 11:49:25 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:47 AM</span>
+<span class='badge badge-default'>00:00:22:378</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:25 AM</td>
+        <td>
+          Test Input Parameter: <b>Laptop</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          Test Skipped
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          Skip reason: Filter 'Get It Today' is not in the left navigation for 'Laptop' in this session. The page showed: Popular Shopping Ideas, Delivery Day, Eligible for Free Delivery, Brands, Customer Reviews, Discount, Screen Size, Computers & Accessories Brands, RAM Size, Price, Deals & Discounts, Connectivity, Cellular Technology, Item Condition, Pay On Delivery, Display Type, Availability, HDD Size, Seller, Operating System, Special Features, CPU Manufacturer, Processor Speed, Weight, New Arrivals, Battery Life, Display Resolution, Hard Drive Type, Audio Output Type, Cell Composition, Purpose, GPU Manufacturer, Country of Origin, RAM Technology, Wi-Fi Generation, Hard Disk Interface, Processor Count, Security Feature, Memory Slots, Input, Display Refresh Rate in Hertz, Keyboard Type, Graphics Memory, RAM Type, Hardware Interface, USB Ports, Display Maximum Resolution, Laptop Type. URL: https://www.amazon.in/s?k=Laptop&crid=1NKC5B4O0IEMU&sprefix=l%2Caps%2C298&ref=nb_sb_noss_2. Title: 'Amazon.in : Laptop'.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23.log' target='_blank'>verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop270460483500.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop270460483500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop272546661200.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop272546661200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop277592365000.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23/Laptop277592365000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="7"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25</p>
+            <p class="text-sm">
+              <span>11:49:27 AM</span> / <span>00:00:11:471</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25</h5>
+<span class='badge badge-success'>12.05.2026 11:49:27 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:39 AM</span>
+<span class='badge badge-default'>00:00:11:471</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:27 AM</td>
+        <td>
+          Test Input Parameter: <b>Tablet</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:39 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:39 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:39 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25/verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25.log' target='_blank'>verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:39 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:39 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25/Tablet278418004500.png' src="../screenshots/verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25/Tablet278418004500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="8"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25</p>
+            <p class="text-sm">
+              <span>11:49:28 AM</span> / <span>00:00:18:753</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25</h5>
+<span class='badge badge-success'>12.05.2026 11:49:28 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:47 AM</span>
+<span class='badge badge-default'>00:00:18:753</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:28 AM</td>
+        <td>
+          Test Input Parameter: <b>Tablet</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          Test Skipped
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          Skip reason: Filter 'Get It by Tomorrow' is not in the left navigation for 'Tablet' in this session. The page showed: Popular Shopping Ideas, Eligible for Free Delivery, Customer Reviews, Brands, Price, Deals & Discounts, Discount, Pay On Delivery, Colour, Seller, Item Condition, Computers & Accessories Brands, New Arrivals, Availability, Weight, Camera Description, Purpose, Wireless Technology, Width, Rear Camera Photo Sensor Resolution, Length, Wireless Standard, Aspect Ratio, Front Camera Resolution, Battery Life, Display Type, Display Size, CPU Speed, Battery Power, RAM Size, Age, Storage Capacity, Country of Origin, Special Features, Thickness, Screen Resolution, Display Maximum Resolution, Cellular Technology, Resolution, CPU Manufacturer, Model Year, Operating System, Hardware Interface, GPU Manufacturer, Generation. URL: https://www.amazon.in/s?k=Tablet&crid=13DWPGC1QAUD5&sprefix=tablet%2Caps%2C370&ref=nb_sb_noss_2. Title: 'Amazon.in : Tablet'.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25/verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25.log' target='_blank'>verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:47 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25/Tablet277038700000.png' src="../screenshots/verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25/Tablet277038700000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="9"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39</p>
+            <p class="text-sm">
+              <span>11:49:40 AM</span> / <span>00:00:07:703</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39</h5>
+<span class='badge badge-success'>12.05.2026 11:49:40 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:49:48 AM</span>
+<span class='badge badge-default'>00:00:07:703</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:40 AM</td>
+        <td>
+          Test Input Parameter: <b>Mobile</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39.log' target='_blank'>verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39/Mobile282280598600.png' src="../screenshots/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39/Mobile282280598600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:48 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39/Mobile287519309200.png' src="../screenshots/verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39/Mobile287519309200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="10"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingPriceSilderFunctionality_Mobile_11-49-47</p>
+            <p class="text-sm">
+              <span>11:49:50 AM</span> / <span>00:00:19:373</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingPriceSilderFunctionality_Mobile_11-49-47</h5>
+<span class='badge badge-success'>12.05.2026 11:49:50 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:09 AM</span>
+<span class='badge badge-default'>00:00:19:373</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=10</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingPriceSilderFunctionality_Mobile_11-49-47/verifyingPriceSilderFunctionality_Mobile_11-49-47.log' target='_blank'>verifyingPriceSilderFunctionality_Mobile_11-49-47.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile295891587600.png' src="../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile295891587600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile305738360900.png' src="../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile305738360900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile308552673800.png' src="../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile308552673800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:09 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile311035235500.png' src="../screenshots/verifyingPriceSilderFunctionality_Mobile_11-49-47/Mobile311035235500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="11"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48</p>
+            <p class="text-sm">
+              <span>11:49:51 AM</span> / <span>00:00:21:864</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48</h5>
+<span class='badge badge-success'>12.05.2026 11:49:51 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:13 AM</span>
+<span class='badge badge-default'>00:00:21:864</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=11</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:51 AM</td>
+        <td>
+          Test Input Parameter: <b>Tablet</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          Test Skipped
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          Skip reason: Filter 'Get It Today' is not in the left navigation for 'Tablet' in this session. The page showed: Popular Shopping Ideas, Delivery Day, Eligible for Free Delivery, Customer Reviews, Price, Deals & Discounts, Brands, Discount, Pay On Delivery, Colour, Seller, Item Condition, Availability, New Arrivals, Weight, Special Features, Computers & Accessories Brands, Wireless Technology, Purpose, Wireless Standard, Camera Description, Battery Life, Width, Display Size, Length, Rear Camera Photo Sensor Resolution, Front Camera Resolution, CPU Speed, Cellular Technology, RAM Size, GPU Manufacturer, Generation, Display Maximum Resolution, Country of Origin, Display Type, Aspect Ratio, Hardware Interface, CPU Manufacturer, Operating System, Resolution, Battery Power, Thickness, Storage Capacity, Model Year, Screen Resolution, Age. URL: https://www.amazon.in/s?k=Tablet&ref=nb_sb_noss. Title: 'Amazon.in : Tablet'.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48.log' target='_blank'>verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet296684443400.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet296684443400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet297828715500.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet297828715500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet303308501400.png' src="../screenshots/verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48/Tablet303308501400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="12"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50</p>
+            <p class="text-sm">
+              <span>11:49:52 AM</span> / <span>00:00:18:423</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50</h5>
+<span class='badge badge-success'>12.05.2026 11:49:52 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:11 AM</span>
+<span class='badge badge-default'>00:00:18:423</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=12</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:49:52 AM</td>
+        <td>
+          Test Input Parameter: <b>Laptop</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          Test Skipped
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          Skip reason: Filter 'Get It in 2 Days' is not in the left navigation for 'Laptop' in this session. The page showed: Popular Shopping Ideas, Eligible for Free Delivery, Brands, Customer Reviews, Discount, Computers & Accessories Brands, Screen Size, RAM Size, Connectivity, Price, Deals & Discounts, Item Condition, Pay On Delivery, Cellular Technology, Availability, HDD Size, Display Type, Seller, Operating System, CPU Manufacturer, Processor Speed, Special Features, New Arrivals, Weight, Display Resolution, Hard Drive Type, Battery Life, Audio Output Type, Purpose, GPU Manufacturer, Display Maximum Resolution, RAM Type, Input, Keyboard Type, Cell Composition, Display Refresh Rate in Hertz, Wi-Fi Generation, Processor Count, Graphics Memory, USB Ports, Hard Disk Interface, Country of Origin, Memory Slots, RAM Technology, Security Feature, Hardware Interface, Laptop Type. URL: https://www.amazon.in/s?k=Laptop&crid=1DEGGH1T6J1G7&sprefix=laptop%2Caps%2C386&ref=nb_sb_noss_2. Title: 'Amazon.in : Laptop'.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50/verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50.log' target='_blank'>verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:11 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50/Laptop294271669500.png' src="../screenshots/verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50/Laptop294271669500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="13"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingPriceSilderFunctionality_Laptop_11-50-10</p>
+            <p class="text-sm">
+              <span>11:50:12 AM</span> / <span>00:00:14:800</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingPriceSilderFunctionality_Laptop_11-50-10</h5>
+<span class='badge badge-success'>12.05.2026 11:50:12 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:27 AM</span>
+<span class='badge badge-default'>00:00:14:800</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingPriceSilderFunctionality_Laptop_11-50-10/verifyingPriceSilderFunctionality_Laptop_11-50-10.log' target='_blank'>verifyingPriceSilderFunctionality_Laptop_11-50-10.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop316082279400.png' src="../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop316082279400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop323797682700.png' src="../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop323797682700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop326172989200.png' src="../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop326172989200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:27 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop328498756600.png' src="../screenshots/verifyingPriceSilderFunctionality_Laptop_11-50-10/Laptop328498756600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="14"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12</p>
+            <p class="text-sm">
+              <span>11:50:13 AM</span> / <span>00:00:08:501</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12</h5>
+<span class='badge badge-success'>12.05.2026 11:50:13 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:22 AM</span>
+<span class='badge badge-default'>00:00:08:501</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:13 AM</td>
+        <td>
+          Test Input Parameter: <b>Tablet</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12.log' target='_blank'>verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12/Tablet314999427200.png' src="../screenshots/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12/Tablet314999427200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12/Tablet321624667400.png' src="../screenshots/verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12/Tablet321624667400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="15"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">verifyingPriceSilderFunctionality_Tablet_11-50-27</p>
+            <p class="text-sm">
+              <span>11:50:28 AM</span> / <span>00:00:12:097</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">verifyingPriceSilderFunctionality_Tablet_11-50-27</h5>
+<span class='badge badge-success'>12.05.2026 11:50:28 AM</span>
+<span class='badge badge-danger'>12.05.2026 11:50:41 AM</span>
+<span class='badge badge-default'>00:00:12:097</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: The following asserts failed:
+	Price out of range: ProductIndex=7, AppliedMin=27000.0, AppliedMax=98600.0, ActualPrice=26999.0
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at test.java.tests.AmazonTests.verifyingPriceSilderFunctionality(AmazonTests.java:562)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at org.testng.internal.thread.graph.TestNGFutureTask.run(TestNGFutureTask.java:22)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+</textarea>
+          
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          📄 <a href='../logs/verifyingPriceSilderFunctionality_Tablet_11-50-27/verifyingPriceSilderFunctionality_Tablet_11-50-27.log' target='_blank'>verifyingPriceSilderFunctionality_Tablet_11-50-27.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet331786469600.png' src="../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet331786469600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet338027871000.png' src="../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet338027871000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet340117299400.png' src="../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet340117299400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:50:41 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet342235299100.png' src="../screenshots/verifyingPriceSilderFunctionality_Tablet_11-50-27/Tablet342235299100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">java.lang.AssertionError</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.AssertionError</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>11:50:28 AM</td>
+<td>
+<a href="#" class="linked" test-id='15' id='15'>verifyingPriceSilderFunctionality_Tablet_11-50-27</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 5, 2026 11:48:38 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 5, 2026 11:50:41 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Tests Passed</p>
+<h3>9</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Tests Failed</p>
+<h3>1</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Tests</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='60%'>
+<b>9</b> tests passed
+</small>
+</div>
+<div>
+<small data-tooltip='6%'><b>1</b> tests failed,
+<b>5</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Log events</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='events-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='8%'><b>9</b> events passed</small></div>
+<div>
+<small data-tooltip='0%'><b>1</b> events failed,
+<b data-tooltip='%'>101</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"verifyingFreeDeliveryFilterFunctionality_Mobile_11-48-38":18.322,"verifyingGetItByTodayFilterFunctionality_Mobile_11-48-38":28.354,"verifyingGetItByTomorrowFilterFunctionality_Mobile_11-48-38":18.701,"verifyingFreeDeliveryFilterFunctionality_Laptop_11-49-12":9.393,"verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14":8.664,"verifyingGetItByTodayFilterFunctionality_Laptop_11-49-23":22.378,"verifyingFreeDeliveryFilterFunctionality_Tablet_11-49-25":11.471,"verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25":18.753,"verifyingGetItIn2DaysFilterFunctionality_Mobile_11-49-39":7.703,"verifyingPriceSilderFunctionality_Mobile_11-49-47":19.373,"verifyingGetItByTodayFilterFunctionality_Tablet_11-49-48":21.864,"verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50":18.423,"verifyingPriceSilderFunctionality_Laptop_11-50-10":14.8,"verifyingGetItIn2DaysFilterFunctionality_Tablet_11-50-12":8.501,"verifyingPriceSilderFunctionality_Tablet_11-50-27":12.097
+};
+</script>
+<div class="row">
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 9,
+failParent: 1,
+warningParent: 0,
+skipParent: 5,
+childCount: 5,
+passChild: 0,
+failChild: 0,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 0,
+failGrandChild: 0,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+passEvents: 9,
+failEvents: 1,
+warningEvents: 0,
+skipEvents: 5,
+infoEvents: 96
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c05cd28cde1617b9d0c05a831daff6cb97fd9fd5/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>

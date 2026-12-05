@@ -1,0 +1,99 @@
+11:51:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:51:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - WebDriverManager: chromedriver setup OK
+11:51:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - ChromeDriver initialized successfully for thread: 35
+11:51:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] TEST: Tablet: Brands filter, checked on the cards
+11:51:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] ==================== RULE: Tablet Brands: every option is applied; the brand, or a known alias of it, is a whole word of the card's title; at least 90% of the cards must fit ====================
+11:51:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Opening amazon Landing page
+11:51:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeFindElement method
+11:51:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //a[@id='nav-logo-sprites']]
+11:51:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 222 ms
+11:51:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Giving input within the search bar
+11:51:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:51:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:51:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicking on the submit in the search bar
+11:51:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 176 ms
+11:51:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] SEARCH 'Tablet' -> https://www.amazon.in/s?k=Tablet&ref=nb_sb_noss
+11:51:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within filterCheckUnderList method
+11:51:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Found the Filter within the filter check List
+11:51:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Brands' options on the page: [Apple | Lenovo | Microsoft | Motorola | Google | Lava | IKALL]
+11:51:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] FILTER 'Brands': checking 7 of 7 option(s)
+11:51:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Apple' (1 of 7)
+11:51:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 69 ms
+11:51:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Apple' applied after 1285 ms
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 16 card(s) on screen
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Apple': 16 card(s): 16 with a price, 13 with a rating, 4 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 58 ms
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Apple' cleared
+11:51:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Lenovo' (2 of 7)
+11:51:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 104 ms
+11:51:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lenovo' applied after 1361 ms
+11:51:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 16 card(s) on screen
+11:51:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lenovo': 16 card(s): 16 with a price, 16 with a rating, 14 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:51:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:51:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 60 ms
+11:51:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lenovo' cleared
+11:51:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Microsoft' (3 of 7)
+11:51:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 51 ms
+11:51:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Microsoft' applied after 1743 ms
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 16 card(s) on screen
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Microsoft': 16 card(s): 14 with a price, 11 with a rating, 12 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 47 ms
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Microsoft' cleared
+11:51:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Motorola' (4 of 7)
+11:51:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 59 ms
+11:51:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Motorola' applied after 1801 ms
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 7 card(s) on screen
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Motorola': 7 card(s): 7 with a price, 7 with a rating, 7 with a printed discount, 7 with a delivery line, 0 with no main offer
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 50 ms
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Motorola' cleared
+11:51:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Google' (5 of 7)
+11:52:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 48 ms
+11:52:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Google' applied after 1800 ms
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 4 card(s) on screen
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Google': 4 card(s): 4 with a price, 4 with a rating, 4 with a printed discount, 4 with a delivery line, 0 with no main offer
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 60 ms
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Google' cleared
+11:52:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'Lava' (6 of 7)
+11:52:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 88 ms
+11:52:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lava' applied after 1308 ms
+11:52:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 1 card(s) on screen
+11:52:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lava': 1 card(s): 1 with a price, 1 with a rating, 1 with a printed discount, 0 with a delivery line, 0 with no main offer
+11:52:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:52:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:52:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 67 ms
+11:52:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'Lava' cleared
+11:52:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] OPTION 'IKALL' (7 of 7)
+11:52:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 73 ms
+11:52:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'IKALL' applied after 1263 ms
+11:52:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 16 card(s) on screen
+11:52:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'IKALL': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:52:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Within safeClick method
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Clicked the  [[ChromeDriver: chrome on windows (a9854ab4fc197d68886e48dc6248565c)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Cleared 'Brands' (the Clear link is gone)
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] clearBlockers took 50 ms
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] 'IKALL' cleared
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] DONE: 7 option(s) read, not applied: []
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Saved what was read to collected\Tablet__Brands.json
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Apple': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Lenovo': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Microsoft': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Motorola': 7 of 7 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Google': 4 of 4 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'Lava': 1 of 1 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] CHECK Tablet Brands 'IKALL': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:52:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Tablet_11-51-30 - [brandsFilterCheckedOnTheCards_Tablet_11-51-30] Finished 'brandsFilterCheckedOnTheCards': passed in 43769 ms

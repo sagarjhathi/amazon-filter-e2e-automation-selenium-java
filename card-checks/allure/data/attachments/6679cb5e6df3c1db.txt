@@ -1,0 +1,18 @@
+11:48:26 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:48:28 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - WebDriverManager: chromedriver setup OK
+11:48:36 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - ChromeDriver initialized successfully for thread: 34
+11:48:36 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] TEST: Laptop: price, M.R.P. and printed discount of each card agree
+11:48:36 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] ==================== RULE: Laptop card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 95% of the cards must agree ====================
+11:48:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Opening amazon Landing page
+11:48:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Within safeFindElement method
+11:48:38 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (1567a2a5bfd043668654e48b660952b6)] -> xpath: //a[@id='nav-logo-sprites']]
+11:48:38 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] clearBlockers took 86 ms
+11:48:38 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Giving input within the search bar
+11:48:38 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Within safeClick method
+11:48:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Clicked the  [[ChromeDriver: chrome on windows (1567a2a5bfd043668654e48b660952b6)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:48:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Clicking on the submit in the search bar
+11:48:41 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] clearBlockers took 44 ms
+11:48:41 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] SEARCH 'Laptop' -> https://www.amazon.in/s?k=Laptop&ref=nb_sb_noss
+11:48:43 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] 16 card(s) on screen
+11:48:43 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] Saved what was read to collected\Laptop__Card_self-check.json
+11:48:43 [TestNG-PoolService-1] INFO  cardSelfCheck_Laptop_11-48-26 - [cardSelfCheck_Laptop_11-48-26] CHECK Laptop card self-check: 16 of 16 judged fit (needs at least 0.95), 0 show no value

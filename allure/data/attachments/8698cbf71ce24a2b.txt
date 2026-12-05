@@ -1,0 +1,223 @@
+11:49:14 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:49:14 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - WebDriverManager: chromedriver setup OK
+11:49:16 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - ChromeDriver initialized successfully for thread: 36
+11:49:17 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Opening amazon Landing page
+11:49:17 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within safeFindElement method
+11:49:18 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //a[@id='nav-logo-sprites']]
+11:49:18 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] clearBlockers took 668 ms
+11:49:19 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Giving input within the search bar
+11:49:19 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within safeClick method
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Clicked the  [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Clicking on the submit in the search bar
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] clearBlockers took 25 ms
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within validateDeliveryFilterOptionsWithResult method
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within safeClick method
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Clicked the  [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It by Tomorrow']]   using safeClick
+11:49:22 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within getMoreButtonByFilterTypeAndName method
+11:49:23 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It by Tomorrow']
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within safeFindElements 
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Returning the  [[[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']], [[ChromeDriver: chrome on windows (b234bc7eaa9b731d861b38df52ba120b)] -> xpath: //div[@class='a-section a-spacing-small a-spacing-top-small']]] from the safeFindElements method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] this is the set  [6 Dec, Today, 5 Dec, Tomorrow]
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 0, text: HP Smartchoice Victus, 13th Gen i7-13620H, 6GB RTX 4050, 16GB DDR4(Upgradeable) 512GB SSD, 144Hz, 300nits, 15.6''/39.6cm, Win11, Office24, Mica Silver, 2.3kg, fa2100tx, Xbox Gamepass* Gaming Laptop
+3.9
+(190)
+₹1,38,990
+M.R.P:
+₹3,21,640 (57% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 1, text: ASUS TUF A15 (2026),Smartchoice,AMD Ryzen 7 8845HS,RTX 3050,16GB RAM (Upgradeable Upto 64GB),512GB SSD,FHD,15.6"(39.6 cm),Win 11,M365 Basic(1Y),Office 24,Black,2.3 Kg,FA506NCG-HN192WS,Gaming Laptop
+4.3
+(57)
+400+ bought in past month
+Limited time deal
+₹1,13,990
+M.R.P:
+₹1,55,990 (27% off)
+10% Off on select cards
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 2, text: Dell 15 (Previously Inspiron) Laptop, 14th Gen Intel Core i3/Core 3 100U Processor, 16GB DDR4, 512 SSD, 15.6" FHD 120Hz 250 nit Display, Windows 11 Home, Microsoft Office Home 2024, Black, 1.63Kg
+4.0
+(1.1K)
+200+ bought in past month
+₹67,990
+M.R.P:
+₹72,874 (7% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 3, text: ASUS Vivobook 15 (2026),Intel Core 5 120U,(i5-14th Gen),Fingerprint Sensor,8GB RAM,512GB SSD,FHD,15.6"(39.6 cm),Win 11,M365 Basic(1Y),Office 24,Cool Silver,1.7 Kg,X1504VAP-IN011WS,Thin & Light Laptop
+3.7
+(24)
+200+ bought in past month
+₹69,990
+M.R.P:
+₹1,59,990 (56% off)
+10% Off on select cards
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 4, text: HP 14 Smartchoice, Intel Core Ultra 5 125H 12 TOPS, 24GB DDR5 (Upgradeable) 1TB SSD, Anti-Glare, FHD, 14''/35.6cm,Win11, M365*Office24, Silver, 1.4kg, ep1180tu, FHD Camera w/Shutter, Backlit AI Laptop
+3.4
+(59)
+100+ bought in past month
+₹1,04,990
+M.R.P:
+₹1,39,201 (25% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 5, text: Lenovo IdeaPad Slim 3 Smartchoice 13th Gen Intel Core i7-13620H 15.3 inch (38.8cm) WUXGA IPS Laptop (16GB RAM/512GB SSD/Windows 11/Office 24/Metal A Cover/Backlit Keyboard/Luna Grey/1.6Kg), 83K101JGIN
+3.5
+(93)
+200+ bought in past month
+₹87,990
+M.R.P:
+₹1,85,790 (53% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 6, text: HP 14, AMD Ryzen 7 7730U (16GB DDR4, 512GB SSD) FHD, Anti-Glare, Micro-Edge, 14''/35.6cm, Win11, M365 Basic(1yr), Office Home24, Silver,1.4kg, EM0104AU, FHD Camera w/Privacy Shutter, Backlit Laptop
+4.3
+(22)
+₹93,490
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 7, text: Dell 15 (Previously Inspiron) Laptop, 14th Gen Intel Core i3/Core 3 100U Processor, 8GB DDR4, 512 SSD, 15.6" FHD IPS 250 nit Display, Windows 11 Home, Microsoft Office Home 2024,Carbon Black, 1.63Kg
+4.1
+(434)
+₹57,990
+M.R.P:
+₹62,598 (7% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 8, text: HP Chromebook 14, MediaTek Kompanio 540 (4GB LPDDR5, 128GB UFS) HD, Touch, Anti-Glare, Micro-Edge, 14''/35.6cm, ChromeOS, 100GB Google One(1yr),Modern gray,1.35kg, nm0006MU, HD Camera w/shutter Laptop
+3.8
+(39)
+100+ bought in past month
+₹43,990
+M.R.P:
+₹66,945 (34% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 9, text: ASUS Chromebook CM1405 (2026), Smartchoice, MediaTek Kompanio 540 Processor, 4GB RAM, 64GB SSD, FHD, 14"(35.5 cm), 60Hz, Chrome OS, Pure Grey, 1.37 Kg, CM1405CM4A-S60034, Thin & Light Laptop
+3.8
+(87)
+200+ bought in past month
+₹28,990
+M.R.P:
+₹37,990 (24% off)
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 10, text: HP 15,(i3 14th Gen) Intel Core 3 100U (8GB DDR5, 512GB SSD) Micro-edge, Anti-Glare, 15.6''/39.6cm, Win11, M365* Office24, Silver, 1.59kg, fd1225tu/fd1145/fd1668/fd1652, FHD Camera,Dual speakers Laptop
+3.3
+(19)
+₹63,499
+M.R.P:
+₹89,697 (29% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 11, text: Lenovo IdeaPad Slim 3, AMD Ryzen 5 40, 16GB RAM, 512GB SSD, FHD Thin and Light Laptop, 15.6" (39.6cm), Windows 11, Microsoft 365 Basic + Office 2024, Grey, 1.6Kg, 82XQ01HQIN, Backlit Keyboard, Laptop
+3.7
+(28)
+50+ bought in past month
+₹71,990
+M.R.P:
+₹72,290
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 12, text: ASUS Chromebook CM1405 (2026), Smartchoice, MediaTek Kompanio 540 Processor, 8GB RAM, 128GB SSD, FHD, 14"(35.5 cm), Chrome OS, Pure Grey, 1.37 Kg, CM1405CM4A-S60033, Thin & Light Laptop
+3.1
+(12)
+100+ bought in past month
+₹42,990
+M.R.P:
+₹50,990 (16% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 7 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 13, text: Zebronics-NS1000 Laptop Stand Featuring Foldable Design, Anti-Slip Silicone Rubber Pads, Supports Maximum of 5kgs Weight, 6 Adjustable Levels.
+3.5
+(6.1K)
+5K+ bought in past month
+₹212
+M.R.P:
+₹1,399 (85% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec on ₹499 of items fulfilled by Amazon
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:24 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 14, text: Dyazo 6 Angle Foldable & Portable Laptop Riser Stand Made with Aluminum Alloy |Compatible for Dell, Mac Book Air/Pro, Lenovo Acer Hp Asus & Other Laptop from 11.6 inch to 15.6 Inches- Black
+4.2
+(21.4K)
+1K+ bought in past month
+Limited time deal
+₹400
+M.R.P:
+₹1,999 (80% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec on ₹499 of items fulfilled by Amazon
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Checking if the allowedDateParts have the assert text — index 15, text: Tygot Aluminium Laptop Stand Adjustable 6 Angles, Foldable Ergonomic Laptop Riser for Desk, Portable Stand for MacBook, HP, Dell, Lenovo & Other Laptops (Grey)
+4.0
+(4.3K)
+1K+ bought in past month
+₹299
+M.R.P:
+₹1,999 (85% off)
+Up to 5% back with Amazon Pay ICI...
+FREE delivery Mon, 7 Dec on ₹499 of items fulfilled by Amazon
+Or fastest delivery Tomorrow 8 am - 12 pm
+Add to cart
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Returning the list with boolean values   Within validateDeliveryFilterOptionsWithResult method
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_11-49-14] Asserting delivery filter: isValid=true, index=-1, text=All the things are valid no errors

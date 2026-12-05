@@ -1,0 +1,264 @@
+11:48:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:48:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - WebDriverManager: chromedriver setup OK
+11:48:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - ChromeDriver initialized successfully for thread: 35
+11:48:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] TEST: Mobile: Brands filter, checked on the cards
+11:48:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] ==================== RULE: Mobile Brands: every option is applied; the brand, or a known alias of it, is a whole word of the card's title; at least 90% of the cards must fit ====================
+11:48:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Opening amazon Landing page
+11:48:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeFindElement method
+11:48:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //a[@id='nav-logo-sprites']]
+11:48:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 15 ms
+11:48:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Giving input within the search bar
+11:48:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicking on the submit in the search bar
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 25 ms
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] SEARCH 'Mobile' -> https://www.amazon.in/s?k=Mobile&ref=nb_sb_noss
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within filterCheckUnderList method
+11:48:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Found the Filter within the filter check List
+11:48:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Brands' options on the page: [Samsung | realme | OnePlus | Apple | OPPO | Xiaomi | Motorola | iQOO | Nokia | Tecno | vivo | Infinix | Google | Redmi | POCO | Itel | Nothing | JIO | Lava | IKALL | Snexian | HMD]
+11:48:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] FILTER 'Brands': checking 22 of 22 option(s)
+11:48:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Samsung' (1 of 22)
+11:48:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 57 ms
+11:49:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Samsung' applied after 2238 ms
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 17 card(s) on screen
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Samsung': 17 card(s): 17 with a price, 17 with a rating, 14 with a printed discount, 17 with a delivery line, 0 with no main offer
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 53 ms
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Samsung' cleared
+11:49:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'realme' (2 of 22)
+11:49:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 58 ms
+11:49:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'realme' applied after 1369 ms
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'realme': 16 card(s): 15 with a price, 16 with a rating, 14 with a printed discount, 15 with a delivery line, 0 with no main offer
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 59 ms
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'realme' cleared
+11:49:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'OnePlus' (3 of 22)
+11:49:13 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 54 ms
+11:49:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OnePlus' applied after 1238 ms
+11:49:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 17 card(s) on screen
+11:49:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OnePlus': 17 card(s): 16 with a price, 17 with a rating, 14 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:49:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 65 ms
+11:49:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OnePlus' cleared
+11:49:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Apple' (4 of 22)
+11:49:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 58 ms
+11:49:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Apple' applied after 1231 ms
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Apple': 16 card(s): 15 with a price, 13 with a rating, 13 with a printed discount, 15 with a delivery line, 0 with no main offer
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 65 ms
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Apple' cleared
+11:49:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'OPPO' (5 of 22)
+11:49:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 47 ms
+11:49:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OPPO' applied after 1811 ms
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OPPO': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 50 ms
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'OPPO' cleared
+11:49:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Xiaomi' (6 of 22)
+11:49:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 60 ms
+11:49:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Xiaomi' applied after 1343 ms
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Xiaomi': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 58 ms
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Xiaomi' cleared
+11:49:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Motorola' (7 of 22)
+11:49:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 63 ms
+11:49:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Motorola' applied after 1853 ms
+11:49:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:49:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Motorola': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:49:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 58 ms
+11:49:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Motorola' cleared
+11:49:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'iQOO' (8 of 22)
+11:49:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 63 ms
+11:49:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'iQOO' applied after 1306 ms
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 13 card(s) on screen
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'iQOO': 13 card(s): 13 with a price, 13 with a rating, 13 with a printed discount, 13 with a delivery line, 0 with no main offer
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 71 ms
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'iQOO' cleared
+11:49:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Nokia' (9 of 22)
+11:49:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 60 ms
+11:49:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nokia' applied after 1361 ms
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nokia': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 61 ms
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nokia' cleared
+11:50:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Tecno' (10 of 22)
+11:50:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 62 ms
+11:50:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Tecno' applied after 1265 ms
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 12 card(s) on screen
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Tecno': 12 card(s): 12 with a price, 10 with a rating, 12 with a printed discount, 12 with a delivery line, 0 with no main offer
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 86 ms
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Tecno' cleared
+11:50:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'vivo' (11 of 22)
+11:50:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 100 ms
+11:50:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'vivo' applied after 1532 ms
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'vivo': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 98 ms
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'vivo' cleared
+11:50:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Infinix' (12 of 22)
+11:50:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 177 ms
+11:50:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Infinix' applied after 1492 ms
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Infinix': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 55 ms
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Infinix' cleared
+11:50:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Google' (13 of 22)
+11:50:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 60 ms
+11:50:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Google' applied after 1741 ms
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Google': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 83 ms
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Google' cleared
+11:50:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Redmi' (14 of 22)
+11:50:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 59 ms
+11:50:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Redmi' applied after 1376 ms
+11:50:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Redmi': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 69 ms
+11:50:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Redmi' cleared
+11:50:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'POCO' (15 of 22)
+11:50:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 59 ms
+11:50:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'POCO' applied after 1724 ms
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'POCO': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 58 ms
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'POCO' cleared
+11:50:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Itel' (16 of 22)
+11:50:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 68 ms
+11:50:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Itel' applied after 1272 ms
+11:50:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Itel': 16 card(s): 15 with a price, 15 with a rating, 14 with a printed discount, 16 with a delivery line, 1 with no main offer
+11:50:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 73 ms
+11:50:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Itel' cleared
+11:50:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Nothing' (17 of 22)
+11:50:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 80 ms
+11:50:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nothing' applied after 1793 ms
+11:50:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:50:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nothing': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:50:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:50:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:50:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:50:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 63 ms
+11:50:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Nothing' cleared
+11:50:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'JIO' (18 of 22)
+11:50:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 71 ms
+11:51:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'JIO' applied after 1239 ms
+11:51:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 11 card(s) on screen
+11:51:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'JIO': 11 card(s): 10 with a price, 11 with a rating, 9 with a printed discount, 11 with a delivery line, 1 with no main offer
+11:51:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:51:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:51:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 75 ms
+11:51:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'JIO' cleared
+11:51:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Lava' (19 of 22)
+11:51:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 71 ms
+11:51:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Lava' applied after 1369 ms
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 17 card(s) on screen
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Lava': 17 card(s): 17 with a price, 17 with a rating, 17 with a printed discount, 17 with a delivery line, 0 with no main offer
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 85 ms
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Lava' cleared
+11:51:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'IKALL' (20 of 22)
+11:51:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 77 ms
+11:51:13 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'IKALL' applied after 1268 ms
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'IKALL': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 74 ms
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'IKALL' cleared
+11:51:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'Snexian' (21 of 22)
+11:51:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 77 ms
+11:51:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Snexian' applied after 1309 ms
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Snexian': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 66 ms
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'Snexian' cleared
+11:51:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] OPTION 'HMD' (22 of 22)
+11:51:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 65 ms
+11:51:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'HMD' applied after 1352 ms
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 16 card(s) on screen
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'HMD': 16 card(s): 16 with a price, 11 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Within safeClick method
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Clicked the  [[ChromeDriver: chrome on windows (df8beb2d8feb8e40ad7c05079adf84af)] -> xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']]   using safeClick
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Cleared 'Brands' (the Clear link is gone)
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] clearBlockers took 71 ms
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] 'HMD' cleared
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] DONE: 22 option(s) read, not applied: []
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Saved what was read to collected\Mobile__Brands.json
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Samsung': 17 of 17 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'realme': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'OnePlus': 17 of 17 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Apple': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'OPPO': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Xiaomi': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Motorola': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'iQOO': 13 of 13 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Nokia': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Tecno': 12 of 12 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'vivo': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Infinix': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Google': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Redmi': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'POCO': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Itel': 15 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] Mobile Brands 'Itel': do not fit: it5027 Slim with 2.4" Big Display, 1200 mAh Batter
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Nothing': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'JIO': 11 of 11 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Lava': 17 of 17 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'IKALL': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'Snexian': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:51:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_11-48-37 - [brandsFilterCheckedOnTheCards_Mobile_11-48-37] CHECK Mobile Brands 'HMD': 16 of 16 judged fit (needs at least 0.9), 0 show no value

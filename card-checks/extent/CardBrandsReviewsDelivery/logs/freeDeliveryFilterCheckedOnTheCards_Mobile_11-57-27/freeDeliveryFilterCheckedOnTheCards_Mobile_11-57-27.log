@@ -1,0 +1,33 @@
+11:57:27 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:57:27 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - WebDriverManager: chromedriver setup OK
+11:57:41 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - ChromeDriver initialized successfully for thread: 204
+11:57:41 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] TEST: Mobile: Eligible for Free Delivery filter, checked on the cards
+11:57:41 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] ==================== RULE: Mobile Eligible for Free Delivery: every option is applied; the card prints a "FREE delivery" line; at least 90% of the cards must fit ====================
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Opening amazon Landing page
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Within safeFindElement method
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (2ae590de08d3b2bdbbe9b88633f31cab)] -> xpath: //a[@id='nav-logo-sprites']]
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] clearBlockers took 12 ms
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Giving input within the search bar
+11:57:53 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Within safeClick method
+11:58:01 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Clicked the  [[ChromeDriver: chrome on windows (2ae590de08d3b2bdbbe9b88633f31cab)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:58:01 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Clicking on the submit in the search bar
+11:58:01 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] clearBlockers took 37 ms
+11:58:01 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] SEARCH 'Mobile' -> https://www.amazon.in/s?k=Mobile&ref=nb_sb_noss
+11:58:01 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Within filterCheckUnderList method
+11:58:02 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Found the Filter within the filter check List
+11:58:03 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] 'Eligible for Free Delivery' options on the page: [Free Shipping]
+11:58:03 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] FILTER 'Eligible for Free Delivery': checking 1 of 1 option(s)
+11:58:03 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] OPTION 'Free Shipping' (1 of 1)
+11:58:03 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] clearBlockers took 52 ms
+11:58:04 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] 'Free Shipping' applied after 1253 ms
+11:58:07 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] 16 card(s) on screen
+11:58:07 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] 'Free Shipping': 16 card(s): 16 with a price, 16 with a rating, 14 with a printed discount, 16 with a delivery line, 0 with no main offer
+11:58:07 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Within safeClick method
+11:58:07 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Clicked the  [[ChromeDriver: chrome on windows (2ae590de08d3b2bdbbe9b88633f31cab)] -> xpath: //div[@id='deliveryRefinements']//a[normalize-space(.)='Clear']]   using safeClick
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Cleared 'Eligible for Free Delivery' (the Clear link is gone)
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] clearBlockers took 79 ms
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] 'Free Shipping' cleared
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] DONE: 1 option(s) read, not applied: []
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Saved what was read to collected\Mobile__Eligible_for_Free_Delivery.json
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] CHECK Mobile Eligible for Free Delivery 'Free Shipping': 16 of 16 judged fit (needs at least 0.9), 0 show no value
+11:58:08 [TestNG-PoolService-2] INFO  freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27 - [freeDeliveryFilterCheckedOnTheCards_Mobile_11-57-27] Finished 'freeDeliveryFilterCheckedOnTheCards': passed in 26707 ms

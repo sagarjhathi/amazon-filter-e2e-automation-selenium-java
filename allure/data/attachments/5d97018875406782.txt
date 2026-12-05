@@ -1,0 +1,13 @@
+11:49:50 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:49:50 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - WebDriverManager: chromedriver setup OK
+11:49:52 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - ChromeDriver initialized successfully for thread: 34
+11:49:55 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Opening amazon Landing page
+11:49:55 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Within safeFindElement method
+11:49:56 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (1376b7ed60eff294d80e13ef9b4fe0ac)] -> xpath: //a[@id='nav-logo-sprites']]
+11:49:56 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] clearBlockers took 17 ms
+11:49:57 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Giving input within the search bar
+11:49:57 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Within safeClick method
+11:50:00 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Clicked the  [[ChromeDriver: chrome on windows (1376b7ed60eff294d80e13ef9b4fe0ac)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:50:00 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] Clicking on the submit in the search bar
+11:50:00 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50] clearBlockers took 176 ms
+11:50:11 [TestNG-test-Test-1] WARN  verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_11-49-50]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.

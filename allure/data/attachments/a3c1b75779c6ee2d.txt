@@ -1,0 +1,13 @@
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - No existing WebDriver found for current thread. Initializing a new ChromeDriver...
+11:49:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - WebDriverManager: chromedriver setup OK
+11:49:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - ChromeDriver initialized successfully for thread: 36
+11:49:30 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Opening amazon Landing page
+11:49:30 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Within safeFindElement method
+11:49:31 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25]Found the element returning it ,element ->[[ChromeDriver: chrome on windows (be16dca85b26a8635e967610dc7cded6)] -> xpath: //a[@id='nav-logo-sprites']]
+11:49:31 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] clearBlockers took 26 ms
+11:49:31 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Giving input within the search bar
+11:49:31 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Within safeClick method
+11:49:35 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Clicked the  [[ChromeDriver: chrome on windows (be16dca85b26a8635e967610dc7cded6)] -> xpath: //input[@id='nav-search-submit-button']]   using safeClick
+11:49:35 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] Clicking on the submit in the search bar
+11:49:36 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25] clearBlockers took 193 ms
+11:49:46 [TestNG-test-Test-3] WARN  verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25 - [verifyingGetItByTomorrowFilterFunctionality_Tablet_11-49-25]   Filter option 'Get It by Tomorrow' does not exist. Skipping the test.
