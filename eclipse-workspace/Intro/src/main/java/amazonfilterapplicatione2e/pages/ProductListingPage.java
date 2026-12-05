@@ -398,10 +398,30 @@ public class ProductListingPage extends  BasePage{
 	public By cardRatingBy = By.xpath(".//span[@class='a-icon-alt'][contains(.,'out of 5 stars')]");   // "4.1 out of 5 stars"
 	public By cardDeliveryBy = By.xpath(".//div[@data-cy='delivery-recipe']");
 
-	// THE PRICE SECTION. Its preset ranges are links, and its own "Clear" link is inside the section, so another filter's
-	// Clear can never be mistaken for it. The ranges change between page loads: always read them by position.
+	// THE PRICE SECTION. Its preset ranges are links, and its own "Reset price range" text is inside the section, so another
+	// filter's Clear can never be mistaken for it. The ranges change between page loads: always read them by position.
 	public By priceRangeLinksBy = By.xpath("//div[@id='priceRefinements']//li[starts-with(@id,'p_36/dynamic-picker')]//a");
-	public By priceClearLinkBy = By.xpath("//div[@id='priceRefinements']//a[normalize-space(.)='Clear']");
+	// Amazon replaced the "Clear" link of this section with the text "Reset price range". It shows only while a range is applied.
+	// UNVERIFIED: whether it is an <a>, a <button> or a <span>, so no tag is required (the first match is used).
+	// OLD: public By priceClearLinkBy = By.xpath("//div[@id='priceRefinements']//a[normalize-space(.)='Clear']");
+	public By priceClearLinkBy = By.xpath("//div[@id='priceRefinements']//*[normalize-space(.)='Reset price range']");
+
+	// The price blocks of one card, for the log when a card does not agree with itself: every ".a-price" element with its
+	// class, its hidden ".a-offscreen" text and its visible text. getText() gives "" for off-screen text, so textContent is used.
+	public String priceBlocksOfCard(String asin) {
+		StringBuilder blocks = new StringBuilder();
+		List<WebElement> prices = driver.findElements(By.xpath("//div[@data-asin='" + asin + "']//span[contains(@class,'a-price')]"));
+		for (WebElement price : prices) {
+			String hidden = "";
+			List<WebElement> offscreen = price.findElements(By.cssSelector(".a-offscreen"));
+			if (!offscreen.isEmpty()) {
+				hidden = offscreen.get(0).getAttribute("textContent");
+			}
+			blocks.append("[class='").append(price.getAttribute("class")).append("' offscreen='").append(hidden)
+					.append("' visible='").append(price.getText().replace("\n", " ")).append("'] ");
+		}
+		return blocks.toString().trim();
+	}
 
 	// THE HEADING OF A FILTER, found by one of its options. The heading of Top Brands changes with the search
 	// ("Cell Phone Brands" for mobiles), so it is found by the option, not by name.

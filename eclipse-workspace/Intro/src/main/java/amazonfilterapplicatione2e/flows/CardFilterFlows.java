@@ -27,6 +27,7 @@ import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pages.AmazonLandingPage;
 import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
@@ -98,6 +99,30 @@ public class CardFilterFlows extends BasePage {
 	// The cards of the results as they are, with no filter applied (the card checks that need no option).
 	public List<Card> readListingCards() {
 		return settleAndReadCards();
+	}
+
+	// For the card self-check: writes WARN lines with the RAW text of every card whose price, M.R.P. and printed discount do
+	// not agree, so a seller's wrong M.R.P. can be told from a wrong read. Only the cards that disagree are logged.
+	public void logDisagreeingCards(List<Card> cards) {
+		String testName = ThreadContext.get("testName");
+		for (Card card : cards) {
+			if (CardChecks.selfCheckVerdict(card).verdict != CardChecks.Verdict.DOES_NOT_FIT) {
+				continue;
+			}
+			log.warn("[{}] RAW card {}: title '{}'", testName, card.asin, shorten(card.title, 60));
+			log.warn("[{}] RAW card {}: price '{}', M.R.P. '{}', discount '{}'", testName, card.asin, card.price, card.mrp, card.discount);
+			try {
+				log.warn("[{}] RAW card {}: price blocks {}", testName, card.asin, productPage.priceBlocksOfCard(card.asin));
+			} catch (WebDriverException e) {
+				log.warn("[{}] RAW card {}: price blocks could not be read: {}", testName, card.asin, firstLine(e.getMessage()));
+			}
+			log.warn("[{}] RAW card {}: card text '{}'", testName, card.asin, shorten(collapse(card.cardText), 700));
+		}
+	}
+
+	// The first max characters of the text, for the log.
+	private static String shorten(String text, int max) {
+		return text.length() <= max ? text : text.substring(0, max);
 	}
 
 	// The heading of the filter that has this option. The heading of Top Brands changes with the search, so it is found by
@@ -179,7 +204,7 @@ public class CardFilterFlows extends BasePage {
 				log.info("[{}] '{}': {}", testName, option, summary(read.cards));
 				results.add(read);
 
-				clearFilter(filterName);
+				clearFilter(filterName, option);
 				log.info("[{}] '{}' cleared", testName, option);
 			} else {
 				String reason = clickProblem != null ? clickProblem : "the Clear link of the group did not appear within 10 s";
@@ -290,9 +315,10 @@ public class CardFilterFlows extends BasePage {
 		reloadListing();
 	}
 
-	// Clears the filter with the group's own Clear link and confirms it is gone (reloads the page if it does not go).
-	private void clearFilter(String filterName) {
-		genericUtility.clearOption(safeAct, filterName, listingUrl);
+	// Clears the filter with the group's own Clear link and confirms it is gone. If that fails and Clear still shows, the
+	// selected option is clicked again; if that fails too, the page is reloaded. (Not used for Price: see clearPrice.)
+	private void clearFilter(String filterName, String option) {
+		genericUtility.clearOption(safeAct, filterName, option, listingUrl);
 		blockerHandler.clearBlockers();
 	}
 
@@ -343,7 +369,7 @@ public class CardFilterFlows extends BasePage {
 			blockerHandler.clearBlockers();
 
 			if (clickProblem != null || !genericUtility.isElementVisible(productPage.priceClearLinkBy)) {
-				String reason = clickProblem != null ? clickProblem : "the Clear link of the price section did not appear within 10 s";
+				String reason = clickProblem != null ? clickProblem : "'Reset price range' of the price section did not appear within 10 s";
 				recordNotApplied("Price", name, reason);
 				continue;
 			}
@@ -393,7 +419,7 @@ public class CardFilterFlows extends BasePage {
 		return text == null ? "" : text;
 	}
 
-	// Clears with the price section's own Clear link and waits until it is gone (reloads the page if it does not go).
+	// Clears with the price section's own "Reset price range" and waits until it is gone (reloads the page if it does not go).
 	private void clearPrice() {
 		try {
 			List<WebElement> clear = driver.findElements(productPage.priceClearLinkBy);
@@ -402,7 +428,7 @@ public class CardFilterFlows extends BasePage {
 			}
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.invisibilityOfElementLocated(productPage.priceClearLinkBy));
 		} catch (WebDriverException e) {
-			log.warn("[{}] The Clear link of the price section did not go. Reloading the results page.", ThreadContext.get("testName"));
+			log.warn("[{}] 'Reset price range' of the price section did not go. Reloading the results page.", ThreadContext.get("testName"));
 			reloadListing();
 			return;
 		}

@@ -125,7 +125,17 @@ public class GenericUtility extends ProductListingPage{
 
 	// CLEAR the option of a filter group and confirm it is gone: click the group's own "Clear" link if it is visible, then
 	// wait up to 10 s until the link disappears. If it does not go, reload the results page (listingUrl).
+	// This version has no backup: it is used by the older flows.
 	public void clearOption(SafeActions safeAct, String filterName, String listingUrl) {
+		clearOption(safeAct, filterName, null, listingUrl);
+	}
+
+	// Same, with a BACKUP for the card checks. filterValue is the option that was applied (null = no backup).
+	// Order: 1. click the Clear link and wait for it to go.  2. If that failed and the group STILL shows Clear, click the
+	// selected option once more (a selected option unchecks itself) and wait for Clear to go.  3. Otherwise reload listingUrl.
+	// The backup only runs while Clear is showing: with no Clear link the option is not applied, and a click would APPLY it.
+	// A SkipException (blocked page) is never swallowed.
+	public void clearOption(SafeActions safeAct, String filterName, String filterValue, String listingUrl) {
 		By clearLinkBy = clearLinkBy(filterName);   // fails loudly when the page has no such group
 		try {
 			List<WebElement> link = driver.findElements(clearLinkBy);
@@ -134,9 +144,47 @@ public class GenericUtility extends ProductListingPage{
 			}
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.invisibilityOfElementLocated(clearLinkBy));
 			log.info("[{}] Cleared '{}' (the Clear link is gone)", ThreadContext.get("testName"), filterName);
+			return;
+		} catch (SkipException e) {
+			throw e;
 		} catch (Exception e) {
-			log.warn("[{}] The Clear link of '{}' did not go. Reloading the results page.", ThreadContext.get("testName"), filterName);
-			driver.get(listingUrl);
+			log.warn("[{}] The Clear link of '{}' did not go.", ThreadContext.get("testName"), filterName);
+		}
+
+		if (filterValue != null && clickSelectedOptionAgain(safeAct, filterName, filterValue, clearLinkBy)) {
+			return;
+		}
+		log.warn("[{}] Reloading the results page.", ThreadContext.get("testName"));
+		driver.get(listingUrl);
+	}
+
+	// The backup of clearOption. Returns true when the Clear link is gone after clicking the selected option again.
+	// Does nothing (false) when the group no longer shows Clear. Never throws, except a SkipException.
+	private boolean clickSelectedOptionAgain(SafeActions safeAct, String filterName, String filterValue, By clearLinkBy) {
+		try {
+			List<WebElement> link = driver.findElements(clearLinkBy);
+			if (link.isEmpty() || !link.get(0).isDisplayed()) {
+				return false;   // nothing applied: clicking the option would apply it
+			}
+			log.info("[{}] Backup: clicking the selected '{}' again to uncheck it", ThreadContext.get("testName"), filterValue);
+			// The list can collapse after a failed Clear: open "See more" first when it is showing (no waiting when it is not).
+			List<WebElement> more = driver.findElements(seeMoreLinkBy(filterName));
+			if (!more.isEmpty() && more.get(0).isDisplayed()) {
+				more.get(0).click();
+			}
+			// A SELECTED option has a different locator than an option that is not selected (it is bold), so use the applied one.
+			if (!safeAct.safeClickBooleanWithScreenShot(getAppliedfilterByTypeAndName(filterName, filterValue), filterName, filterValue)) {
+				log.warn("[{}] Backup: the click on '{}' did not go through", ThreadContext.get("testName"), filterValue);
+				return false;
+			}
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.invisibilityOfElementLocated(clearLinkBy));
+			log.info("[{}] '{}' cleared by clicking it again", ThreadContext.get("testName"), filterValue);
+			return true;
+		} catch (SkipException e) {
+			throw e;
+		} catch (Exception e) {
+			log.warn("[{}] Backup failed for '{}': {}", ThreadContext.get("testName"), filterValue, e.getMessage());
+			return false;
 		}
 	}
 
