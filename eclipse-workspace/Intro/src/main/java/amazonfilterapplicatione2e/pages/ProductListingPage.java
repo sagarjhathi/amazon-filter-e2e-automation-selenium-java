@@ -394,7 +394,12 @@ public class ProductListingPage extends  BasePage{
 	public By searchResultCardsBy = By.xpath("//div[@data-component-type='s-search-result' and string-length(@data-asin)>0]");
 	public By cardTitleBy = By.xpath(".//h2");   // the title block (data-cy='title-recipe') starts with "Sponsored" on ads; the h2 does not
 	public By cardPriceBy = By.xpath(".//span[contains(@class,'a-price') and not(contains(@class,'a-text-price'))]//span[@class='a-offscreen']");
-	public By cardMrpBy = By.xpath(".//span[contains(@class,'a-price') and contains(@class,'a-text-price')]//span[@class='a-offscreen']");
+	// A card can have two crossed-out style (a-text-price) blocks: a unit price such as "(₹49,900/100 g)" first, then the real M.R.P.
+	// (Card B0HNN14N6R in Card #27: card text "₹499 (₹49,900/100 g) M.R.P: ₹1,299"). The M.R.P. is the LAST one, so the last block is used.
+	// UNVERIFIED live: seen only in the RAW log of that card; a card with only a unit price and no M.R.P. would give the unit price,
+	// but such a card has no printed discount, so the self-check does not judge it.
+	// OLD: public By cardMrpBy = By.xpath(".//span[contains(@class,'a-price') and contains(@class,'a-text-price')]//span[@class='a-offscreen']");
+	public By cardMrpBy = By.xpath("(.//span[contains(@class,'a-price') and contains(@class,'a-text-price')]//span[@class='a-offscreen'])[last()]");
 	public By cardRatingBy = By.xpath(".//span[@class='a-icon-alt'][contains(.,'out of 5 stars')]");   // "4.1 out of 5 stars"
 	public By cardDeliveryBy = By.xpath(".//div[@data-cy='delivery-recipe']");
 
