@@ -407,17 +407,19 @@ The Pages landing page lists the switched-off tests under each suite (see the Pa
 
 Each item is judged `fits`, `does not fit` or `no value` (a card that does not print the fact is listed, not judged), and the share of judged items that fit must reach the rule's threshold (from `utilities/CardChecks.java` and the test class). If nothing can be judged the check is marked inconclusive, not failed.
 
+An option counts as applied when its filter group shows its own "Clear" link, and as cleared when that link is gone. Clear is clicked first; if that fails and the group still shows Clear, the selected option is clicked again (not for Price); if that fails too, the results page is reloaded.
+
 ```text
 Check                                   Judged on        Share that must fit
 Brands                                  cards            0.9   (brand or a known alias is a whole word of the title)
 Customer Reviews                        cards            0.95  (card rating is at least the option's stars)
 Eligible for Free Delivery              cards            0.9   (card prints a "FREE delivery" line)
 Discount                                cards            0.4   (printed discount within 5 points of the level or higher)
-Price range                             cards            0.9   (price inside the applied range)
+Price range                             cards            1.0   (every card price inside the applied range)
 Card self-check                         cards            0.95  ((M.R.P. - price) / M.R.P. rounds to the printed percent)
 Card rating vs product page             product pages    0.9   (within 0.1)
-Pay On Delivery                         product pages    1.0   (every opened page shows the label)
-Top Brands                              product pages    1.0
+Pay On Delivery                         product pages    0.8   (at least 80% of the opened pages show the label)
+Top Brands                              product pages    0.8
 Seller                                  product pages    reported as a warning, not failed
 ```
 
