@@ -37,6 +37,8 @@ public class BrandMatcher {
 		ALIASES.put("hp", new String[] { "pavilion", "victus" });
 		ALIASES.put("dell", new String[] { "inspiron", "latitude", "alienware", "xps", "vostro" });
 		ALIASES.put("acer", new String[] { "predator" });
+		ALIASES.put("audio-technica", new String[] { "audio technica" });   // titles drop the hyphen
+		ALIASES.put("bowers & wilkins", new String[] { "zeppelin" });   // a product line sold with no brand in the title
 		// OLD: ALIASES.put("microsoft", new String[] { "surface" });   (removed: "surface" is an everyday word)
 	}
 

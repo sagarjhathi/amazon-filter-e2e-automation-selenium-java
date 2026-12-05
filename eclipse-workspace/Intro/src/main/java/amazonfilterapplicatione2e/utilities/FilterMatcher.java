@@ -32,10 +32,16 @@ public class FilterMatcher {
 	public static class MatchResult {
 		public final Status status;
 		public final String rowValue;
+		public final boolean fromTitle;   // true: the row said something else, but the TITLE names the filter (counted as a match)
 
 		MatchResult(Status status, String rowValue) {
+			this(status, rowValue, false);
+		}
+
+		MatchResult(Status status, String rowValue, boolean fromTitle) {
 			this.status = status;
 			this.rowValue = rowValue;
+			this.fromTitle = fromTitle;
 		}
 	}
 
@@ -136,14 +142,24 @@ public class FilterMatcher {
 	public static MatchResult displayTypeMatch(String filter, String title, String keyFeatures, String about, String techDetails) {
 		// Step 1: the "Display Type" row decides if the product has it. The filter must be a whole word in it:
 		// "led" is not found in "controlled", and "oled" is not found in "amoled".
+		// "led" and "lcd" count as the same panel (an LED screen is an LCD with an LED backlight), in both directions.
+		String[] accepted = acceptedDisplayWords(filter);
 		String rowValue = findRowValue(keyFeatures, techDetails, new String[] { "display type" });
 		if (!rowValue.isEmpty()) {
-			return new MatchResult(hasWord(rowValue, filter) ? Status.MATCH : Status.MISMATCH, rowValue);
+			if (hasAnyWord(rowValue, accepted)) {
+				return new MatchResult(Status.MATCH, rowValue);
+			}
+			// The row says something else (for example "lcd"), but the title names the filter ("... wuxga oled"): counted as
+			// fitting, and the test logs a warning. A title that does not name the word is still a mismatch.
+			if (hasWord(title, filter)) {
+				return new MatchResult(Status.MATCH, rowValue, true);
+			}
+			return new MatchResult(Status.MISMATCH, rowValue);
 		}
 
 		// Step 2: no such row. Look for the word anywhere in the product text. This is weaker (a title can mention
 		// a word for another reason), so it can only PASS a product, never fail it.
-		if (hasWord(title + " " + keyFeatures + " " + about + " " + techDetails, filter)) {
+		if (hasAnyWord(title + " " + keyFeatures + " " + about + " " + techDetails, accepted)) {
 			return new MatchResult(Status.MATCH, "");
 		}
 
@@ -151,6 +167,24 @@ public class FilterMatcher {
 		return new MatchResult(Status.UNKNOWN, "");
 	}
 
+
+	// The words that count for a Display Type filter: "led" and "lcd" are the same panel, anything else only itself.
+	private static String[] acceptedDisplayWords(String filter) {
+		String key = filter.trim().toLowerCase();
+		if (key.equals("led") || key.equals("lcd")) {
+			return new String[] { "led", "lcd" };
+		}
+		return new String[] { filter };
+	}
+
+	private static boolean hasAnyWord(String text, String[] words) {
+		for (String word : words) {
+			if (hasWord(text, word)) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	// Finds the spec row for a label and returns its value.
 	//   label "processor speed" and the line "processor speed 2.2 ghz"  ->  "2.2 ghz"

@@ -1039,6 +1039,8 @@ public class AmazonTests extends BaseTest {
 			if (match.status == FilterMatcher.Status.MISMATCH) {
 				log.error("[{}] Mismatch found for filter '{}' on product '{}' (row says: {})", testName, filter, title, match.rowValue);
 				softAssert.fail("Filter '" + filter + "' does not fit the product (Display Type row says: " + match.rowValue + "): " + title);
+			} else if (match.fromTitle) {
+				log.warn("[{}] The Display Type row says '{}' but the title names '{}'; counted as fitting: {}", testName, match.rowValue, filter, title);
 			} else {
 				log.info("[{}] Filter '{}' fits the Display Type on '{}'", testName, filter, title);
 			}

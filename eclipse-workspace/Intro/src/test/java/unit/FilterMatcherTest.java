@@ -120,6 +120,23 @@ public class FilterMatcherTest {
 	}
 
 	@Test
+	public void ledAndLcdCountAsTheSamePanel() {
+		assertEquals(displayType("led", "tv", "display type lcd"), Status.MATCH);
+		assertEquals(displayType("lcd", "tv", "display type led"), Status.MATCH);
+		assertEquals(displayType("led", "tv", "display type oled"), Status.MISMATCH);   // "oled" is not "led"
+	}
+
+	@Test
+	public void displayTypeRowSaysOtherButTitleNamesTheFilter() {
+		FilterMatcher.MatchResult fromTitle = FilterMatcher.displayTypeMatch("oled", "laptop 16 wuxga oled", "display type lcd", "", "");
+		assertEquals(fromTitle.status, Status.MATCH);
+		assertTrue(fromTitle.fromTitle);
+		FilterMatcher.MatchResult notNamed = FilterMatcher.displayTypeMatch("oled", "laptop 16 wuxga", "display type lcd", "", "");
+		assertEquals(notNamed.status, Status.MISMATCH);
+		assertFalse(notNamed.fromTitle);
+	}
+
+	@Test
 	public void displayTypeWithoutARowLooksInTheTextButCannotFail() {
 		assertEquals(displayType("lcd", "lenovo tab with lcd display", "brand lenovo"), Status.MATCH);
 		assertEquals(displayType("lcd", "lenovo tab", "brand lenovo"), Status.UNKNOWN);   // never MISMATCH without a row
@@ -133,6 +150,14 @@ public class FilterMatcherTest {
 	public void brandMustBeAWholeWord() {
 		assertTrue(BrandMatcher.titleHasBrand("Samsung", "Samsung Galaxy M07 (Black)"));
 		assertFalse(BrandMatcher.titleHasBrand("mi", "Philips Mixer Grinder"));   // "mi" is not inside "Mixer"
+	}
+
+	@Test
+	public void newAliasesFitTheirBrand() {
+		assertTrue(BrandMatcher.titleHasBrand("Audio-Technica", "Audio Technica ATH-EQ300M"));
+		assertTrue(BrandMatcher.titleHasBrand("Bowers & Wilkins", "Zeppelin Pro Solar Gold"));
+		assertTrue(BrandMatcher.titleHasBrand("Itel", "Zeno 100 Lite"));
+		assertFalse(BrandMatcher.titleHasBrand("Itel", "Samsung Galaxy"));
 	}
 
 	@Test
