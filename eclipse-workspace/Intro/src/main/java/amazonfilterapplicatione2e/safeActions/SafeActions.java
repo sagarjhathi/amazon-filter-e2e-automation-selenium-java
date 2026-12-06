@@ -32,110 +32,146 @@ public class SafeActions extends BasePage{
 	    return safeWait;
 	}
 
+	// How many tries an action gets in total (1 = no retry). Set per action in UtilData.properties
+	// as retries.SafeActions.<action>; the second number is the value used when the key is missing.
+	private int attemptsFor(String action, int defaultAttempts) {
+	    return Math.max(1, ConfigManager.getInt("retries.SafeActions." + action, defaultAttempts));
+	}
+
+	// ---- Required actions: retry, and THROW ElementNotFoundException when the element still cannot be used. ----
+	// Use these when the test cannot go on without the element, so the failure names the locator instead of a NullPointerException later.
+
+	public WebElement requireElement(By locator) {
+		WebElement element = safeFindElement(locator);
+		if (element == null) {
+			throw new ElementNotFoundException("Required element not found (not visible or not clickable) after "
+					+ attemptsFor("findElement", 2) + " attempts: " + locator);
+		}
+		return element;
+	}
+
+	public List<WebElement> requireElements(By locator) {
+		List<WebElement> elements = safeFindElements(locator);
+		if (elements == null) {
+			throw new ElementNotFoundException("Required elements not found after " + attemptsFor("findElements", 2) + " attempts: " + locator);
+		}
+		return elements;
+	}
+
+	public void requireClick(By locator) {
+		if (!clickWithRetries(locator, attemptsFor("click", 2), true)) {
+			throw new ElementNotFoundException("Required element could not be clicked after " + attemptsFor("click", 2) + " attempts: " + locator);
+		}
+	}
+
+	// ---- Optional actions: ONE short try, no page refresh, and false / null when the element is not there. ----
+	// Use these for things that exist only on some pages (a "See more" button, a seller section). A missing element costs
+	// safeActionsOptionalWaitTime seconds (default 3) instead of the full retry-and-refresh cycle.
+
+	public boolean safeClickIfPresent(By locator) {
+		boolean clicked = clickWithRetries(locator, 1, false);
+		if (!clicked) {
+			log.info("[{}] Optional element not present, continuing the test: {}", ThreadContext.get("testName"), locator);
+		}
+		return clicked;
+	}
+
+	public WebElement safeFindElementIfPresent(By locator) {
+		try {
+			WebElement element = optionalWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+			return element;
+		} catch (TimeoutException | StaleElementReferenceException e) {
+			log.info("[{}] Optional element not present, continuing the test: {}", ThreadContext.get("testName"), locator);
+			return null;
+		}
+	}
+
+	private WebDriverWait optionalWait() {
+		return new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt("safeActionsOptionalWaitTime", 3)));
+	}
+
+	// Waits for the element to be present, visible and clickable, then clicks it. Returns true when it clicked.
+	// refreshBetween: reload the page between tries (not after the last try, a reload then helps nobody).
+	private boolean clickWithRetries(By locator, int maxAttempts, boolean refreshBetween) {
+		WebDriverWait wait = refreshBetween ? getSafeWait() : optionalWait();
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+				wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+				wait.until(ExpectedConditions.elementToBeClickable(locator));
+				element.click();
+				log.info("[{}] Clicked {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				return true;
+			} catch (TimeoutException | ElementClickInterceptedException | StaleElementReferenceException e) {
+				log.info("[{}] Could not click {} (try {} of {}): {}", ThreadContext.get("testName"), locator, attempt, maxAttempts, e.getClass().getSimpleName());
+				if (refreshBetween && attempt < maxAttempts) {
+					driver.navigate().refresh();
+				}
+			}
+		}
+		return false;
+	}
+
+	// Clicks and gives up quietly (returns after a log line) when the element cannot be used. For a click that must work, use requireClick.
 	public void safeClick(By locator) {
 		log.info("[{}] Within safeClick method", ThreadContext.get("testName"));
-
-	    int attempts = 0;
-	    while (attempts < 2) {
-	        try {
-	        	
-	        	WebElement element = getSafeWait().until(ExpectedConditions.presenceOfElementLocated(locator));
-	            getSafeWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
-	            getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
-	            element.click();
-	    		log.info("[{}] Clicked the  "+element+"   using safeClick", ThreadContext.get("testName"));
-	            return;
-	            
-	        } catch (TimeoutException |ElementClickInterceptedException | StaleElementReferenceException  e) {
-	            log.info("[{}] {}", ThreadContext.get("testName"), "Retrying click for: " + locator + " - Attempt " + (attempts + 1));
-	    		log.info("[{}] Cannot click the butto using safeClick, trying again", ThreadContext.get("testName"));
-	            attempts++;
-	            
-	                driver.navigate().refresh();
-	            
-	             
-	        }
-	    }
-	    // After 2 attempts, skip the action without throwing exception
-		log.info("[{}] Skipping click action: Element not clickable after- "+attempts, ThreadContext.get("testName"));
-	    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping click action: Element not clickable after 2 attempts - " + locator);
+		int maxAttempts = attemptsFor("click", 2);
+		if (!clickWithRetries(locator, maxAttempts, true)) {
+			log.info("[{}] Skipping click action: element not clickable after {} attempts - {}", ThreadContext.get("testName"), maxAttempts, locator);
+		}
 	}
 
-	
+	// Returns null (not an empty list) when nothing was found; for a list the test needs, use requireElements.
 	public List<WebElement> safeFindElements(By locator) {
 		log.info("[{}] Within safeFindElements ", ThreadContext.get("testName"));
-
-	    int attempts = 0;
-	    while (attempts < 2) {
-	        try {
-	            List<WebElement> elements = getSafeWait().until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
-	           
-	           
-	    		log.info("[{}] Returning the  "+elements+" from the safeFindElements method", ThreadContext.get("testName"));
-
-	            return elements;
-	        } catch (TimeoutException | NoSuchElementException | StaleElementReferenceException e) {
-	    		log.info("[{}] Retrying findElements for:"+locator, ThreadContext.get("testName"));
-	            attempts++;
-	            
-	                driver.navigate().refresh();
-		    		log.info("[{}] Refreshing the page while trying to find :"+locator, ThreadContext.get("testName"));
-
-	            
-	             
-	        
-	    }
-	    // After 2 attempts, return null instead of throwing exception
-	    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping action: Elements not found after 2 attempts - " + locator);
-		log.info("[{}] Skipping action Elements not found after"+attempts+"  Attempts", ThreadContext.get("testName"));
-
-	    
-	}
+		int maxAttempts = attemptsFor("findElements", 2);
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				List<WebElement> elements = getSafeWait().until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
+				log.info("[{}] Found {} elements for {} (try {} of {})", ThreadContext.get("testName"), elements.size(), locator, attempt, maxAttempts);
+				return elements;
+			} catch (TimeoutException | NoSuchElementException | StaleElementReferenceException e) {
+				log.info("[{}] Elements not found for {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				if (attempt < maxAttempts) {
+					driver.navigate().refresh();
+					log.info("[{}] Refreshed the page before trying again", ThreadContext.get("testName"));
+				}
+			}
+		}
+		log.info("[{}] Skipping action: elements not found after {} attempts - {}", ThreadContext.get("testName"), maxAttempts, locator);
 		return null;
 	}
 
-		
-		
-		public WebElement safeFindElement(By locator) {
-			log.info("[{}] Within safeFindElement method", ThreadContext.get("testName"));
-
-		    int attempts = 0;
-		    while (attempts < 2) {
-		        try {
-		        	
-		            WebElement element = getSafeWait().until(ExpectedConditions.presenceOfElementLocated(locator));
-		            getSafeWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
-		            getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
-					log.info("[{}]Found the element returning it ,element ->"+element, ThreadContext.get("testName"));
-		            return element;
-		        } catch (TimeoutException | StaleElementReferenceException e) {
-					log.info("[{}]Retrying findElement for: ->"+locator, ThreadContext.get("testName"));
-
-		            attempts++;
-		            
-		                driver.navigate().refresh();
-						log.info("[{}]Refrehsing the page , while trying to safely find : ->"+locator, ThreadContext.get("testName"));
-		             
-		             
-		        }
-		    }
-		
-
-
-			log.info("[{}] Skipping action: Element not found after "+attempts+"   attemps", ThreadContext.get("testName"));
-
-		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping action: Element not found after 2 attempts - " + locator);
-		    return null;
+	// Returns null when the element is not usable; for an element the test needs, use requireElement.
+	public WebElement safeFindElement(By locator) {
+		log.info("[{}] Within safeFindElement method", ThreadContext.get("testName"));
+		int maxAttempts = attemptsFor("findElement", 2);
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				WebElement element = getSafeWait().until(ExpectedConditions.presenceOfElementLocated(locator));
+				getSafeWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+				getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
+				log.info("[{}] Found {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				return element;
+			} catch (TimeoutException | StaleElementReferenceException e) {
+				log.info("[{}] Element not found for {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				if (attempt < maxAttempts) {
+					driver.navigate().refresh();
+					log.info("[{}] Refreshed the page before trying again", ThreadContext.get("testName"));
+				}
+			}
 		}
-
-
+		log.info("[{}] Skipping action: element not found after {} attempts - {}", ThreadContext.get("testName"), maxAttempts, locator);
+		return null;
+	}
 
 
 		public WebElement safeFindElement(WebElement locator) {
 			log.info("[{}] Within safeFindElement method", ThreadContext.get("testName"));
 
 		    int attempts = 0;
-		    while (attempts < 2) {
+		    int maxAttempts = attemptsFor("findElement", 2);
+		    while (attempts < maxAttempts) {
 		        try {
 		        	
 		            WebElement element = getSafeWait().until(ExpectedConditions.visibilityOf(locator));
@@ -158,7 +194,7 @@ public class SafeActions extends BasePage{
 
 			log.info("[{}] Skipping action: Element not found after "+attempts+"   attemps", ThreadContext.get("testName"));
 
-		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping action: Element not found after 2 attempts - " + locator);
+		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping action: Element not found after " + maxAttempts + " attempts - " + locator);
 		    return null;
 		}
 
@@ -178,7 +214,8 @@ public class SafeActions extends BasePage{
 				String filterOptionToPass=filterOption;
 				
 		    int attempts = 0;
-		    while (attempts < 3) {
+		    int maxAttempts = attemptsFor("clickFilterOption", 3);
+		    while (attempts < maxAttempts) {
 		        try {
 
                 	genericUtility.smoothScrollToElement(productPage.getfilterHeaderByTypeAndName(filterName));
@@ -251,7 +288,7 @@ public class SafeActions extends BasePage{
 		    }
 			log.info("[{}]Skipping click action: Element not clickable after"+attempts+"   attempts" ,ThreadContext.get("testName"));
 
-		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping click action: Element not clickable after 3 attempts - " + locator);
+		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping click action: Element not clickable after " + maxAttempts + " attempts - " + locator);
 			return false;
 		    }
 		

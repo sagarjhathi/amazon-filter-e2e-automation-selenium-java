@@ -391,9 +391,9 @@ public class GenericUtility extends ProductListingPage{
 	    String text = "";
 	    int retryCount = 0;
 
-	    while (text.isEmpty() && retryCount < 2) {
+	    while (text.isEmpty() && retryCount < main.java.amazonfilterapplicatione2e.configManager.ConfigManager.getInt("retries.GenericUtility.fetchText", 2)) {
 	        try {
-	            WebElement element = safeAct.safeFindElement(locator);
+	            WebElement element = safeAct.safeFindElementIfPresent(locator);
 	            if (element != null) {
 	                text = element.getText().trim();
 	            } else {
@@ -454,7 +454,7 @@ public class GenericUtility extends ProductListingPage{
  public void clickMoreButtonIfPresent( SafeActions safeAct, GenericUtility genericUtility, By moreButton ) throws InterruptedException {
 	 
 	try {
-		 if(safeAct.safeFindElement(moreButton).isDisplayed()) {
+		 if(safeAct.safeFindElementIfPresent(moreButton) != null) {
 				genericUtility.smoothScrollToElement(moreButton);
 				safeAct.safeClick(moreButton);
 			

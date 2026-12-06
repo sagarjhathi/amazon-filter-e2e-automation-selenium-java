@@ -225,7 +225,7 @@ public class SharedFilterFlows extends BasePage {
 	 
 	try {
 		
-		WebElement productElement = safeAct.safeFindElement(productPage.getProductByIndex(productIndex));
+		WebElement productElement = safeAct.requireElement(productPage.getProductByIndex(productIndex));
 		genericUtility.smoothScrollToElement(productPage.getProductByIndex(productIndex));
 		log.info("[{}] Getting product by index in productNameListingPage loop", testName);
 		
@@ -296,7 +296,7 @@ try {
      }else {
     	 genericUtility.smoothScrollToElement(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
 
-         safeAct.safeClick(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+         safeAct.safeClickIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
 			 log.info("[{}] Within try block for clicking see more deatils within productNameListingPage loop", testName);
      }
 	}
