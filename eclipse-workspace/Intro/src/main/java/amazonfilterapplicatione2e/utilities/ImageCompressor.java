@@ -5,6 +5,7 @@ import java.io.IOException;
 
 import net.coobird.thumbnailator.Thumbnails;
 
+// Rewrites a screenshot with a lower quality to save space (Thumbnailator). ScreenshotUtilUpdated uses it when compressImage=true; the quality is imageCompressionQuality.
 public class ImageCompressor {
 
 	public static void compressImage(File src , String outPutPath, double outPutQuality) {

@@ -9,6 +9,8 @@ import com.aventstack.extentreports.reporter.configuration.Theme;
 
 import main.java.amazonfilterapplicatione2e.pathManager.PathManager;
 
+// Holds the ExtentReports object of the run and the Extent entry of each test. initReport starts the report (BaseTest), createTest and getTest are used by the listener
+// and the tests, and flush writes reports/ExtentReport.html.
 public class ReportManager {
 
 	

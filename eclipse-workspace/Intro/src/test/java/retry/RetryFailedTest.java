@@ -5,6 +5,8 @@ import org.testng.ITestResult;
 import java.util.Arrays;
 import java.util.List;
 
+// Decides whether a failed test runs once more: yes after a technical error (browser, timeout, ...), no after an assertion failure,
+// because a failed check is a real result and must not be hidden by a second run.
 public class RetryFailedTest implements IRetryAnalyzer {
 
     private int retryCount = 0;

@@ -10,6 +10,8 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
+// Builds a remote (Selenium Grid) driver for Firefox, Edge or Chrome.
+// Only DriverManager calls it, and only when <browser>.runOnGrid=true in UtilData.properties. It is false by default, so normal runs open a local browser.
 public class GlobalGridUtility {
 //This file and methods are with respect to the situation where the Local machine acts as Grid,Hub and also the Node is present on the same local machine.
 	

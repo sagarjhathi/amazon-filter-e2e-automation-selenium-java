@@ -10,6 +10,7 @@ import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 
 
+// Page object for the amazon.in home page: opens it, types the search term in the search bar and submits the search.
 public class AmazonLandingPage extends BasePage{
 
 	private  final Logger log = LoggerUtility.getLogger(AmazonLandingPage.class);

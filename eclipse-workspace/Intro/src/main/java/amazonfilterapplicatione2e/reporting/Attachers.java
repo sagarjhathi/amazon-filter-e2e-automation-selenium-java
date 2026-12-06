@@ -11,6 +11,7 @@ import com.aventstack.extentreports.MediaEntityBuilder;
 import io.qameta.allure.Allure;
 import main.java.amazonfilterapplicatione2e.pathManager.PathManager;
 
+// Adds the log files and screenshots of a test to its entry in the Extent report. TestListenerUpdated calls it when a test ends.
 public class Attachers {
 
 	

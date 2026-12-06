@@ -21,6 +21,9 @@ import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 
 
 
+// Owns the browser of each test thread (a ThreadLocal, so parallel tests never share one).
+//   initDriver()  builds Chrome, Firefox or Edge from the "browser" setting and the matching keys in UtilData.properties (local, or Selenium Grid when runOnGrid is true).
+//   getDriver()   returns the driver of the calling thread.   quitDriver()  closes it and forgets it.
 public class DriverManager  {
 
 

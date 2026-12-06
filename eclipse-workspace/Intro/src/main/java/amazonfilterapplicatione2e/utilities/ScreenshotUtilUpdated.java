@@ -15,6 +15,8 @@ import main.java.amazonfilterapplicatione2e.driverManager.DriverManager;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pathManager.PathManager;
 
+// Takes a screenshot of the current thread's browser and saves it as a .png in this test's screenshots folder (the name starts with the search term).
+// capture(...) takes any number of name parts, which are only used for the log. When compressImage=true the file is shrunk by ImageCompressor.
 public class ScreenshotUtilUpdated {
 
 	

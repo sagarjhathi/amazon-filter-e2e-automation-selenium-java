@@ -16,6 +16,8 @@ import java.time.Duration;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+// Safer versions of the basic browser actions (click, find one or many elements, click a filter option and confirm it) used by the pages and flows.
+// They try again when an element is stale or not ready, log what happened, and give up quietly instead of throwing when the element cannot be used.
 public class SafeActions extends BasePage{
    
 	private  final Logger log = LoggerUtility.getLogger(SafeActions.class);

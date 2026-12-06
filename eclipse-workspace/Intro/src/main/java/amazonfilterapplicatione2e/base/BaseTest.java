@@ -14,6 +14,10 @@ import main.java.amazonfilterapplicatione2e.driverManager.DriverManager;
 import main.java.amazonfilterapplicatione2e.pathManager.PathManager;
 import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 
+// Parent of the test classes. It prepares and cleans up around every test:
+//   @BeforeSuite : creates the run_<timestamp> folder (reports, logs, screenshots) and starts the Extent report.
+//   @BeforeMethod: names the test (method + search term + time), sets the logging context and opens a browser for that test only.
+//   @AfterMethod : clears the logging context and closes that test's browser.
 public class BaseTest { 	
 	
 	

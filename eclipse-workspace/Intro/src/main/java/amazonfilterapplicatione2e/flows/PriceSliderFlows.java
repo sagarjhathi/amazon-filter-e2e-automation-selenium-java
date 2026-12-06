@@ -16,6 +16,8 @@ import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
+// Flow for the price filter (the price range inputs). For each min/max pair it applies the range, reads the prices of the cards and returns them
+// together with the applied range, so the test can check that every price is inside the range. Both lists must have the same size.
 public class PriceSliderFlows extends BasePage{
 
 	

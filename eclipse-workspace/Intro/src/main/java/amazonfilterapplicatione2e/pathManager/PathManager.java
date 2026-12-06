@@ -6,6 +6,7 @@ package main.java.amazonfilterapplicatione2e.pathManager;
 import java.io.File;
 
 
+// Knows where the files of this run go: run_<timestamp>/reports, logs/<test> and screenshots/<test>. BaseTest sets the run folder once per run.
 public class PathManager {
 
     private static String runFolderPath;
