@@ -5,15 +5,15 @@ import java.util.List;
 
 import org.testng.annotations.DataProvider;
 
-import main.java.amazonfilterapplicatione2e.fileReader.ExcelReader;
 import main.java.amazonfilterapplicatione2e.fileReader.TestInputs;
 
+// Gives the tests their search terms. The provider "TestRuns" asks TestNG which test is asking and returns that test's filter terms from
+// data/filterCoverage.json (through TestInputs), one run per term.
 public class TestDataProvider {
 
-	 @DataProvider(name = "ExcelData")
-	    public Object[][] excelData() {
-	        return ExcelReader.readSingleColumn("data/Products.xlsx", "Products");
-	    }
+	// Removed 2026-12-06: the "ExcelData" data provider (read the search terms from data/Products.xlsx).
+	// It was replaced by "TestRuns" below, which reads data/filterCoverage.json. The Excel reader classes and
+	// Products.xlsx were deleted too; get them back from git history (before this cleanup) if ever needed.
 
 	// Every test uses this one provider. TestNG tells it which test is asking, and it returns
 	// the search terms written for that test in data/filterCoverage.json (one row per term).
