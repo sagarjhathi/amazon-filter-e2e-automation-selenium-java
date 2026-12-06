@@ -243,6 +243,30 @@ public class GenericUtility extends ProductListingPage{
 				+ String.join(", ", headings) + ". URL: " + url + ". Title: '" + title + "'.";
 	}
 
+
+	// Same as filterMissingReason, for an option that lives inside the "Delivery Day" group (Get It Today / by Tomorrow / in 2 Days).
+	// It adds the options that group DID show and takes a screenshot, so the report proves the option really was not offered
+	// (Amazon shows "Get It Today" only when same-day delivery exists) and the skip is not a locator problem.
+	public String deliveryOptionMissingReason(String optionName, String searchTerm) {
+		String shown;
+		try {
+			List<String> options = new ArrayList<>();
+			for (WebElement el : driver.findElements(By.xpath(
+					"//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base']"))) {
+				String text = el.getText().trim();
+				if (!text.isEmpty()) {
+					options.add(text);
+				}
+			}
+			shown = options.isEmpty() ? "The page has no Delivery Day group, or it showed no options."
+					: "The Delivery Day group showed: " + String.join(", ", options) + ".";
+		} catch (Exception e) {
+			log.warn("[{}] Could not read the Delivery Day options: {}", ThreadContext.get("testName"), e.getMessage());
+			shown = "The Delivery Day options could not be read.";
+		}
+		ScreenshotUtilUpdated.capture(ThreadContext.get("logFileName"), optionName, "not offered");
+		return filterMissingReason(optionName, searchTerm) + " " + shown;
+	}
 	// Skips the test, with the reason (the headings the page showed, the URL, the title), when the filter is not in the
 	// left navigation. A missing filter is a skip, never a pass.
 	public void skipIfFilterMissing(String heading, String searchTerm) {
@@ -261,10 +285,11 @@ public class GenericUtility extends ProductListingPage{
 	}
 
 	public boolean isElementInViewport(By locator) throws TimeoutException {
+	    // Callers use this for the optional "Show More" link, which many product pages do not have, so the wait is the short optional one (it was 10 s).
 	    log.info("[{}] Waiting until element is visible in viewport", ThreadContext.get("testName"));
 
 	    try {
-	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt("safeActionsOptionalWaitTime", 5)));
 	        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 
 	        JavascriptExecutor js = (JavascriptExecutor) driver;

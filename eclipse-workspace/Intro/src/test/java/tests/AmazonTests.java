@@ -68,7 +68,7 @@ public class AmazonTests extends BaseTest {
        
         if (!genericUtility.isElementVisible(productPage.getItByTomorrowUnderDeliveryDayFilterBy)) {
 		    log.warn("[{}]   Filter option 'Get It by Tomorrow' does not exist. Skipping the test.", testName);
-		    throw new SkipException(genericUtility.filterMissingReason("Get It by Tomorrow", input));
+		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It by Tomorrow", input));
 		}
         
 	
@@ -109,7 +109,7 @@ public class AmazonTests extends BaseTest {
 		 
  		if (!genericUtility.isElementVisible(productPage.getItInTwoDaysUnderDeliveryDayFilterBy)) {
  		    log.warn("[{}]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.", testName);
- 		    throw new SkipException(genericUtility.filterMissingReason("Get It in 2 Days", input));
+ 		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It in 2 Days", input));
  		}                 
 		            	
 		List<Object> result = deliveryFilterFlows.validateDeliveryFilterOptionsWithResult(productPage.getItInTwoDaysUnderDeliveryDayFilterBy);
@@ -154,7 +154,7 @@ public class AmazonTests extends BaseTest {
  		 String testName=ThreadContext.get("testName");
  		if (!genericUtility.isElementVisible(productPage.getItTodayUnderDeliveryDayFilterBy)) {
  		   log.warn("[{}]  Filter option 'Get It Today' does not exist. Skipping the test.", ThreadContext.get("testName"));
- 		    throw new SkipException(genericUtility.filterMissingReason("Get It Today", input));
+ 		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It Today", input));
  		}                   
 		            		
 		            		

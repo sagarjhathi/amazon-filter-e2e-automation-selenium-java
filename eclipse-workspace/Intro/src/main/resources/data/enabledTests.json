@@ -3,9 +3,9 @@
   "Battery":                               false,
   "Discount":                              false,
   "Screen Size":                           false,
-  "Storage Capacity":                      true,
+  "Storage Capacity":                      false,
   "Display Type":                          true,
-  "Processor Speed":                       true,
+  "Processor Speed":                       false,
   "Mobile Phone Primary Camera Resolution": false,
 
   "Operating System Version":              false,
