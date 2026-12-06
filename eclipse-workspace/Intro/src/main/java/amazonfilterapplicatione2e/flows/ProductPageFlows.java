@@ -283,8 +283,6 @@ public class ProductPageFlows extends BasePage {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.presenceOfElementLocated(productPage.pageOfferSellersBy));
 			pause(1000);
 
-			// OLD: 5 rounds, each scrolled the last seller into view and waited 1 s; it stopped at the first round with nothing new,
-			//      and the panel stopped at 10-11 sellers in the CI run (more load slowly, or only when the panel itself is scrolled).
 			// The panel lists about 12 offers and loads more as it is scrolled. Scroll the panel to its end and wait up to 2 s for new
 			// sellers; repeat until a whole wait brings none (or 5 rounds). Only then are the sellers read.
 			for (int round = 0; round < 5; round++) {

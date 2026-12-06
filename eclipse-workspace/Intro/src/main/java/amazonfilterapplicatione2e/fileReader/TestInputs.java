@@ -23,8 +23,9 @@ import com.google.gson.reflect.TypeToken;
 //
 // To run a filter for one more product, add the search term to that filter in filterCoverage.json.
 //
-// OLD: data/testInputs.json held one line per test method with its search terms. It was replaced by
-// filterCoverage.json (keyed by filter, not by test method) so the coverage reads like the left navigation.
+// History: an older version kept one line per test method in data/testInputs.json. filterCoverage.json is keyed by filter instead,
+// so the coverage reads like the left navigation of the site.
+//
 public class TestInputs {
 
 	// Which filter each test method checks (the old tests in AmazonTests and the card checks in CardFilterChecks). The name must match a key in filterCoverage.json.

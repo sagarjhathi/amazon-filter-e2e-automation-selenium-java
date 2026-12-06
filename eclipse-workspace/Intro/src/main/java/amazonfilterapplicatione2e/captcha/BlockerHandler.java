@@ -10,6 +10,11 @@ import org.testng.SkipException;
 import main.java.amazonfilterapplicatione2e.base.BasePage;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 
+// Clears pages that Amazon puts in the way, before a test goes on:
+//   - the bot-check ("Continue shopping") page is handed to CaptchaHandler;
+//   - a 503 "service unavailable" page is reloaded once (more reloads make Amazon throttle harder).
+// If the page stays blocked the test is SKIPPED with the reason "Blocked by Amazon", never failed. Nothing here tries to hide the browser from Amazon.
+// The check is light on purpose: it reads the address and the page size first. An earlier version read the whole page source twice per call (about 2.3 s per call).
 public class BlockerHandler extends BasePage {
 
 	private final Logger log = LoggerUtility.getLogger(BlockerHandler.class);
@@ -27,8 +32,7 @@ public class BlockerHandler extends BasePage {
 
 	private static final String CONTINUE_SHOPPING_XPATH =
 			"//*[translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='continue shopping']";
-	// [3.8] OLD: "//*[contains(text(),'Service Unavailable') or contains(text(),'rush hour')]" (it also matched the text inside <script> tags)
-	// NEW: script and style elements are left out, so only text the visitor can read counts.
+	// Script and style elements are left out, so only text the visitor can read counts (a plain text() match also hit the words inside <script> tags).
 	private static final String UNAVAILABLE_XPATH =
 			"//*[not(self::script or self::style)][contains(text(),'Service Unavailable') or contains(text(),'rush hour')]";
 
@@ -45,9 +49,6 @@ public class BlockerHandler extends BasePage {
 		if (captchaUrl || (smallPage && hasContinueShoppingButton())) {
 			captchaHandler.handleCaptcha();
 		} else if (smallPage && isServiceUnavailablePage()) {
-			// [3.8] OLD (one refresh, and nothing checked afterwards):
-			//   log.info("[{}] Service unavailable page detected. Refreshing...", ThreadContext.get("testName"));
-			//   driver.navigate().refresh();
 			reloadUntilAvailable();
 		}
 
@@ -93,7 +94,6 @@ public class BlockerHandler extends BasePage {
 				return; // the page is back
 			}
 		}
-		// OLD: throw new SkipException("Service unavailable (503) page persisted after " + UNAVAILABLE_RETRIES + " reloads. URL: " + driver.getCurrentUrl());
 		throw new SkipException("Blocked by Amazon: the service unavailable (503) page persisted after " + UNAVAILABLE_RETRIES + " reload. URL: " + driver.getCurrentUrl());
 	}
 
@@ -109,34 +109,4 @@ public class BlockerHandler extends BasePage {
 		}
 	}
 
-	// ====================================================================================================
-	// [3.6] OLD CODE, kept as comments. Two modes were compared; the light mode won and is now the only one.
-	//  - "full" read the whole page source twice per call (about 2.3 s on average over 210 calls).
-	//  - the first "light" version still ran two XPath searches over every element of every page.
-	// ====================================================================================================
-	//
-	// // Single entry point. blockers.light=false (default) -> original page-source checks,
-	// // blockers.light=true -> lightweight checks. Flip it with -Dblockers.light=true to compare.
-	// public void clearBlockers() {
-	// 	boolean light = ConfigManager.getBoolean("blockers.light", false);
-	// 	long start = System.currentTimeMillis();
-	// 	if (light) { clearBlockersLight(); } else { clearBlockersFull(); }
-	// 	log.info("[{}] clearBlockers ({}) took {} ms", ThreadContext.get("testName"), light ? "light" : "full", System.currentTimeMillis() - start);
-	// }
-	//
-	// // Original methods, unchanged: both read the full page source.
-	// public void clearBlockersFull() {
-	// 	captchaHandler.handleCaptcha();
-	// 	try {
-	// 		genericUtility.refreshIfServiceUnavailable();
-	// 	} catch (WebDriverException e) {
-	// 		log.warn("[{}] Service-unavailable check failed: {}", ThreadContext.get("testName"), e.getMessage());
-	// 	}
-	// }
-	//
-	// // First light version: detection by URL, title and two element lookups, on every page.
-	// public void clearBlockersLight() {
-	// 	if (isCaptchaPageLight()) { captchaHandler.handleCaptcha(); }
-	// 	else if (isServiceUnavailableLight()) { driver.navigate().refresh(); }
-	// }
 }
