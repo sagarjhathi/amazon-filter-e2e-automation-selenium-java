@@ -50,7 +50,7 @@ public class TestListenerUpdated implements ITestListener{
         Object isRetry = result.getAttribute("retry");
 
         if (isRetry != null) {
-            ReportManager.getTest().warning("Retry Attempt");
+            ReportManager.getTest().warning("Test did not finish (technical error), running it again: retry " + isRetry + ". The result below comes from the run that failed.");
             ReportManager.getTest().warning(result.getThrowable());
         } else {
             ReportManager.getTest().skip("Test Skipped");

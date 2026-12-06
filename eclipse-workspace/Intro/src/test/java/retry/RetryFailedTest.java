@@ -13,7 +13,7 @@ public class RetryFailedTest implements IRetryAnalyzer {
 
     private static final Logger log = LoggerUtility.getLogger(RetryFailedTest.class);
 
-    private static final int MAX_RETRIES = 1;   // retry only once
+    private static final int MAX_RETRIES = Math.max(0, main.java.amazonfilterapplicatione2e.configManager.ConfigManager.getInt("retries.RetryFailedTest.testRetries", 1));   // default: retry once
     private int retryCount = 0;                 // how many retries this test has used so far
 
     @Override
@@ -27,6 +27,8 @@ public class RetryFailedTest implements IRetryAnalyzer {
         // Retry only while the single allowed retry is unused.
         if (technicalError && retryCount < MAX_RETRIES) {
             retryCount++;
+            // The listener reads this to write "Retry n of m" into the Extent report, so a green test that needed a retry is visible.
+            result.setAttribute("retry", retryCount + " of " + MAX_RETRIES);
             log.info("Retrying test: {} due to {}", result.getName(), cause);
             return true;
         }
