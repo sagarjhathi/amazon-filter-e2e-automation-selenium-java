@@ -1,10 +1,8 @@
 package main.java.amazonfilterapplicatione2e.utilities;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
@@ -15,7 +13,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
@@ -374,37 +371,6 @@ public class GenericUtility extends ProductListingPage{
 }
     
 
-    public void refreshIfServiceUnavailable() {
-	    String pageSource = driver.getPageSource().toLowerCase();
-	    String title = driver.getTitle().toLowerCase();
-
-	    if (pageSource.contains("service unavailable") || 
-	        pageSource.contains("it's rush hour") || 
-	        title.contains("service unavailable") || 
-	        title.contains("oops")) {
-	        
-	        System.out.println("Detected error page. Refreshing...");
-	        driver.navigate().refresh();
-	    }
-	}
-    
-    
-   
-    
-	
-   
-
-    
-    public void scrollByPixel(int x, int y) {
-    	
-		log.info("[{}] Within scrollByPixel method", ThreadContext.get("testName"));
-        ((JavascriptExecutor) driver).executeScript("window.scrollBy(arguments[0], arguments[1]);", x, y);
-      
-       
-        
-    }
-    
-    
     public void smoothScrollToElement(By locator) {
         log.info("[{}] Within smoothScrollToElement method", ThreadContext.get("testName"));
 

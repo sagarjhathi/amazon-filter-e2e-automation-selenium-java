@@ -29,7 +29,7 @@ End-to-end tests for the product-list filters on Amazon India (amazon.in), writt
 | WebDriverManager | 6.1.0 | `pom.xml` |
 | Reporting | ExtentReports 5.1.2; Allure `allure-testng` 2.29.0 (`target/allure-results`) | `pom.xml` |
 | Logging | Log4j2 2.20.0, one log file per test | `pom.xml` |
-| Data and helpers | Gson 2.10.1, Apache POI 5.4.1, Failsafe 3.3.2, thumbnailator 0.4.21 | `pom.xml` |
+| Data and helpers | Gson 2.10.1, Apache POI 5.4.1, thumbnailator 0.4.21 | `pom.xml` |
 | Unused | `cucumber-java`, `cucumber-testng` are declared but unused (owner confirmed; removal is a backlog item) | `pom.xml` |
 | Browser | Chrome by default; Firefox and Edge configured; optional Selenium Grid | `UtilData.properties` |
 | CI | GitHub Actions on `windows-latest` (card `report` job on `ubuntu-latest`); Pages from `gh-pages` | `.github/workflows/` |

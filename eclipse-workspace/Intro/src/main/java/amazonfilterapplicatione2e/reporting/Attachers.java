@@ -5,8 +5,6 @@ import java.io.File;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.util.Arrays;
-import java.util.Comparator;
 
 import com.aventstack.extentreports.MediaEntityBuilder;
 

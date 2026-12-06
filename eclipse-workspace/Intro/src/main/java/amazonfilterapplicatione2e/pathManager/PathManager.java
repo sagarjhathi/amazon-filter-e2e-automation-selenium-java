@@ -5,7 +5,6 @@ package main.java.amazonfilterapplicatione2e.pathManager;
 
 import java.io.File;
 
-import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 
 public class PathManager {
 
@@ -16,10 +15,6 @@ public class PathManager {
         runFolderPath = path;
     }
 
-    public static String getRunFolderPath() {
-        return runFolderPath;
-    }    
-    
     public static String getRunFolder() {
         return runFolderPath;
     }
