@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -24,6 +25,8 @@ import main.java.amazonfilterapplicatione2e.base.BasePage;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Verdict;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
 // Flow for the delivery filters (Get It Today / by Tomorrow / in 2 Days, and Free Delivery). It clicks the option, confirms it shows as selected,
@@ -118,38 +121,40 @@ public class DeliveryFilterFlows extends BasePage{
 
 		log.info("[" + ThreadContext.get("testName") + "] this is the set  " + allowedDateParts);
 
-		// No Assert here on purpose — this is a flow method, not a test. It just checks each
-		// card and returns (isValid, text, index) so the actual test in AmazonTests decides
-		// what to assert on.
+		// Card flow: each card gets a verdict from CardChecks.deliveryVerdict (FITS, DOES_NOT_FIT, NO_VALUE).
+		// Strict (owner, D44): ONE card that prints a delivery line without an allowed day fails the test, and every such card is listed.
+		// A card that prints no delivery line at all is listed as "not judged", not failed. Nothing judged is a failure, never a pass.
+		// No Assert here on purpose: this is a flow method; the test in AmazonTests asserts on (isValid, text, index).
+		int judged = 0;
+		int firstBadIndex = -1;
+		List<String> notFitting = new ArrayList<>();
+		List<String> notJudged = new ArrayList<>();
 		for (int i = 0; i < deliveryElements.size(); i++) {
-			log.info("[{}] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method", ThreadContext.get("testName"));
-
 			String text = deliveryElements.get(i).getText();
-
-			boolean found = false;
-			for (String part : allowedDateParts) {
-				if (text.contains(part)) {
-					log.info("[{}] Checking if the allowedDateParts have the assert text — index {}, text: {}",
-							ThreadContext.get("testName"), i, text);
-					found = true;
-					break;
-				}
+			Verdict verdict = CardChecks.deliveryVerdict(text, allowedDateParts);
+			if (verdict == Verdict.NO_VALUE) {
+				notJudged.add("#" + i);
+				continue;
 			}
-			if (!found) {
-
-				log.info("[{}] Assert text not found within AllowedDateParts — index {}, text: {}",
-						ThreadContext.get("testName"), i, text);
-				// Fails fast here instead of soft-asserting like the other filter flows —
-				// delivery filters are the most dynamic/often-missing ones, so richer
-				// per-product diagnostics weren't worth the investment for this flow specifically.
-				return Arrays.asList(false, text, i);
+			judged++;
+			if (verdict == Verdict.DOES_NOT_FIT) {
+				if (firstBadIndex < 0) {
+					firstBadIndex = i;
+				}
+				notFitting.add("#" + i + ": " + text);
+				log.info("[{}] Card {} does not fit '{}': {}", ThreadContext.get("testName"), i, filterOption, text);
 			}
 		}
+		log.info("[{}] Delivery cards for '{}': {} judged, {} do not fit, {} not judged (no delivery line): {}", ThreadContext.get("testName"),
+				filterOption, judged, notFitting.size(), notJudged.size(), notJudged);
 
-		log.info("[{}] Returning the list with boolean values   Within validateDeliveryFilterOptionsWithResult method", ThreadContext.get("testName"));
-
-
-		return Arrays.asList(true, "All the things are valid no errors", -1);
+		if (judged == 0) {
+			return Arrays.asList(false, "No card showed a delivery line, so '" + filterOption + "' could not be checked (" + deliveryElements.size() + " cards read)", -1);
+		}
+		if (!notFitting.isEmpty()) {
+			return Arrays.asList(false, notFitting.size() + " of " + judged + " cards do not show an allowed day for '" + filterOption + "': " + String.join(" || ", notFitting), firstBadIndex);
+		}
+		return Arrays.asList(true, "All " + judged + " cards with a delivery line fit (" + notJudged.size() + " cards show none and were not judged)", -1);
 	}
 		
 	
