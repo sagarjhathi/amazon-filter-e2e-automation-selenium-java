@@ -3,7 +3,6 @@ package main.java.amazonfilterapplicatione2e.utilities;
 import java.io.File;  
 
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.OutputType;
@@ -39,7 +38,6 @@ public class ScreenshotUtilUpdated {
 	        	
 	        	//creating a final uniqe image file name
 	        	String finalPath= screenShotPath + File.separator + ThreadContext.get("testNameShort")+System.nanoTime()+".png";
-	        	System.out.println(finalPath+"   -->> final path if param exist");
 	        		        	
 	       
 	        	// capture
@@ -48,13 +46,11 @@ public class ScreenshotUtilUpdated {
 	        		  if(ConfigManager.getBoolean("compressImage", false)) {
 	                  	try{
 	                  		String imageQuality=ConfigManager.get("imageCompressionQuality");
-	                  		System.out.println(imageQuality);
 	                  		
 	                  		double parseImageQuality=Double.parseDouble(imageQuality);
-	                  		System.out.println(parseImageQuality);
 	                  		ImageCompressor.compressImage(src, finalPath,parseImageQuality);
 	                  	  }catch(Exception e) {
-	                  		  log.warn("[{}] compression quality / compressImage method failed, handling it the default way[No compression].", ThreadContext.get("testName"));
+	                  		  log.warn("[{}] compression failed ({}), saving the normal screenshot instead.", ThreadContext.get("testName"), e.getMessage());
 	                  		  FileUtils.copyFile(src, new File(finalPath));
 	                  	  }
 	                	  
@@ -66,7 +62,7 @@ public class ScreenshotUtilUpdated {
 	        	return finalPath;
 
 	        } catch (Exception e) {
-	            System.out.println("Screenshot failed: " + e.getMessage()+ThreadContext.get("testName"));
+	            log.warn("[{}] Screenshot failed: {}", ThreadContext.get("testName"), e.getMessage());
 	            return null;
 	        }
 	        

@@ -16,7 +16,6 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import main.java.amazonfilterapplicatione2e.base.BaseTest;
-import main.java.amazonfilterapplicatione2e.captcha.CaptchaHandler;
 import main.java.amazonfilterapplicatione2e.captcha.BlockerHandler;
 import main.java.amazonfilterapplicatione2e.fileReader.TestInputs;
 import main.java.amazonfilterapplicatione2e.flows.BrandFilterFlows;
@@ -58,25 +57,16 @@ public class AmazonTests extends BaseTest {
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
 		
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 	    GenericUtility genericUtility=new GenericUtility();
 	    DeliveryFilterFlows deliveryFilterFlows = new DeliveryFilterFlows();
 		
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();                   
-		ScreenshotUtilUpdated.capture(input);
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, true);
         String testName=ThreadContext.get("testName");
        
        
         if (!genericUtility.isElementVisible(productPage.getItByTomorrowUnderDeliveryDayFilterBy)) {
-		    System.out.println("Filter option 'Get It by Tomorrow' does not exist. Skipping the test.");
 		    log.warn("[{}]   Filter option 'Get It by Tomorrow' does not exist. Skipping the test.", testName);
 		    throw new SkipException(genericUtility.filterMissingReason("Get It by Tomorrow", input));
 		}
@@ -91,7 +81,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);      
 			
 		}
 	
@@ -106,7 +95,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		 
 		 AmazonLandingPage landingPage=new AmazonLandingPage();
-		 CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		 GenericUtility genericUtility=new GenericUtility();
 		 ProductListingPage productPage=new ProductListingPage();
@@ -114,19 +102,12 @@ public class AmazonTests extends BaseTest {
 		 
 		 ScreenshotUtilUpdated.capture(input);
 		 
-		 landingPage.openingLandingPage();
-			SafeActions safeAct = new SafeActions();
-			safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
- 		 blockerHandler.clearBlockers();
- 		 landingPage.givingInputWithinSearchBar(input);
-         landingPage.clickingOnSubmitSearchButton();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 
-		 blockerHandler.clearBlockers();   
 		 String testName=ThreadContext.get("testName");
 		 
 		 
  		if (!genericUtility.isElementVisible(productPage.getItInTwoDaysUnderDeliveryDayFilterBy)) {
- 		    System.out.println("Filter option 'Get It in 2 Days' does not exist. Skipping the test.");
  		    log.warn("[{}]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.", testName);
  		    throw new SkipException(genericUtility.filterMissingReason("Get It in 2 Days", input));
  		}                 
@@ -139,7 +120,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);      		
 	    
 		}
 	
@@ -154,7 +134,6 @@ public class AmazonTests extends BaseTest {
 		
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
  		ProductListingPage productPage=new ProductListingPage();
@@ -174,7 +153,6 @@ public class AmazonTests extends BaseTest {
  		
  		 String testName=ThreadContext.get("testName");
  		if (!genericUtility.isElementVisible(productPage.getItTodayUnderDeliveryDayFilterBy)) {
- 		    System.out.println("Filter option 'Get It Today' does not exist. Skipping the test.");
  		   log.warn("[{}]  Filter option 'Get It Today' does not exist. Skipping the test.", ThreadContext.get("testName"));
  		    throw new SkipException(genericUtility.filterMissingReason("Get It Today", input));
  		}                   
@@ -188,7 +166,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);                 		  
 		            	    
 	    
 	}
@@ -203,24 +180,16 @@ public class AmazonTests extends BaseTest {
 		
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
  		ProductListingPage productPage=new ProductListingPage();
  		DeliveryFilterFlows deliveryFilterFlows = new DeliveryFilterFlows();
 		
  		
- 		landingPage.openingLandingPage();
- 		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
- 		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
  		
  		 String testName=ThreadContext.get("testName");
  		if (!genericUtility.isElementVisible(productPage.eligibleForFreeDelivery)) {
- 		    System.out.println("Filter option 'Eligible for Free Delivery does not. Skipping the test.");
  		   log.warn("[{}]  Filter option 'Eligible for Free Delivery' does not exist. Skipping the test.", ThreadContext.get("testName"));
  		    throw new SkipException(genericUtility.filterMissingReason("Eligible for Free Delivery", input));
  		}                   
@@ -234,7 +203,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);                 		  
 		            	    
 	    
 	}
@@ -250,7 +218,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		SafeActions safeAct=new SafeActions();
@@ -259,17 +226,11 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 
 
-		landingPage.openingLandingPage();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 	
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("brands")) {
-			System.out.println("Filter option 'brands' does not exist in the list. Skipping the test.");
 			log.warn("[{}] Filter option 'brands' does not exist in the list. Skipping the test.", testName);
 			throw new SkipException(genericUtility.filterMissingReason("brands", input));
 		}
@@ -300,15 +261,12 @@ public class AmazonTests extends BaseTest {
 
 			if (!isValid) {
 				log.error("[{}] Brand validation failed for '{}'. {} mismatches found.", testName, brand, mismatches.size());
-				System.out.println("Brand validation failed for brand: " + brand);
 				for (String detail : mismatches) {
-					System.out.println(detail);
 					log.error("[{}]  Mismatch for '{}': {}", testName, brand, detail);
 					softAssert.fail(detail);
 				}
 			} else {
 				log.info("[{}] All product titles matched for brand: '{}'", testName, brand);
-				System.out.println("All product titles matched for brand: " + brand);
 			}
 		}
 
@@ -330,7 +288,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -339,20 +296,13 @@ public class AmazonTests extends BaseTest {
 		
 		
 		
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 		
 		
 		// The heading can differ per search term (for example "HDD Size" for laptops): see data/filterHeadings.json.
 		String heading = TestInputs.headingFor("Storage Capacity", input);
 		if (!genericUtility.filterCheckUnderList(heading)) {
-			System.out.println("Filter option 'Storage Capacity' does not exist in the list. Skipping the test.");
 			log.warn("[{}]  Filter option 'Storage Capacity' does not exist in the list. Skipping the test.", ThreadContext.get("testName"));
 			throw new SkipException(genericUtility.filterMissingReason(heading, input));
 		}
@@ -423,7 +373,6 @@ public class AmazonTests extends BaseTest {
 		
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -443,7 +392,6 @@ public class AmazonTests extends BaseTest {
 
 
 		if (!genericUtility.filterCheckUnderList("Price")) {
-			System.out.println("Filter option 'Price' does not exist in the list. Skipping the test.");
 			log.warn("[{}]   Filter option 'Price' does not exist in the list. Skipping the test.", testName);
 			throw new SkipException(genericUtility.filterMissingReason("Price", str));
 		}
@@ -466,18 +414,14 @@ public class AmazonTests extends BaseTest {
 
 			if (!isValid) {
 				log.error("[{}]  Validation failed for price range: {} - {}", testName, min, max);
-				System.out.println(" Validation failed for price range: " + min + " - " + max);
 				for (String msg : mismatches) {
-					System.out.println(msg);
 					log.error("[{}]  {}", testName, msg);
 					softAssert.fail(msg);
 				}
 
 			} else {
 				log.info("[{}]  Price range validated successfully: {} - {}", testName, min, max);
-				System.out.println("Price range validated: " + min + " - " + max);
 			}
-			System.out.println("------------------------------------------------------------");		
 			log.info("[{}] ------------------------------------------------------------", testName);
 		}
 
@@ -496,7 +440,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage = new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage =new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -504,18 +447,11 @@ public class AmazonTests extends BaseTest {
 		SharedFilterFlows sharedFilterFlows = new SharedFilterFlows();
 
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Battery Capacity")) {
 			log.warn("[{}]  Filter option 'Battery Capacity' does not exist in the list. Skipping the test.", testName);
-			System.out.println("Filter option 'Battery Capacity' does not exist in the list. Skipping the test.");
 			throw new SkipException(genericUtility.filterMissingReason("Battery Capacity", input));
 		}
 
@@ -592,7 +528,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
         ProductListingPage productPage=new ProductListingPage();
@@ -600,20 +535,13 @@ public class AmazonTests extends BaseTest {
         SoftAssert softAssert = new SoftAssert();
         
 
-        landingPage.openingLandingPage();
-    	SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-        blockerHandler.clearBlockers();
-        landingPage.givingInputWithinSearchBar(input);
-        landingPage.clickingOnSubmitSearchButton();
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
         String testName=ThreadContext.get("testName");
 
         // The heading can differ per search term (for example "HDD Size" for laptops): see data/filterHeadings.json.
         String heading = TestInputs.headingFor("Screen Size", input);
         if (!genericUtility.filterCheckUnderList(heading)) {
         	log.warn("[{}]  Filter option 'Display Size' does not exist in the list. Skipping the test.", testName);
-        	System.out.println("Filter option 'Display Size' does not exist in the list. Skipping the test.");
         	throw new SkipException(genericUtility.filterMissingReason(heading, input));
         }
 
@@ -688,7 +616,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
         GenericUtility genericUtility =new GenericUtility();
@@ -697,13 +624,7 @@ public class AmazonTests extends BaseTest {
         StringBuilder failureMessage = new StringBuilder();
 		
        
-        landingPage.openingLandingPage();
-    	SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-        blockerHandler.clearBlockers();
-        landingPage.givingInputWithinSearchBar(input);
-        landingPage.clickingOnSubmitSearchButton();
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
         String testName=ThreadContext.get("testName");
 
 
@@ -788,7 +709,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -796,17 +716,10 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Display Type")){
-			System.out.println("Filter option 'Display Type' does not exist. Skipping the test.");
 			log.warn("[{}]  Filter option 'Display Type' does not exist. Skipping the test.", testName);
 			throw new SkipException(genericUtility.filterMissingReason("Display Type", input));
 		}
@@ -883,24 +796,16 @@ public class AmazonTests extends BaseTest {
 		
 		GenericUtility genericUtility=new GenericUtility();
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		OperatingSystemFilterFlows operatingSystemFilterFlows = new OperatingSystemFilterFlows();
 		SoftAssert softAssert = new SoftAssert();
 		
 		
-		  landingPage.openingLandingPage();	
-			SafeActions safeAct = new SafeActions();
-			safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		  blockerHandler.clearBlockers();
-		  landingPage.givingInputWithinSearchBar(input);
-		  landingPage.clickingOnSubmitSearchButton();
-		  blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		  String testName=ThreadContext.get("testName");
 
 		  if (!genericUtility.filterCheckUnderList("Operating System", "Operating System Version")) {
-			  System.out.println("Filter option 'Operating System' or 'Operating System Version' does not exist in the list. Skipping the test.");
 			  log.warn("[{}]  Filter option 'Operating System' or 'Operating System Version' not found. Skipping test.", ThreadContext.get("testName"));
 			  throw new SkipException(genericUtility.filterMissingReason("Operating System", input));
 		  }
@@ -951,7 +856,6 @@ public class AmazonTests extends BaseTest {
 				  softAssert.fail(failureMessage.toString());
 			  } else {
 				  log.info("[{}]  Filter '{}' matched in at least one section.", testName, filter);
-				  System.out.println("Filter '" + filter + "' matched in at least one section of product details.");
 			  }
 		  }
 
@@ -972,7 +876,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility= new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -980,17 +883,10 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 		StringBuilder failureMessage = new StringBuilder();
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Mobile Phone Primary Camera Resolution")) {
-			System.out.println("Filter option 'Mobile Phone Primary Camera Resolution' does not exist in the list. Skipping the test.");
 			log.warn("[{}]   Filter 'Mobile Phone Primary Camera Resolution' not found. Skipping test.",
 					ThreadContext.get("testName"));
 			throw new SkipException(genericUtility.filterMissingReason("Mobile Phone Primary Camera Resolution", input));
@@ -1072,8 +968,6 @@ public class AmazonTests extends BaseTest {
 		
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		SafeActions act=new SafeActions();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -1081,17 +975,11 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 		
 
-		landingPage.openingLandingPage();
-		act.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Discount")) {
 			log.warn("[{}]   Filter 'Discount' not available. Skipping test.", ThreadContext.get("testName"));
-			System.out.println("Filter option 'Discount' does not exist in the list. Skipping the test.");
 			throw new SkipException(genericUtility.filterMissingReason("Discount", input));
 		}
 
@@ -1148,4 +1036,21 @@ public class AmazonTests extends BaseTest {
 		log.info("[{}]  Final assertion for Discount filter validation...", testName);
 		softAssert.assertAll(); 
 	}
+
+	// The steps every filter test starts with, in one place: open amazon.in, wait for the logo, clear any bot-check or 503 page,
+	// type the search term, submit it, and clear blockers again. (It used to be copied into each test.)
+	// screenshotAfterSearch = true also saves a screenshot of the results page right after the search (only "Get It by Tomorrow" does this).
+	private void openAmazonAndSearch(AmazonLandingPage landingPage, BlockerHandler blockerHandler, String searchTerm, boolean screenshotAfterSearch) throws InterruptedException {
+		landingPage.openingLandingPage();
+		SafeActions safeAct = new SafeActions();
+		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
+		blockerHandler.clearBlockers();
+		landingPage.givingInputWithinSearchBar(searchTerm);
+		landingPage.clickingOnSubmitSearchButton();
+		if (screenshotAfterSearch) {
+			ScreenshotUtilUpdated.capture(searchTerm);
+		}
+		blockerHandler.clearBlockers();
+	}
+
 }

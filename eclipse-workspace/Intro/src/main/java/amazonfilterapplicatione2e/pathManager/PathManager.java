@@ -28,21 +28,21 @@ public class PathManager {
         return getReportPath() + File.separator + "ExtentReport.html";
     }
 
+    // The folder of one test: <run folder>/<kind>/<test name>. A line logged outside any test has no test name
+    // (testName is null), and then the shared folder "Default" is used instead of failing.
+    private static String testFolder(String kind, String testName) {
+        String name = (testName != null) ? testName : "Default";
+        return getRunFolder() + File.separator + kind + File.separator + name;
+    }
+
+    // Where the log file of one test is written (log4j2.xml routes each test's lines here).
     public static String getLogPath(String testName) {
-    	if(testName!=null) {
-            return getRunFolder() + File.separator + "logs" + File.separator + testName;
-
-    	}else {
-            return getRunFolder() + File.separator + "logs" + File.separator + "Default";
-    	}
+        return testFolder("logs", testName);
     }
 
+    // Where the screenshots of one test are saved.
     public static String getScreenshotPath(String testName) {
-    	if(testName!=null) {
-            return getRunFolder() + File.separator + "screenshots" + File.separator + testName;
-    	}else {
-            return getRunFolder() + File.separator + "screenshots" + File.separator + "Default";
-    	}
+        return testFolder("screenshots", testName);
     }
-   
+
 }
