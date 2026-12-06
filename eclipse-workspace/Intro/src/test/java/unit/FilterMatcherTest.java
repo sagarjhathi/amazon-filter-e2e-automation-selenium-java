@@ -169,9 +169,9 @@ public class FilterMatcherTest {
 		assertTrue(BrandMatcher.titleHasBrand("Mi", "Redmi Note 15"));
 		assertTrue(BrandMatcher.titleHasBrand("Jio", "JioBharat V4 4G keypad phone"));
 		assertTrue(BrandMatcher.titleHasBrand("Creative", "Sound Blaster X5"));
-		// OLD: assertTrue(BrandMatcher.titleHasBrand("Leaf Studios", "Leaf Bass Headphones"));   (the "leaf" alias was removed: everyday word)
 		assertTrue(BrandMatcher.titleHasBrand("ANT Esports", "Ant Mouse Pad"));   // the "ant" alias is back
 		assertTrue(BrandMatcher.titleHasBrand("ANT Esports", "ANT Esports GM320 Mouse"));   // the brand name itself still passes
+		// "leaf" is deliberately NOT an alias for Leaf Studios (an everyday word), so "Leaf Bass Headphones" does not pass as that brand.
 	}
 
 	// An alias is looked up only in the brand's own list, so it cannot let another brand's product pass.

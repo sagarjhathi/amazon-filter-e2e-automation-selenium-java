@@ -22,6 +22,8 @@ import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 
 
+// Shared helpers that need the browser: reading and cleaning text and numbers from cards and product pages, waiting for product sections,
+// switching windows, scrolling, and applying or clearing one filter option. It extends ProductListingPage to reuse its locators.
 public class GenericUtility extends ProductListingPage{
 	
 	private  final Logger log = LoggerUtility.getLogger(GenericUtility.class);
@@ -54,55 +56,11 @@ public class GenericUtility extends ProductListingPage{
 
 	
 	
-	// // APPLY ONE FILTER OPTION SAFELY. Returns null when the option shows as selected, otherwise the reason it did not.
-	// //   1. click, then wait up to 10 s for the option to show as selected
-	// //   2. reload once (the click may have worked while the page did not update) and look again
-	// //   3. clear, then click a second time
-	// //   4. give up: clean up, so the next option is not applied on top of this one, and say why
-	// // listingUrl is the address of the results page before any option was applied (used by clearOption).
-	// public String applyOption(SafeActions safeAct, String filterName, String filterValue, String listingUrl) throws InterruptedException, TimeoutException {
-		// By clickBy = getfilterByTypeAndName(filterName, filterValue);
-		// By selectedBy = getAppliedfilterByTypeAndName(filterName, filterValue);
-
-		// if (safeAct.safeClickBooleanWithScreenShot(clickBy, filterName, filterValue) && isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// log.warn("[{}] '{}' does not show as selected. Reloading once.", ThreadContext.get("testName"), filterValue);
-		// driver.navigate().refresh();
-		// if (isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// log.warn("[{}] '{}' still does not show as selected. Clearing and clicking again.", ThreadContext.get("testName"), filterValue);
-		// clearOption(safeAct, selectedBy, listingUrl);
-		// if (safeAct.safeClickBooleanWithScreenShot(clickBy, filterName, filterValue) && isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// clearOption(safeAct, selectedBy, listingUrl);
-		// return "'" + filterValue + "' did not show as selected after the click, a reload and a second click";
-	// }
-
-	// // Clears the applied filter and confirms it is gone. If the Clear button does not do it (or throws), go back to the
-	// // stored address of the results page, so the next option starts from a clean page.
-	// public void clearOption(SafeActions safeAct, By selectedBy, String listingUrl) {
-		// try {
-			// if (!driver.findElements(clearButtonBy).isEmpty()) {
-				// safeAct.safeClick(clearButtonBy);
-			// }
-			// new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.invisibilityOfElementLocated(selectedBy));
-		// } catch (Exception e) {
-			// log.warn("[{}] Clear did not remove the option. Going back to the results page address.", ThreadContext.get("testName"));
-			// driver.get(listingUrl);
-		// }
-	// }
 
 	// APPLY ONE FILTER OPTION. Returns null when the option is applied, otherwise the reason it is not.
 	// "Applied" means the filter group's own "Clear" link is visible: Amazon shows it inside the group once an option is
 	// applied (see ProductListingPage.clearLinkBy). If it does not show within 10 s the option counts as NOT applied: log it,
 	// take a screenshot, and reload the results page (listingUrl) so the next option starts clean.
-	// OLD (commented above): clicked, looked for bold text, reloaded once, cleared and clicked again, then gave up.
 	public String applyOption(SafeActions safeAct, String filterName, String filterValue, String listingUrl) throws InterruptedException, TimeoutException {
 		By clearLinkBy = clearLinkBy(filterName);   // fails loudly when the page has no such group
 

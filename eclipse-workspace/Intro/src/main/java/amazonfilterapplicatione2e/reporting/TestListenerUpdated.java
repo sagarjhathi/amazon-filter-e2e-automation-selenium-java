@@ -6,6 +6,8 @@ import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 
+// TestNG listener (named in every runner XML). It creates the Extent entry when a test starts and records the result when it ends: pass, fail,
+// or skip (a skip shows its reason and stays Skipped, never Failed). It attaches the test's logs and screenshots and writes the report.
 public class TestListenerUpdated implements ITestListener{
 
 	
@@ -52,7 +54,6 @@ public class TestListenerUpdated implements ITestListener{
             ReportManager.getTest().warning(result.getThrowable());
         } else {
             ReportManager.getTest().skip("Test Skipped");
-            // OLD: ReportManager.getTest().fail(result.getThrowable());   (marked the skipped test as Failed in Extent)
             // Show the skip reason (the SkipException message) as info, so the test stays Skipped.
             if (result.getThrowable() != null) {
                 ReportManager.getTest().info("Skip reason: " + result.getThrowable().getMessage());
