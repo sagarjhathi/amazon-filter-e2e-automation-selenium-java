@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 
+import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
@@ -11,6 +12,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import main.java.amazonfilterapplicatione2e.driverManager.DriverManager;
+import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pathManager.PathManager;
 import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 
@@ -18,7 +20,10 @@ import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 //   @BeforeSuite : creates the run_<timestamp> folder (reports, logs, screenshots) and starts the Extent report.
 //   @BeforeMethod: names the test (method + search term + time), sets the logging context and opens a browser for that test only.
 //   @AfterMethod : clears the logging context and closes that test's browser.
-public class BaseTest { 	
+public class BaseTest {
+
+	// Used only for the run-level line in @BeforeSuite (no test is running yet, so it goes to the console, not to a test log file).
+	private static final Logger log = LoggerUtility.getLogger(BaseTest.class);
 	
 	
 	public WebDriver driver;
@@ -32,7 +37,7 @@ public class BaseTest {
 	      String runPath= System.getProperty("user.dir")
 	              + File.separator + "run_" + timestamp;
 	      
-	      System.out.println(runPath+"    RUN PATH HERE FOR TESTING");
+	      log.info("Run folder: {}", runPath);
 	      
 	      
 		  PathManager.setRunFolderPath(runPath);
@@ -49,7 +54,6 @@ public class BaseTest {
 
 	      String baseName = result.getMethod().getMethodName();
 	      
-	      System.out.println(baseName+"  =======  BASE NAME HERE ");
 	      String params = Arrays.toString(result.getParameters())
 	              .replaceAll("[\\[\\] ]", "")
 	              .replace(",", "_");
@@ -89,10 +93,7 @@ public class BaseTest {
 	  public void afterTest(ITestResult result) {
 		  
 	      String testName = ThreadContext.get("testName");
-	      System.out.println(testName+"    checking the test name being null");
 	      	      
-	      System.out.println("Looking logs in: " + PathManager.getLogPath(testName));
-	      System.out.println("Looking screenshots in: " + PathManager.getScreenshotPath(testName));
 	     
 	      
 	      ThreadContext.clearAll();

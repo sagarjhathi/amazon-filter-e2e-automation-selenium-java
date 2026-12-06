@@ -206,7 +206,7 @@ public OperatingSystemFilterFlows() {
 		    	int after = driver.getWindowHandles().size();
 
 				if (after == before) {
-					System.out.println("Before click and AFTER CLICK count is same , trying again");
+					log.info("[{}] {}", ThreadContext.get("testName"), "Before click and AFTER CLICK count is same , trying again");
 					safeAct.safeClick(productPage.getProductByIndex(productListIndex));
 		         }
 				
@@ -240,7 +240,6 @@ public OperatingSystemFilterFlows() {
 		        return result;
 
 		    } catch (Exception e) {
-		        System.out.println("Failed to validate product at index " + productListIndex + " for filter: " + filterValue);
 		        log.warn("[{}] Exception while processing product index={} filter='{}': {}",
 		                 ThreadContext.get("testName"), productListIndex, filterValue, e.getMessage());
 		        // Returns the partial result (matches SharedFilterFlows) instead of null — it

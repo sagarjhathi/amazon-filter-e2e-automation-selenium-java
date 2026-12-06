@@ -40,14 +40,13 @@ public class GenericUtility extends ProductListingPage{
 	    for (WebElement el : listOfFilterNameInLeftNav) {
 	    
 	        if (el.getText().trim().toLowerCase().equals(target)) {
-	            System.out.println(filterName + " matches with assert text here");
 	    		log.info("[{}] Found the Filter within the filter check List", ThreadContext.get("testName"));
 	            return true;
 	        }
 	    }
 
 
-	    System.out.println("Filter option '" + filterName + "' does not exist in the list. Skipping the test.");
+	    log.info("[{}] {}", ThreadContext.get("testName"), "Filter option '" + filterName + "' does not exist in the list. Skipping the test.");
 		log.info("[{}] Filter option does not exist within the filter check List", ThreadContext.get("testName"));
 	    return false;
 	}
@@ -316,14 +315,13 @@ public class GenericUtility extends ProductListingPage{
     }
     
     for (String filterName : filterNames) {
-        System.out.println(filterName+"  Filter list printing here from filter checklist function in generic utility function");
     }
 
     if (filterNames.contains(target1) ||filterNames.contains(target2) ) {
-        System.out.println(filterName1+ "  and " +filterName2 + " matches with assert text here");
+        log.info("[{}] {}", ThreadContext.get("testName"), filterName1+ "  and " +filterName2 + " matches with assert text here");
         return true;
     } else {
-        System.out.println("Filter option '" + filterName1 +"  " +filterName2+ "' does not exist in the list. Skipping the test.");
+        log.info("[{}] {}", ThreadContext.get("testName"), "Filter option '" + filterName1 +"  " +filterName2+ "' does not exist in the list. Skipping the test.");
         return false;
     }
 }
@@ -402,7 +400,7 @@ public class GenericUtility extends ProductListingPage{
 	           
 	            }
 	        } catch (Exception e) {
-	            System.out.println("Exception while fetching element text: " + e.getMessage());
+	            log.warn("[{}] {}", ThreadContext.get("testName"), "Exception while fetching element text: " + e.getMessage());
 	        }
 
 	        retryCount++;
@@ -554,13 +552,13 @@ public class GenericUtility extends ProductListingPage{
 
 		for (String handle : allWindowHandles) {
 			if (!handle.equals(currentWindowHandle)) {
-				System.out.println("Found the new window. Switching now...");
+				log.info("[{}] {}", ThreadContext.get("testName"), "Found the new window. Switching now...");
 				driver.switchTo().window(handle);
 				return;
 			}
 		}
 
-		System.out.println("No new window found to switch to.");
+		log.info("[{}] {}", ThreadContext.get("testName"), "No new window found to switch to.");
 	}
  
  

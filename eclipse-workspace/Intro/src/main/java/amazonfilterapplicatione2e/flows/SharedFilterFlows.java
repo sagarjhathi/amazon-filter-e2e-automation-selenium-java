@@ -100,7 +100,6 @@ public class SharedFilterFlows extends BasePage {
 			List<WebElement> inloopParent = safeAct.safeFindElements(filterOptionsBy);
 			if (inloopParent == null || filterOption > inloopParent.size() - 1) {
 				log.info("[{}] Limiting traversal to in-loop size to prevent IndexOutOfBoundsException in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-				System.out.println("Avoiding out of bounds issue by traversing only upto the inloop size");
 				return results;
 			}
 
@@ -155,7 +154,6 @@ public class SharedFilterFlows extends BasePage {
 				    break;
 				}
 				log.info("[{}] Within productNameListingPage loop in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-				System.out.println("inside the loop and product name is " + productNameListingPage.get(productIndex).getText());
 
 				Map<String, Object> productResult = readListingOnly
 						? readListingDiscount(productIndex, filterValue)
@@ -234,7 +232,6 @@ public class SharedFilterFlows extends BasePage {
 	
 		boolean isWindowOpened=genericUtility.openClickOnNewPage(productElement,beforeProductClick);
 
-		System.out.println("Product clicked with Ctrl+Click to open in new tab.");
 		log.info("[{}] Opened product in new tab via Ctrl+Click inside productNameListingPage loop", testName);
 
 		if(isWindowOpened) {
@@ -245,10 +242,8 @@ public class SharedFilterFlows extends BasePage {
 		}
 } catch (Exception e) {
 	log.info("[{}] Failed to Ctrl+Click product index " + productIndex+"  for filter value->"+filterValue, testName);
-    System.out.println("Failed to Ctrl+Click product index " + productIndex);
 }
 
-System.out.println("Clicked on the producct name new pop-up should open");
 log.info("[{}] Clicked product name to open in new tab from productNameListingPage loop", testName);
 
 // If the click didn't open a new tab, it may have navigated in the same tab (fine, keep going)
@@ -303,7 +298,6 @@ try {
 
          safeAct.safeClick(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
 			 log.info("[{}] Within try block for clicking see more deatils within productNameListingPage loop", testName);
-         System.out.println("'See More Details' clicked.");
      }
 	}
 

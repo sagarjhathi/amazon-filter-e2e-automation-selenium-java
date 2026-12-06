@@ -131,14 +131,10 @@ public class DeliveryFilterFlows extends BasePage{
 				if (text.contains(part)) {
 					log.info("[{}] Checking if the allowedDateParts have the assert text — index {}, text: {}",
 							ThreadContext.get("testName"), i, text);
-					System.out.println("Found the The text from delivery element --> " + text +
-							" | List size: " + deliveryElements.size() +
-							" | Index: " + i);
 					found = true;
 					break;
 				}
 			}
-			System.out.println("------------------------------------------------------");
 			if (!found) {
 
 				log.info("[{}] Assert text not found within AllowedDateParts — index {}, text: {}",
