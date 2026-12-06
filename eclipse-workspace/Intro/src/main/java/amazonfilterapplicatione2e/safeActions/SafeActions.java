@@ -66,10 +66,10 @@ public class SafeActions extends BasePage{
 
 	// ---- Optional actions: ONE short try, no page refresh, and false / null when the element is not there. ----
 	// Use these for things that exist only on some pages (a "See more" button, a seller section). A missing element costs
-	// safeActionsOptionalWaitTime seconds (default 3) instead of the full retry-and-refresh cycle.
+	// safeActionsOptionalWaitTime seconds (default 5) instead of the full retry-and-refresh cycle.
 
 	public boolean safeClickIfPresent(By locator) {
-		boolean clicked = clickWithRetries(locator, 1, false);
+		boolean clicked = clickWithRetries(locator, 2, false);   // 2nd try only after a blocked click or a stale element, never after a timeout
 		if (!clicked) {
 			log.info("[{}] Optional element not present, continuing the test: {}", ThreadContext.get("testName"), locator);
 		}
@@ -87,7 +87,7 @@ public class SafeActions extends BasePage{
 	}
 
 	private WebDriverWait optionalWait() {
-		return new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt("safeActionsOptionalWaitTime", 3)));
+		return new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt("safeActionsOptionalWaitTime", 5)));
 	}
 
 	// Waits for the element to be present, visible and clickable, then clicks it. Returns true when it clicked.
@@ -103,6 +103,9 @@ public class SafeActions extends BasePage{
 				log.info("[{}] Clicked {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
 				return true;
 			} catch (TimeoutException | ElementClickInterceptedException | StaleElementReferenceException e) {
+				if (!refreshBetween && e instanceof TimeoutException) {
+					break;   // an optional element that never showed up: do not wait again
+				}
 				log.info("[{}] Could not click {} (try {} of {}): {}", ThreadContext.get("testName"), locator, attempt, maxAttempts, e.getClass().getSimpleName());
 				if (refreshBetween && attempt < maxAttempts) {
 					driver.navigate().refresh();

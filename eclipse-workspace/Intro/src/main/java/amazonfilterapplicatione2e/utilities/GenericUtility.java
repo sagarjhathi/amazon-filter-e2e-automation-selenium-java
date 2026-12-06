@@ -1,4 +1,5 @@
 package main.java.amazonfilterapplicatione2e.utilities;
+import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -391,7 +392,8 @@ public class GenericUtility extends ProductListingPage{
 	    String text = "";
 	    int retryCount = 0;
 
-	    while (text.isEmpty() && retryCount < main.java.amazonfilterapplicatione2e.configManager.ConfigManager.getInt("retries.GenericUtility.fetchText", 2)) {
+	    int maxTries = Math.max(1, ConfigManager.getInt("retries.GenericUtility.fetchText", 2));
+	    while (text.isEmpty() && retryCount < maxTries) {
 	        try {
 	            WebElement element = safeAct.safeFindElementIfPresent(locator);
 	            if (element != null) {

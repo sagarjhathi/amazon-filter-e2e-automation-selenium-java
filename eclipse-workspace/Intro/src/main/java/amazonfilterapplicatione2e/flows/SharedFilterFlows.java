@@ -294,9 +294,12 @@ try {
      	ScreenshotUtilUpdated.capture(testName, filterValue, productNamePlusIndex);
 			log.info("[{}] Within Try block  clicking 'show more' hence Taking screen shot available button on ui", testName);
      }else {
-    	 genericUtility.smoothScrollToElement(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
-
-         safeAct.safeClickIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    	 // The button exists only on some product pages. Look for it with the short optional wait FIRST: scrolling to a missing
+    	 // button used to cost a full wait-refresh-wait (about 13 s) before the optional click even started.
+    	 if (safeAct.safeFindElementIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy) != null) {
+    		 genericUtility.smoothScrollToElement(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    		 safeAct.safeClickIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    	 }
 			 log.info("[{}] Within try block for clicking see more deatils within productNameListingPage loop", testName);
      }
 	}
