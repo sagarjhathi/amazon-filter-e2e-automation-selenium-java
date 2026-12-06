@@ -190,7 +190,6 @@ public class CardFilterFlows extends BasePage {
 			clickSeeMoreIfShowing(filterName, optionLinks);
 
 			long start = System.currentTimeMillis();
-			// OLD: String clickProblem = clickOption(filterName, option);
 			String clickProblem = clickOptionWithRetry(filterName, optionLinks, option);
 			blockerHandler.clearBlockers();
 

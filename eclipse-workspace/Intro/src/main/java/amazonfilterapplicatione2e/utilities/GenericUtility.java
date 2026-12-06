@@ -1,10 +1,9 @@
 package main.java.amazonfilterapplicatione2e.utilities;
+import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
@@ -15,7 +14,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
@@ -25,6 +23,8 @@ import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 
 
+// Shared helpers that need the browser: reading and cleaning text and numbers from cards and product pages, waiting for product sections,
+// switching windows, scrolling, and applying or clearing one filter option. It extends ProductListingPage to reuse its locators.
 public class GenericUtility extends ProductListingPage{
 	
 	private  final Logger log = LoggerUtility.getLogger(GenericUtility.class);
@@ -41,14 +41,13 @@ public class GenericUtility extends ProductListingPage{
 	    for (WebElement el : listOfFilterNameInLeftNav) {
 	    
 	        if (el.getText().trim().toLowerCase().equals(target)) {
-	            System.out.println(filterName + " matches with assert text here");
 	    		log.info("[{}] Found the Filter within the filter check List", ThreadContext.get("testName"));
 	            return true;
 	        }
 	    }
 
 
-	    System.out.println("Filter option '" + filterName + "' does not exist in the list. Skipping the test.");
+	    log.info("[{}] {}", ThreadContext.get("testName"), "Filter option '" + filterName + "' does not exist in the list. Skipping the test.");
 		log.info("[{}] Filter option does not exist within the filter check List", ThreadContext.get("testName"));
 	    return false;
 	}
@@ -57,55 +56,11 @@ public class GenericUtility extends ProductListingPage{
 
 	
 	
-	// // APPLY ONE FILTER OPTION SAFELY. Returns null when the option shows as selected, otherwise the reason it did not.
-	// //   1. click, then wait up to 10 s for the option to show as selected
-	// //   2. reload once (the click may have worked while the page did not update) and look again
-	// //   3. clear, then click a second time
-	// //   4. give up: clean up, so the next option is not applied on top of this one, and say why
-	// // listingUrl is the address of the results page before any option was applied (used by clearOption).
-	// public String applyOption(SafeActions safeAct, String filterName, String filterValue, String listingUrl) throws InterruptedException, TimeoutException {
-		// By clickBy = getfilterByTypeAndName(filterName, filterValue);
-		// By selectedBy = getAppliedfilterByTypeAndName(filterName, filterValue);
-
-		// if (safeAct.safeClickBooleanWithScreenShot(clickBy, filterName, filterValue) && isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// log.warn("[{}] '{}' does not show as selected. Reloading once.", ThreadContext.get("testName"), filterValue);
-		// driver.navigate().refresh();
-		// if (isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// log.warn("[{}] '{}' still does not show as selected. Clearing and clicking again.", ThreadContext.get("testName"), filterValue);
-		// clearOption(safeAct, selectedBy, listingUrl);
-		// if (safeAct.safeClickBooleanWithScreenShot(clickBy, filterName, filterValue) && isElementVisible(selectedBy)) {
-			// return null;
-		// }
-
-		// clearOption(safeAct, selectedBy, listingUrl);
-		// return "'" + filterValue + "' did not show as selected after the click, a reload and a second click";
-	// }
-
-	// // Clears the applied filter and confirms it is gone. If the Clear button does not do it (or throws), go back to the
-	// // stored address of the results page, so the next option starts from a clean page.
-	// public void clearOption(SafeActions safeAct, By selectedBy, String listingUrl) {
-		// try {
-			// if (!driver.findElements(clearButtonBy).isEmpty()) {
-				// safeAct.safeClick(clearButtonBy);
-			// }
-			// new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.invisibilityOfElementLocated(selectedBy));
-		// } catch (Exception e) {
-			// log.warn("[{}] Clear did not remove the option. Going back to the results page address.", ThreadContext.get("testName"));
-			// driver.get(listingUrl);
-		// }
-	// }
 
 	// APPLY ONE FILTER OPTION. Returns null when the option is applied, otherwise the reason it is not.
 	// "Applied" means the filter group's own "Clear" link is visible: Amazon shows it inside the group once an option is
 	// applied (see ProductListingPage.clearLinkBy). If it does not show within 10 s the option counts as NOT applied: log it,
 	// take a screenshot, and reload the results page (listingUrl) so the next option starts clean.
-	// OLD (commented above): clicked, looked for bold text, reloaded once, cleared and clicked again, then gave up.
 	public String applyOption(SafeActions safeAct, String filterName, String filterValue, String listingUrl) throws InterruptedException, TimeoutException {
 		By clearLinkBy = clearLinkBy(filterName);   // fails loudly when the page has no such group
 
@@ -288,6 +243,30 @@ public class GenericUtility extends ProductListingPage{
 				+ String.join(", ", headings) + ". URL: " + url + ". Title: '" + title + "'.";
 	}
 
+
+	// Same as filterMissingReason, for an option that lives inside the "Delivery Day" group (Get It Today / by Tomorrow / in 2 Days).
+	// It adds the options that group DID show and takes a screenshot, so the report proves the option really was not offered
+	// (Amazon shows "Get It Today" only when same-day delivery exists) and the skip is not a locator problem.
+	public String deliveryOptionMissingReason(String optionName, String searchTerm) {
+		String shown;
+		try {
+			List<String> options = new ArrayList<>();
+			for (WebElement el : driver.findElements(By.xpath(
+					"//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base']"))) {
+				String text = el.getText().trim();
+				if (!text.isEmpty()) {
+					options.add(text);
+				}
+			}
+			shown = options.isEmpty() ? "The page has no Delivery Day group, or it showed no options."
+					: "The Delivery Day group showed: " + String.join(", ", options) + ".";
+		} catch (Exception e) {
+			log.warn("[{}] Could not read the Delivery Day options: {}", ThreadContext.get("testName"), e.getMessage());
+			shown = "The Delivery Day options could not be read.";
+		}
+		ScreenshotUtilUpdated.capture(ThreadContext.get("logFileName"), optionName, "not offered");
+		return filterMissingReason(optionName, searchTerm) + " " + shown;
+	}
 	// Skips the test, with the reason (the headings the page showed, the URL, the title), when the filter is not in the
 	// left navigation. A missing filter is a skip, never a pass.
 	public void skipIfFilterMissing(String heading, String searchTerm) {
@@ -306,10 +285,11 @@ public class GenericUtility extends ProductListingPage{
 	}
 
 	public boolean isElementInViewport(By locator) throws TimeoutException {
+	    // Callers use this for the optional "Show More" link, which many product pages do not have, so the wait is the short optional one (it was 10 s).
 	    log.info("[{}] Waiting until element is visible in viewport", ThreadContext.get("testName"));
 
 	    try {
-	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigManager.getInt("safeActionsOptionalWaitTime", 5)));
 	        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 
 	        JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -361,50 +341,18 @@ public class GenericUtility extends ProductListingPage{
     }
     
     for (String filterName : filterNames) {
-        System.out.println(filterName+"  Filter list printing here from filter checklist function in generic utility function");
     }
 
     if (filterNames.contains(target1) ||filterNames.contains(target2) ) {
-        System.out.println(filterName1+ "  and " +filterName2 + " matches with assert text here");
+        log.info("[{}] {}", ThreadContext.get("testName"), filterName1+ "  and " +filterName2 + " matches with assert text here");
         return true;
     } else {
-        System.out.println("Filter option '" + filterName1 +"  " +filterName2+ "' does not exist in the list. Skipping the test.");
+        log.info("[{}] {}", ThreadContext.get("testName"), "Filter option '" + filterName1 +"  " +filterName2+ "' does not exist in the list. Skipping the test.");
         return false;
     }
 }
     
 
-    public void refreshIfServiceUnavailable() {
-	    String pageSource = driver.getPageSource().toLowerCase();
-	    String title = driver.getTitle().toLowerCase();
-
-	    if (pageSource.contains("service unavailable") || 
-	        pageSource.contains("it's rush hour") || 
-	        title.contains("service unavailable") || 
-	        title.contains("oops")) {
-	        
-	        System.out.println("Detected error page. Refreshing...");
-	        driver.navigate().refresh();
-	    }
-	}
-    
-    
-   
-    
-	
-   
-
-    
-    public void scrollByPixel(int x, int y) {
-    	
-		log.info("[{}] Within scrollByPixel method", ThreadContext.get("testName"));
-        ((JavascriptExecutor) driver).executeScript("window.scrollBy(arguments[0], arguments[1]);", x, y);
-      
-       
-        
-    }
-    
-    
     public void smoothScrollToElement(By locator) {
         log.info("[{}] Within smoothScrollToElement method", ThreadContext.get("testName"));
 
@@ -466,25 +414,22 @@ public class GenericUtility extends ProductListingPage{
 
 
  public String fetchTextWithRetries(By locator, SafeActions safeAct) {
-	    String text = "";
-	    int retryCount = 0;
-
-	    while (text.isEmpty() && retryCount < 2) {
+	    int maxTries = Math.max(1, ConfigManager.getInt("retries.GenericUtility.fetchText", 2));
+	    for (int attempt = 1; attempt <= maxTries; attempt++) {
 	        try {
-	            WebElement element = safeAct.safeFindElement(locator);
-	            if (element != null) {
-	                text = element.getText().trim();
-	            } else {
-	           
+	            WebElement element = safeAct.safeFindElementIfPresent(locator);
+	            if (element == null) {
+	                return "";   // the optional lookup already waited; asking again would only add waiting time
+	            }
+	            String text = element.getText().trim();
+	            if (!text.isEmpty()) {
+	                return text;
 	            }
 	        } catch (Exception e) {
-	            System.out.println("Exception while fetching element text: " + e.getMessage());
+	            log.warn("[{}] {}", ThreadContext.get("testName"), "Exception while fetching element text: " + e.getMessage());
 	        }
-
-	        retryCount++;
 	    }
-
-	    return text;
+	    return "";
 	}
 
  
@@ -532,7 +477,7 @@ public class GenericUtility extends ProductListingPage{
  public void clickMoreButtonIfPresent( SafeActions safeAct, GenericUtility genericUtility, By moreButton ) throws InterruptedException {
 	 
 	try {
-		 if(safeAct.safeFindElement(moreButton).isDisplayed()) {
+		 if(safeAct.safeFindElementIfPresent(moreButton) != null) {
 				genericUtility.smoothScrollToElement(moreButton);
 				safeAct.safeClick(moreButton);
 			
@@ -630,13 +575,13 @@ public class GenericUtility extends ProductListingPage{
 
 		for (String handle : allWindowHandles) {
 			if (!handle.equals(currentWindowHandle)) {
-				System.out.println("Found the new window. Switching now...");
+				log.info("[{}] {}", ThreadContext.get("testName"), "Found the new window. Switching now...");
 				driver.switchTo().window(handle);
 				return;
 			}
 		}
 
-		System.out.println("No new window found to switch to.");
+		log.info("[{}] {}", ThreadContext.get("testName"), "No new window found to switch to.");
 	}
  
  

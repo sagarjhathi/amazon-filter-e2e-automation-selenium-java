@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -125,6 +124,23 @@ public class CardChecks {
 	public static final CardRule DISCOUNT = new CardRule("Discount",
 			"the discount the card prints is within 5 points of the option's level or higher (a card that prints none is not judged)", 0.4,
 			(option, card) -> card.discount.isEmpty() ? Verdict.NO_VALUE : firstNumber(card.discount) >= firstNumber(option) - 5 ? Verdict.FITS : Verdict.DOES_NOT_FIT);
+
+	// A delivery filter (Get It Today / by Tomorrow / in 2 Days, Eligible for Free Delivery) judged on ONE result card's text.
+	// allowedParts are the words or dates the option accepts (for example "Tomorrow", "7 Dec"). A card that prints no delivery line at all
+	// (no "delivery" and no "get it by", for example "Currently unavailable") is NO_VALUE: listed, not judged. A card that prints one
+	// but none of the allowed parts does NOT fit (for example only "FREE delivery Tue, 8 Dec" under "Get It by Tomorrow").
+	public static Verdict deliveryVerdict(String cardText, java.util.Set<String> allowedParts) {
+		String lower = cardText == null ? "" : cardText.toLowerCase();
+		if (!lower.contains("delivery") && !lower.contains("get it by")) {
+			return Verdict.NO_VALUE;
+		}
+		for (String part : allowedParts) {
+			if (cardText.contains(part)) {
+				return Verdict.FITS;
+			}
+		}
+		return Verdict.DOES_NOT_FIT;
+	}
 
 	// The price of the card is inside the range. A side that is open (null) has no limit.
 	public static Judged priceVerdict(Card card, Double min, Double max) {

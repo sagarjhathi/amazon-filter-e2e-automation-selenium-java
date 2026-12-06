@@ -20,6 +20,9 @@ import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
+// The shared flow behind most older tests. For each option of a filter: click it, confirm it shows as applied (the filter group's own "Clear" link),
+// open the first products (or, when readListingOnly is true, read only the result cards) and collect the details of each product into one map.
+// The test then compares these maps with the filter. How many options and products are used comes from ConfigManager.getLimit (UtilData.properties, IS_CRON).
 public class SharedFilterFlows extends BasePage {
 
 	
@@ -49,7 +52,6 @@ public class SharedFilterFlows extends BasePage {
 	}
 
 	// readListingOnly = true reads only the card in the results list (used by the Discount test) and opens no product page.
-	// OLD signature: applyFilterAndValidateProductsWithResult(By filterOptionsBy, String filterName)
 	public List<Map<String, Object>> applyFilterAndValidateProductsWithResult(By filterOptionsBy, String filterName, boolean readListingOnly) throws InterruptedException, TimeoutException {
 
 		log.info("[{}] Within applyFilterAndValidateProductsWithResult method", ThreadContext.get("testName"));
@@ -76,37 +78,6 @@ public class SharedFilterFlows extends BasePage {
 		
 		int filterOptionSize=filterOptions.size();
 		
-		// if(isCron) {
-
-			// log.info("[{}] Execution is scheduled type /CRON Job on CI Hence refering to CI keys from UtilData", ThreadContext.get("testName"));
-
-			// System.out.println("Execution is scheduled type /CRON Job on CI Hence refering to CI keys from UtilData");
-
-			// boolean runAll= ConfigManager.getBoolean("runForAllFilterOptionsCI", false);
-			// System.out.println("runAll is"+runAll);
-			// if(runAll==false) {
-				// int overideFilteOptionsCountDefault=ConfigManager.getInt("overideFilteOptionsCountDefault");
-				// filterOptionSize=ConfigManager.getInt("overideFilteOptionsCount", overideFilteOptionsCountDefault);
-				// System.out.println(filterOptionSize +" is the  filterOptionSize");
-			// }
-
-
-		// }else {
-		
-			// log.info("[{}] Execution is Not CRON Job Hence refering to normal keys from UtilData", ThreadContext.get("testName"));
-
-	    	// System.out.println("Execution is Not CRON Job Hence refering to normal keys from UtilData");
-			
-		    // boolean runAll= ConfigManager.getBoolean("runForAllFilterOptions", false);
-	     	// if(runAll==false) {
-	     	// int overideFilteOptionsCountDefault=ConfigManager.getInt("overideFilteOptionsCountDefault");
-			// filterOptionSize=ConfigManager.getInt("overideFilteOptionsCount", overideFilteOptionsCountDefault);
-			// System.out.println(filterOptionSize +" is the  filterOptionSize");
-		   // }
-		
-		
-		// }
-		// OLD: the commented if/else above read the *CI or normal keys and did not know "all" or the page size.
 		// How many filter options to run: a number or "all", never more than the page shows (see ConfigManager.getLimit).
 		// Discount (readListingOnly) has its own keys.
 		if (readListingOnly) {
@@ -129,7 +100,6 @@ public class SharedFilterFlows extends BasePage {
 			List<WebElement> inloopParent = safeAct.safeFindElements(filterOptionsBy);
 			if (inloopParent == null || filterOption > inloopParent.size() - 1) {
 				log.info("[{}] Limiting traversal to in-loop size to prevent IndexOutOfBoundsException in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-				System.out.println("Avoiding out of bounds issue by traversing only upto the inloop size");
 				return results;
 			}
 
@@ -142,21 +112,6 @@ public class SharedFilterFlows extends BasePage {
 				continue;
 			}
 
-			// if (!safeAct.safeClickBooleanWithScreenShot(productPage.getfilterByTypeAndName(filterName, filterValue),filterName,filterValue)) {
-				// System.out.println("Filter click failed for: " + filterValue + ". Skipping this filter option.");
-				// continue;
-			// }
-
-			// blockerHandler.clearBlockers();
-
-			// // The option must show as selected (bold). If it does not, the products below are not filtered,
-			// // so checking them proves nothing: record it, skip this option, and carry on with the next one.
-			// if (!genericUtility.isElementVisible(productPage.getAppliedfilterByTypeAndName(filterName, filterValue))) {
-				// log.error("[{}] Filter '{}' = '{}' does not show as applied after the click", ThreadContext.get("testName"), filterName, filterValue);
-				// notAppliedOptions.add(filterValue);
-				// continue;
-			// }
-			// OLD: the commented lines above clicked once and gave up on the option when it did not show as selected.
 			// Click, check it shows as selected (reload once and click again if it does not): see GenericUtility.applyOption.
 			// If it still does not, the products below are not filtered, so record the reason, skip this option, and go on.
 			String notApplied = genericUtility.applyOption(safeAct, filterName, filterValue, listingUrl);
@@ -176,31 +131,6 @@ public class SharedFilterFlows extends BasePage {
 			int productNameListingPageSize=productNameListingPage.size();
 			
 			
-			// if(isCron) {
-				// log.info("[{}] Execution is scheduled type /CRON Job on CI Hence refering to CI keys from UtilData", ThreadContext.get("testName"));
-
-				// boolean runAllProducts= ConfigManager.getBoolean("runForAllProductsUnderListingCI", false);
-				// if(runAllProducts==false) {
-					// int overideProductsListingCountDefault=ConfigManager.getInt("overideProductsListingCountDefault");
-					// productNameListingPageSize=ConfigManager.getInt("overideProductsListingCount", overideProductsListingCountDefault);
-					// System.out.println(productNameListingPageSize +" is the  overideProductsListingCount");
-					// log.info("[{}] Limiting traversal to in-loop size to prevent IndexOutOfBoundsException in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-
-				// }
-			// }else {
-				
-				// log.info("[{}] Execution is Not CRON Job Hence refering to normal keys from UtilData", ThreadContext.get("testName"));
-
-				// boolean runAllProducts= ConfigManager.getBoolean("runForAllProductsUnderListing", false);
-				// if(runAllProducts==false) {
-					
-					// int overideProductsListingCountDefault=ConfigManager.getInt("overideProductsListingCountDefault");
-
-					// productNameListingPageSize=ConfigManager.getInt("overideProductsListingCount", overideProductsListingCountDefault);
-					// System.out.println(productNameListingPageSize +" is the  overideProductsListingCount");
-				// }
-			// }
-			// OLD: the commented if/else above did not know "all" or the page size.
 			// How many products (Discount: cards) to read per option. Discount has its own key.
 			if (readListingOnly) {
 				productNameListingPageSize = ConfigManager.getLimit("discountCardsPerOption", productNameListingPageSize);
@@ -224,9 +154,7 @@ public class SharedFilterFlows extends BasePage {
 				    break;
 				}
 				log.info("[{}] Within productNameListingPage loop in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-				System.out.println("inside the loop and product name is " + productNameListingPage.get(productIndex).getText());
 
-				// OLD: Map<String, Object> productResult = applyFilterOptionsAndFetchProductDetailsGlobal(productIndex, filterValue, currentWindow, safeAct);
 				Map<String, Object> productResult = readListingOnly
 						? readListingDiscount(productIndex, filterValue)
 						: applyFilterOptionsAndFetchProductDetailsGlobal(productIndex, filterValue, currentWindow, safeAct);
@@ -238,8 +166,6 @@ public class SharedFilterFlows extends BasePage {
 
 			}
 
-			// OLD: safeAct.safeClick(productPage.clearButtonBy);
-			// OLD: genericUtility.clearOption(safeAct, productPage.getAppliedfilterByTypeAndName(filterName, filterValue), listingUrl);
 			genericUtility.clearOption(safeAct, filterName, listingUrl);
 			log.info("[{}] Clearing the filter value ->"+filterValue+"within productNameListingPage loop", ThreadContext.get("testName"));
 
@@ -299,14 +225,13 @@ public class SharedFilterFlows extends BasePage {
 	 
 	try {
 		
-		WebElement productElement = safeAct.safeFindElement(productPage.getProductByIndex(productIndex));
+		WebElement productElement = safeAct.requireElement(productPage.getProductByIndex(productIndex));
 		genericUtility.smoothScrollToElement(productPage.getProductByIndex(productIndex));
 		log.info("[{}] Getting product by index in productNameListingPage loop", testName);
 		
 	
 		boolean isWindowOpened=genericUtility.openClickOnNewPage(productElement,beforeProductClick);
 
-		System.out.println("Product clicked with Ctrl+Click to open in new tab.");
 		log.info("[{}] Opened product in new tab via Ctrl+Click inside productNameListingPage loop", testName);
 
 		if(isWindowOpened) {
@@ -317,10 +242,8 @@ public class SharedFilterFlows extends BasePage {
 		}
 } catch (Exception e) {
 	log.info("[{}] Failed to Ctrl+Click product index " + productIndex+"  for filter value->"+filterValue, testName);
-    System.out.println("Failed to Ctrl+Click product index " + productIndex);
 }
 
-System.out.println("Clicked on the producct name new pop-up should open");
 log.info("[{}] Clicked product name to open in new tab from productNameListingPage loop", testName);
 
 // If the click didn't open a new tab, it may have navigated in the same tab (fine, keep going)
@@ -332,7 +255,6 @@ try {
 	log.warn("[{}] Blocker on product page did not clear: {}", testName, e.getMessage());
 }
 
-// OLD: boolean productPageLoaded = genericUtility.isElementInViewport(productPage.productNameIndividualPage);
 // (said "not loaded" for about half of the loaded pages: a wrapped title is covered by its parent at the centre point)
 boolean productPageLoaded = genericUtility.isElementVisible(productPage.productNameIndividualPage);
 if (!productPageLoaded) {
@@ -346,11 +268,8 @@ String name="";
 try {
 if (productPageLoaded) {
 name = genericUtility.fetchTextWithRetries(productPage.productNameIndividualPage, safeAct);
-// OLD: String keyFeatures = genericUtility.fetchTextWithRetries(productPage.productKeyFeatureBlock, safeAct);
 String keyFeatures = sectionPresent[1] ? genericUtility.fetchTextWithRetries(productPage.productKeyFeatureBlock, safeAct) : "";
-// OLD: String about = genericUtility.fetchTextWithRetries(productPage.aboutThisItemBulletPoint, safeAct);
 String about = sectionPresent[2] ? genericUtility.fetchTextWithRetries(productPage.aboutThisItemBulletPoint, safeAct) : "";
-// OLD: String techDetails = genericUtility.fetchTextWithRetries(productPage.technicalDetailsBlockIndividualPage, safeAct);
 String techDetails = sectionPresent[3] ? genericUtility.fetchTextWithRetries(productPage.technicalDetailsBlockIndividualPage, safeAct) : "";
 
 genericUtility.addFieldIfPresent("title",name ,filterValue,productIndex,productResult);
@@ -375,11 +294,13 @@ try {
      	ScreenshotUtilUpdated.capture(testName, filterValue, productNamePlusIndex);
 			log.info("[{}] Within Try block  clicking 'show more' hence Taking screen shot available button on ui", testName);
      }else {
-    	 genericUtility.smoothScrollToElement(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
-
-         safeAct.safeClick(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    	 // The button exists only on some product pages. Look for it with the short optional wait FIRST: scrolling to a missing
+    	 // button used to cost a full wait-refresh-wait (about 13 s) before the optional click even started.
+    	 if (safeAct.safeFindElementIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy) != null) {
+    		 genericUtility.smoothScrollToElement(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    		 safeAct.safeClickIfPresent(genericUtility.seeMoreProductDetailsButtonIndividualPageBy);
+    	 }
 			 log.info("[{}] Within try block for clicking see more deatils within productNameListingPage loop", testName);
-         System.out.println("'See More Details' clicked.");
      }
 	}
 

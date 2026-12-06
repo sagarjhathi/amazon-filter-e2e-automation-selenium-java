@@ -20,6 +20,8 @@ import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
+// Flow for the Operating System filter (older main-suite test). For each option it applies the filter, opens the first products and reads the operating system
+// from the product page details, so the test can compare it with the option. Returns one result per product.
 public class OperatingSystemFilterFlows extends BasePage{
 
 	
@@ -78,20 +80,6 @@ public OperatingSystemFilterFlows() {
 		boolean isCron = Boolean.parseBoolean(System.getenv("IS_CRON"));
 
 		int filterOptionSize=filterOptions.size();
-		// if(isCron) {
-			// boolean runAll= ConfigManager.getBoolean("runForAllFilterOptionsCI", false);
-			// if(runAll==false) {
-				// int overideFilteOptionsCountDefault=ConfigManager.getInt("overideFilteOptionsCountDefault");
-				// filterOptionSize=ConfigManager.getInt("overideFilteOptionsCount", overideFilteOptionsCountDefault);
-			// }
-		// } else {
-			// boolean runAll= ConfigManager.getBoolean("runForAllFilterOptions", false);
-			// if(runAll==false) {
-				// int overideFilteOptionsCountDefault=ConfigManager.getInt("overideFilteOptionsCountDefault");
-				// filterOptionSize=ConfigManager.getInt("overideFilteOptionsCount", overideFilteOptionsCountDefault);
-			// }
-		// }
-		// OLD: the commented if/else above did not know "all" or the page size (see ConfigManager.getLimit).
 		if (isCron) {
 			filterOptionSize = ConfigManager.getLimit("runForAllFilterOptionsCI", "overideFilteOptionsCount", filterOptions.size());
 		} else {
@@ -130,12 +118,6 @@ public OperatingSystemFilterFlows() {
 
 			// safeClickBooleanWithScreenShot also clicks Amazon's "See more" toggle for this
 			// filter (before and after clicking the option) — expansion isn't done explicitly
-			// if (!safeAct.safeClickBooleanWithScreenShot(productPage.getfilterByTypeAndName(filterName, str),filterName,str)) {
-				// System.out.println("Filter click failed for: " + str);
-				// log.info("[{}] Checking if The Filter is being applied else continuing to next filter , filter option ->"+str+"  ", ThreadContext.get("testName"));
-				// continue;
-			// }
-			// OLD: the commented lines above clicked once and did not check that the option was selected.
 			// Click, check it shows as selected (reload once and click again if it does not): see GenericUtility.applyOption.
 			String notApplied = genericUtility.applyOption(safeAct, filterName, str, listingUrl);
 			if (notApplied != null) {
@@ -151,22 +133,6 @@ public OperatingSystemFilterFlows() {
 
 			// Default to the real fetched list size 
 			int productNameListingPageSize=productNameListingPage.size();
-			// if(isCron) {
-				// boolean runAllProducts= ConfigManager.getBoolean("runForAllProductsUnderListingCI", false);
-				// if(runAllProducts==false) {
-					// int overideProductsListingCountDefault=ConfigManager.getInt("overideProductsListingCountDefault");
-					// productNameListingPageSize=ConfigManager.getInt("overideProductsListingCount", overideProductsListingCountDefault);
-					// System.out.println(productNameListingPageSize +" is the  overideProductsListingCount");
-				// }
-			// } else {
-				// boolean runAllProducts= ConfigManager.getBoolean("runForAllProductsUnderListing", false);
-				// if(runAllProducts==false) {
-					// int overideProductsListingCountDefault=ConfigManager.getInt("overideProductsListingCountDefault");
-					// productNameListingPageSize=ConfigManager.getInt("overideProductsListingCount", overideProductsListingCountDefault);
-					// System.out.println(productNameListingPageSize +" is the  overideProductsListingCount");
-				// }
-			// }
-			// OLD: the commented if/else above did not know "all" or the page size (see ConfigManager.getLimit).
 			if (isCron) {
 				productNameListingPageSize = ConfigManager.getLimit("runForAllProductsUnderListingCI", "overideProductsListingCount", productNameListingPageSize);
 			} else {
@@ -182,8 +148,6 @@ public OperatingSystemFilterFlows() {
 				allResults.add(result);
 			}
 
-			// OLD: safeAct.safeClick(productPage.clearButtonBy);
-			// OLD: genericUtility.clearOption(safeAct, productPage.getAppliedfilterByTypeAndName(filterName, str), listingUrl);
 			genericUtility.clearOption(safeAct, filterName, listingUrl);
 			if (i % 10 == 0 && i != 0) {
 				driver.navigate().refresh();
@@ -242,7 +206,7 @@ public OperatingSystemFilterFlows() {
 		    	int after = driver.getWindowHandles().size();
 
 				if (after == before) {
-					System.out.println("Before click and AFTER CLICK count is same , trying again");
+					log.info("[{}] {}", ThreadContext.get("testName"), "Before click and AFTER CLICK count is same , trying again");
 					safeAct.safeClick(productPage.getProductByIndex(productListIndex));
 		         }
 				
@@ -276,7 +240,6 @@ public OperatingSystemFilterFlows() {
 		        return result;
 
 		    } catch (Exception e) {
-		        System.out.println("Failed to validate product at index " + productListIndex + " for filter: " + filterValue);
 		        log.warn("[{}] Exception while processing product index={} filter='{}': {}",
 		                 ThreadContext.get("testName"), productListIndex, filterValue, e.getMessage());
 		        // Returns the partial result (matches SharedFilterFlows) instead of null — it

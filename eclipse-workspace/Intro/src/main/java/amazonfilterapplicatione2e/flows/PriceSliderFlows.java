@@ -16,6 +16,8 @@ import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
+// Flow for the price filter (the price range inputs). For each min/max pair it applies the range, reads the prices of the cards and returns them
+// together with the applied range, so the test can check that every price is inside the range. Both lists must have the same size.
 public class PriceSliderFlows extends BasePage{
 
 	
@@ -55,8 +57,8 @@ public class PriceSliderFlows extends BasePage{
 				String urlBeforeApply = driver.getCurrentUrl();
 
 				// Apply slider
-				genericUtility.setSliderValue(safeAct.safeFindElement(productPage.priceMinSliderButton), min);
-				genericUtility.setSliderValue(safeAct.safeFindElement(productPage.priceMaxSliderButton), max);
+				genericUtility.setSliderValue(safeAct.requireElement(productPage.priceMinSliderButton), min);
+				genericUtility.setSliderValue(safeAct.requireElement(productPage.priceMaxSliderButton), max);
 
 				// Wait for the URL to actually change and carry a price filter - this is what
 				// distinguishes "this iteration's filter applied" from stale state left over from
@@ -67,8 +69,8 @@ public class PriceSliderFlows extends BasePage{
 						&& d.getCurrentUrl().contains("low-price")
 						&& d.getCurrentUrl().contains("high-price"));
 
-				String maxPriceApplied = safeAct.safeFindElement(productPage.maxPriceFilterApplied).getText();
-				String minPriceApplied = safeAct.safeFindElement(productPage.minPriceFilterApplied).getText();
+				String maxPriceApplied = safeAct.requireElement(productPage.maxPriceFilterApplied).getText();
+				String minPriceApplied = safeAct.requireElement(productPage.minPriceFilterApplied).getText();
 
 				// Now safely fetch new prices
 				List<String> prices = new ArrayList<>();

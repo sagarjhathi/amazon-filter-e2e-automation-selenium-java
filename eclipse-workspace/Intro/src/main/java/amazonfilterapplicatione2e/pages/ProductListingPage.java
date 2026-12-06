@@ -1,35 +1,17 @@
 package main.java.amazonfilterapplicatione2e.pages;
-import java.time.LocalDate;  
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Set;
-import java.util.concurrent.TimeoutException;
 
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedCondition;
-import org.testng.Assert;
 import main.java.amazonfilterapplicatione2e.base.BasePage;
-import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
-import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
-import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 
 
+// Page object for the results page and the product page. It holds the locators (fields ending in By) for the left navigation, the cards and the product details,
+// and small single-page actions. The locator of one filter option is built from the filter name in getfilterByTypeAndName (click) and getAppliedfilterByTypeAndName (selected).
 public class ProductListingPage extends  BasePage{
 
 	private  final Logger log = LoggerUtility.getLogger(ProductListingPage.class);
@@ -156,7 +138,6 @@ public class ProductListingPage extends  BasePage{
 	
 	public 	By seeMoreProductDetailsButtonIndividualPageBy=By.xpath("//a[@id='seeMoreDetailsLink']");
 	
-	// OLD (replaced by clearLinkBy, which is scoped to one filter group): public By clearButtonBy=By.xpath("//span[@class='a-size-base a-color-base' and text()='Clear']");
 
 	public By seeMoreButtonIndividualPage=By.xpath("//span[@class='a-expander-prompt' and text()='Show More']");
 	
@@ -197,7 +178,6 @@ public class ProductListingPage extends  BasePage{
 		case "screensize" :
 			return By.xpath("//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Screen Size']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='"+ filterOption + "']");
 		default:
-			// OLD: throw new IllegalArgumentException("Unknown filter type: " + filterName);
 			// Any other name is used as the heading itself (for example "HDD Size"), so a new filter needs no new case.
 			return optionUnderHeading(filterName, filterOption);
 			
@@ -232,12 +212,10 @@ public class ProductListingPage extends  BasePage{
 		case "Operating System Version":
 			return By.xpath("//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Operating System Version']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='"+ filterOption + "']");
 		case "brandsold":
-			// OLD: return By.xpath("//ul[@id='filter-p_123']//span[@class='a-size-base a-color-base' and text()='"+ filterOption + "']");   (a copy of the click locator: a selected brand has the extra class a-text-bold, so it was never found)
 			return By.xpath("//ul[@id='filter-p_123']//span[@class='a-size-base a-color-base a-text-bold' and text()='"+ filterOption + "']");
 		case "screensize" :
 			return By.xpath("//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Screen Size']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='"+ filterOption + "']");
 		default:
-			// OLD: throw new IllegalArgumentException("Unknown filter type: " + filterName);
 			// Any other name is used as the heading itself (for example "HDD Size"), so a new filter needs no new case.
 			return selectedOptionUnderHeading(filterName, filterOption);
 			
@@ -398,7 +376,6 @@ public class ProductListingPage extends  BasePage{
 	// (Card B0HNN14N6R in Card #27: card text "₹499 (₹49,900/100 g) M.R.P: ₹1,299"). The M.R.P. is the LAST one, so the last block is used.
 	// UNVERIFIED live: seen only in the RAW log of that card; a card with only a unit price and no M.R.P. would give the unit price,
 	// but such a card has no printed discount, so the self-check does not judge it.
-	// OLD: public By cardMrpBy = By.xpath(".//span[contains(@class,'a-price') and contains(@class,'a-text-price')]//span[@class='a-offscreen']");
 	public By cardMrpBy = By.xpath("(.//span[contains(@class,'a-price') and contains(@class,'a-text-price')]//span[@class='a-offscreen'])[last()]");
 	public By cardRatingBy = By.xpath(".//span[@class='a-icon-alt'][contains(.,'out of 5 stars')]");   // "4.1 out of 5 stars"
 	public By cardDeliveryBy = By.xpath(".//div[@data-cy='delivery-recipe']");
@@ -408,7 +385,6 @@ public class ProductListingPage extends  BasePage{
 	public By priceRangeLinksBy = By.xpath("//div[@id='priceRefinements']//li[starts-with(@id,'p_36/dynamic-picker')]//a");
 	// Amazon replaced the "Clear" link of this section with the text "Reset price range". It shows only while a range is applied.
 	// UNVERIFIED: whether it is an <a>, a <button> or a <span>, so no tag is required (the first match is used).
-	// OLD: public By priceClearLinkBy = By.xpath("//div[@id='priceRefinements']//a[normalize-space(.)='Clear']");
 	public By priceClearLinkBy = By.xpath("//div[@id='priceRefinements']//*[normalize-space(.)='Reset price range']");
 
 	// The price blocks of one card, for the log when a card does not agree with itself: every ".a-price" element with its
@@ -516,7 +492,6 @@ public class ProductListingPage extends  BasePage{
 			return By.xpath("//span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Screen Size']");
 		
 		default:
-			// OLD: throw new IllegalArgumentException("Unknown filter type: " + filterName);
 			// Any other name is used as the heading itself (for example "HDD Size"), so a new filter needs no new case.
 			return headingBy(filterName);
 		}

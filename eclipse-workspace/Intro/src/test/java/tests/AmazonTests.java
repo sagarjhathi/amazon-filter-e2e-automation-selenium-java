@@ -1,39 +1,21 @@
 package test.java.tests;
 
 import static org.testng.Assert.expectThrows;       
-import java.time.Duration; 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.SkipException;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import main.java.amazonfilterapplicatione2e.base.BaseTest;
-import main.java.amazonfilterapplicatione2e.captcha.CaptchaHandler;
 import main.java.amazonfilterapplicatione2e.captcha.BlockerHandler;
 import main.java.amazonfilterapplicatione2e.fileReader.TestInputs;
 import main.java.amazonfilterapplicatione2e.flows.BrandFilterFlows;
@@ -49,11 +31,14 @@ import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.FilterMatcher;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
-import test.java.retry.RetryFailedTest;
 import test.testDataProvider.TestDataProvider;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+// The older (main suite) tests, one method per filter. Every test follows the same flow:
+//   1. open amazon.in, search the term, clear any bot-check or 503 page (BlockerHandler);
+//   2. if the filter is not shown for this term: SkipException with the reason (never a bare return, which TestNG counts as a pass);
+//   3. a flow class (SharedFilterFlows and the others) applies each option and collects what the products show;
+//   4. the test compares that with the option (FilterMatcher) using soft asserts, and fails if the filter was shown but nothing could be checked.
+// The groups (BatteryProcessorStorage, BrandsScreenSizeTypeCamEtc, DeliveryPriceOs) are the CI shards. Search terms come from data/filterCoverage.json.
 public class AmazonTests extends BaseTest {
 
 	
@@ -62,7 +47,6 @@ public class AmazonTests extends BaseTest {
 	
 	
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "DeliveryPriceOs" }
 		)
@@ -73,30 +57,18 @@ public class AmazonTests extends BaseTest {
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
 		
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 	    GenericUtility genericUtility=new GenericUtility();
 	    DeliveryFilterFlows deliveryFilterFlows = new DeliveryFilterFlows();
 		
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();                   
-		ScreenshotUtilUpdated.capture(input);
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, true);
         String testName=ThreadContext.get("testName");
        
        
-        // OLD: if (!genericUtility.isElementInViewport(productPage.getItByTomorrowUnderDeliveryDayFilterBy)) {   (also needed the option to be the top element at its centre)
         if (!genericUtility.isElementVisible(productPage.getItByTomorrowUnderDeliveryDayFilterBy)) {
-		    System.out.println("Filter option 'Get It by Tomorrow' does not exist. Skipping the test.");
 		    log.warn("[{}]   Filter option 'Get It by Tomorrow' does not exist. Skipping the test.", testName);
-		    // OLD: return;   (TestNG counts a plain return as a PASS)
-		    // OLD: throw new SkipException("Filter 'Get It by Tomorrow' is not available for the search term '" + input + "'");
-		    throw new SkipException(genericUtility.filterMissingReason("Get It by Tomorrow", input));
+		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It by Tomorrow", input));
 		}
         
 	
@@ -109,14 +81,12 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);      
 			
 		}
 	
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class,groups = { "DeliveryPriceOs" }
 		)
@@ -125,7 +95,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		 
 		 AmazonLandingPage landingPage=new AmazonLandingPage();
-		 CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		 GenericUtility genericUtility=new GenericUtility();
 		 ProductListingPage productPage=new ProductListingPage();
@@ -133,24 +102,14 @@ public class AmazonTests extends BaseTest {
 		 
 		 ScreenshotUtilUpdated.capture(input);
 		 
-		 landingPage.openingLandingPage();
-			SafeActions safeAct = new SafeActions();
-			safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
- 		 blockerHandler.clearBlockers();
- 		 landingPage.givingInputWithinSearchBar(input);
-         landingPage.clickingOnSubmitSearchButton();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 
-		 blockerHandler.clearBlockers();   
 		 String testName=ThreadContext.get("testName");
 		 
 		 
- 		// OLD: if (!genericUtility.isElementInViewport(productPage.getItInTwoDaysUnderDeliveryDayFilterBy)) {   (also needed the option to be the top element at its centre)
  		if (!genericUtility.isElementVisible(productPage.getItInTwoDaysUnderDeliveryDayFilterBy)) {
- 		    System.out.println("Filter option 'Get It in 2 Days' does not exist. Skipping the test.");
  		    log.warn("[{}]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.", testName);
- 		    // OLD: return;   (TestNG counts a plain return as a PASS)
- 		    // OLD: throw new SkipException("Filter 'Get It in 2 Days' is not available for the search term '" + input + "'");
- 		    throw new SkipException(genericUtility.filterMissingReason("Get It in 2 Days", input));
+ 		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It in 2 Days", input));
  		}                 
 		            	
 		List<Object> result = deliveryFilterFlows.validateDeliveryFilterOptionsWithResult(productPage.getItInTwoDaysUnderDeliveryDayFilterBy);
@@ -161,7 +120,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);      		
 	    
 		}
 	
@@ -169,7 +127,6 @@ public class AmazonTests extends BaseTest {
 
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "DeliveryPriceOs" }
 		)
@@ -177,7 +134,6 @@ public class AmazonTests extends BaseTest {
 		
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
  		ProductListingPage productPage=new ProductListingPage();
@@ -196,13 +152,9 @@ public class AmazonTests extends BaseTest {
  		blockerHandler.clearBlockers();
  		
  		 String testName=ThreadContext.get("testName");
- 		// OLD: if (!genericUtility.isElementInViewport(productPage.getItTodayUnderDeliveryDayFilterBy)) {   (also needed the option to be the top element at its centre)
  		if (!genericUtility.isElementVisible(productPage.getItTodayUnderDeliveryDayFilterBy)) {
- 		    System.out.println("Filter option 'Get It Today' does not exist. Skipping the test.");
  		   log.warn("[{}]  Filter option 'Get It Today' does not exist. Skipping the test.", ThreadContext.get("testName"));
- 		    // OLD: return;   (TestNG counts a plain return as a PASS)
- 		    // OLD: throw new SkipException("Filter 'Get It Today' is not available for the search term '" + input + "'");
- 		    throw new SkipException(genericUtility.filterMissingReason("Get It Today", input));
+ 		    throw new SkipException(genericUtility.deliveryOptionMissingReason("Get It Today", input));
  		}                   
 		            		
 		            		
@@ -214,7 +166,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);                 		  
 		            	    
 	    
 	}
@@ -222,7 +173,6 @@ public class AmazonTests extends BaseTest {
 	
 	
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "DeliveryPriceOs" }
 		)
@@ -230,28 +180,17 @@ public class AmazonTests extends BaseTest {
 		
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
  		ProductListingPage productPage=new ProductListingPage();
  		DeliveryFilterFlows deliveryFilterFlows = new DeliveryFilterFlows();
 		
  		
- 		landingPage.openingLandingPage();
- 		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
- 		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
  		
  		 String testName=ThreadContext.get("testName");
- 		// OLD: if (!genericUtility.isElementInViewport(productPage.eligibleForFreeDelivery)) {   (also needed the option to be the top element at its centre)
  		if (!genericUtility.isElementVisible(productPage.eligibleForFreeDelivery)) {
- 		    System.out.println("Filter option 'Eligible for Free Delivery does not. Skipping the test.");
  		   log.warn("[{}]  Filter option 'Eligible for Free Delivery' does not exist. Skipping the test.", ThreadContext.get("testName"));
- 		    // OLD: return;   (TestNG counts a plain return as a PASS)
- 		    // OLD: throw new SkipException("Filter 'Eligible for Free Delivery' is not available for the search term '" + input + "'");
  		    throw new SkipException(genericUtility.filterMissingReason("Eligible for Free Delivery", input));
  		}                   
 		            		
@@ -264,7 +203,6 @@ public class AmazonTests extends BaseTest {
 	    
 	    log.info("[{}] Asserting delivery filter: isValid={}, index={}, text={}",testName, isValid, productIndex, productName);
 	    Assert.assertTrue(isValid,"Delivery filter validation failed at index " + productIndex + ". Text: " + productName);
-	    System.out.println(isValid+"  Text from function =>"+productName+" index no is "+productIndex);                 		  
 		            	    
 	    
 	}
@@ -272,7 +210,6 @@ public class AmazonTests extends BaseTest {
 	
 	
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BrandsScreenSizeTypeCamEtc" }
 		)
@@ -281,7 +218,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		SafeActions safeAct=new SafeActions();
@@ -290,20 +226,12 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 
 
-		landingPage.openingLandingPage();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 	
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("brands")) {
-			System.out.println("Filter option 'brands' does not exist in the list. Skipping the test.");
 			log.warn("[{}] Filter option 'brands' does not exist in the list. Skipping the test.", testName);
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'brands' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason("brands", input));
 		}
 
@@ -321,7 +249,6 @@ public class AmazonTests extends BaseTest {
 
 
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(allResults != null && !allResults.isEmpty(), ...)   (an assertion failure is never retried)
 		// Every brand should show as applied (soft: the other checks still run).
 		softAssert.assertTrue(brandFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", brandFilterFlows.notAppliedOptions));
 		genericUtility.requireSome(allResults == null ? 0 : allResults.size(), "No products were validated for the filter 'brands' (search term '" + input + "')");
@@ -334,15 +261,12 @@ public class AmazonTests extends BaseTest {
 
 			if (!isValid) {
 				log.error("[{}] Brand validation failed for '{}'. {} mismatches found.", testName, brand, mismatches.size());
-				System.out.println("Brand validation failed for brand: " + brand);
 				for (String detail : mismatches) {
-					System.out.println(detail);
 					log.error("[{}]  Mismatch for '{}': {}", testName, brand, detail);
 					softAssert.fail(detail);
 				}
 			} else {
 				log.info("[{}] All product titles matched for brand: '{}'", testName, brand);
-				System.out.println("All product titles matched for brand: " + brand);
 			}
 		}
 
@@ -355,7 +279,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BatteryProcessorStorage" }
 		)
@@ -365,7 +288,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -374,29 +296,16 @@ public class AmazonTests extends BaseTest {
 		
 		
 		
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 		
 		
 		// The heading can differ per search term (for example "HDD Size" for laptops): see data/filterHeadings.json.
 		String heading = TestInputs.headingFor("Storage Capacity", input);
-		// OLD: if (!genericUtility.filterCheckUnderList("Storage Capacity")) {
 		if (!genericUtility.filterCheckUnderList(heading)) {
-			System.out.println("Filter option 'Storage Capacity' does not exist in the list. Skipping the test.");
 			log.warn("[{}]  Filter option 'Storage Capacity' does not exist in the list. Skipping the test.", ThreadContext.get("testName"));
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Storage Capacity' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason(heading, input));
 		}
-
-
-		// OLD: List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listStorageCapacityOptionsBy,"storagecapacity");
 		List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.optionsUnderHeading(heading), heading);
 		// Every filter option should show as applied (soft: the other checks still run).
 		softAssert.assertTrue(sharedFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", sharedFilterFlows.notAppliedOptions));
@@ -406,7 +315,6 @@ public class AmazonTests extends BaseTest {
 		// Drop products whose page details were not captured, so they are not reported as mismatches.
 		results = genericUtility.onlyCapturedProducts(results, testName);
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Storage Capacity' (search term '" + input + "')");
 
 		// Compare each product's Storage Capacity row with the filter (see FilterMatcher): ranges like "7 to 11.9 gb" work.
@@ -438,48 +346,18 @@ public class AmazonTests extends BaseTest {
 		}
 		log.info("[{}] Summary: {} products read, {} compared, {} skipped (nothing to compare).", testName, results.size(), compared, skipped);
 		// If no product could be compared, nothing was checked, so fail instead of passing.
-		// OLD: Assert.assertTrue(compared > 0, ...)   (failed the test when no product had the row)
 		// The products shown have no Storage Capacity row in the spec table we read, so there is nothing to compare. Skip with the reason
 		// instead of reporting a false failure. (A scraper problem is already caught earlier: no captured products fails the test.)
 		if (compared == 0) {
 			throw new SkipException("No product had a Storage Capacity row to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text, so ranges like "7 to 11.9 gb" never matched
-		// for (Map<String, Object> product : results) {
-			// String filter = genericUtility.safeLower(product.get("filter"));
-    	    // String title = genericUtility.safeLower(product.get("title"));
-    	    // String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-    	    // String about = genericUtility.safeLower(product.get("about"));
-    	    // String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-    	    // boolean isMatch = title.contains(filter)
-    	                   // || keyFeatures.contains(filter)
-    	                   // || about.contains(filter)
-    	                   // || techDetails.contains(filter);
-
-			// if (!isMatch) {
-
-				// log.error("[{}]  Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-				// log.debug("[{}]  Key Features: {}", testName, keyFeatures);
-				// log.debug("[{}]  About: {}", testName, about);
-				// log.debug("[{}]  Tech Details: {}", testName, techDetails);
-
-
-				// StringBuilder failureMessage = new StringBuilder();
 				// failureMessage.append(" filter '").append(filter).append("' not found in product details.\n")
 				// .append("-------------------------------------------------------------\n")
 				// .append(" Title: ").append(title).append("\n")
 				// .append(" Key Features: ").append(keyFeatures).append("\n")
 				// .append(" About: ").append(about).append("\n")
 				// .append(" Tech Details: ").append(techDetails).append("\n")
-				// .append("-------------------------------------------------------------");
-
-				// softAssert.fail(failureMessage.toString());
-			// } else {
-				// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-			// }
-		// }
 
 		softAssert.assertAll(); 
 
@@ -488,16 +366,13 @@ public class AmazonTests extends BaseTest {
 	
 	
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "DeliveryPriceOs" }
 		)
 	public void verifyingPriceSilderFunctionality(String str) throws InterruptedException {
 		
-	//	ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -517,10 +392,7 @@ public class AmazonTests extends BaseTest {
 
 
 		if (!genericUtility.filterCheckUnderList("Price")) {
-			System.out.println("Filter option 'Price' does not exist in the list. Skipping the test.");
 			log.warn("[{}]   Filter option 'Price' does not exist in the list. Skipping the test.", testName);
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Price' is not available for the search term '" + str + "'");
 			throw new SkipException(genericUtility.filterMissingReason("Price", str));
 		}
 
@@ -532,7 +404,6 @@ public class AmazonTests extends BaseTest {
 
 
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Price' (search term '" + str + "')");
 
 		for (Map<String, Object> result : results) {
@@ -543,18 +414,14 @@ public class AmazonTests extends BaseTest {
 
 			if (!isValid) {
 				log.error("[{}]  Validation failed for price range: {} - {}", testName, min, max);
-				System.out.println(" Validation failed for price range: " + min + " - " + max);
 				for (String msg : mismatches) {
-					System.out.println(msg);
 					log.error("[{}]  {}", testName, msg);
 					softAssert.fail(msg);
 				}
 
 			} else {
 				log.info("[{}]  Price range validated successfully: {} - {}", testName, min, max);
-				System.out.println("Price range validated: " + min + " - " + max);
 			}
-			System.out.println("------------------------------------------------------------");		
 			log.info("[{}] ------------------------------------------------------------", testName);
 		}
 
@@ -566,7 +433,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BatteryProcessorStorage" }
 		)
@@ -574,7 +440,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage = new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage =new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -582,20 +447,11 @@ public class AmazonTests extends BaseTest {
 		SharedFilterFlows sharedFilterFlows = new SharedFilterFlows();
 
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Battery Capacity")) {
 			log.warn("[{}]  Filter option 'Battery Capacity' does not exist in the list. Skipping the test.", testName);
-			System.out.println("Filter option 'Battery Capacity' does not exist in the list. Skipping the test.");
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Battery Capacity' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason("Battery Capacity", input));
 		}
 
@@ -613,7 +469,6 @@ public class AmazonTests extends BaseTest {
 		// Drop products whose page details were not captured, so they are not reported as mismatches.
 		results = genericUtility.onlyCapturedProducts(results, testName);
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Battery Capacity' (search term '" + input + "')");
 
 		// Compare each product's Battery Capacity row with the filter (see FilterMatcher): ranges and units work.
@@ -645,50 +500,18 @@ public class AmazonTests extends BaseTest {
 		}
 		log.info("[{}] Summary: {} products read, {} compared, {} skipped (nothing to compare).", testName, results.size(), compared, skipped);
 		// If no product could be compared, nothing was checked, so fail instead of passing.
-		// OLD: Assert.assertTrue(compared > 0, ...)   (failed the test when no product had the row)
 		// The product pages do not show a Battery Capacity row in the part of the page we read (the details sit in collapsed
 		// sections), so there is nothing to compare. Skip with the reason instead of reporting a false failure.
 		if (compared == 0) {
 			throw new SkipException("No product had a Battery Capacity row to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text, so ranges and units never matched
-		// for (Map<String, Object> product : results) {
-			// String filter = genericUtility.safeLower(product.get("filter"));
-			// String title = genericUtility.safeLower(product.get("title"));
-			// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-			// String about = genericUtility.safeLower(product.get("about"));
-			// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-			// boolean isMatch = title.contains(filter)
-					// || keyFeatures.contains(filter)
-					// || about.contains(filter)
-					// || techDetails.contains(filter);
-
-			// if (!isMatch) {
-
-				// log.error("[{}]  Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-				// log.debug("[{}]  Key Features: {}", testName, keyFeatures);
-				// log.debug("[{}]  About: {}", testName, about);
-				// log.debug("[{}]  Tech Details: {}", testName, techDetails);
-
-
-				// StringBuilder failureMessage = new StringBuilder();
 				// failureMessage.append(" filter '").append(filter).append("' not found in product details.\n")
 				// .append("---------------------------------------------------------------------------------------\n")
 				// .append(" Title: ").append(title).append("\n")
 				// .append(" Key Features: ").append(keyFeatures).append("\n")
 				// .append(" About: ").append(about).append("\n")
 				// .append(" Tech Details: ").append(techDetails).append("\n")
-				// .append("-----------------------------------------------------------------------------------------");
-
-				// softAssert.fail(failureMessage.toString());
-
-			// } else {
-				// log.info("[{}]  Filter '{}' matched in product details.", testName, filter);
-				// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-			// }
-		// }
 
 		log.info("[{}] Asserting all soft assertions now...", testName);
 		softAssert.assertAll(); 
@@ -697,7 +520,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BrandsScreenSizeTypeCamEtc" }
 		)
@@ -706,7 +528,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility=new GenericUtility();
         ProductListingPage productPage=new ProductListingPage();
@@ -714,29 +535,18 @@ public class AmazonTests extends BaseTest {
         SoftAssert softAssert = new SoftAssert();
         
 
-        landingPage.openingLandingPage();
-    	SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-        blockerHandler.clearBlockers();
-        landingPage.givingInputWithinSearchBar(input);
-        landingPage.clickingOnSubmitSearchButton();
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
         String testName=ThreadContext.get("testName");
 
         // The heading can differ per search term (for example "HDD Size" for laptops): see data/filterHeadings.json.
         String heading = TestInputs.headingFor("Screen Size", input);
-        // OLD: if (!genericUtility.filterCheckUnderList("Screen Size")) {
         if (!genericUtility.filterCheckUnderList(heading)) {
         	log.warn("[{}]  Filter option 'Display Size' does not exist in the list. Skipping the test.", testName);
-        	System.out.println("Filter option 'Display Size' does not exist in the list. Skipping the test.");
-        	// OLD: return;   (TestNG counts a plain return as a PASS)
-        	// OLD: throw new SkipException("Filter 'Display Size' is not available for the search term '" + input + "'");
         	throw new SkipException(genericUtility.filterMissingReason(heading, input));
         }
 
 
 
-        // OLD: List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listDisplaySizeOptionsBy,"screensize");
         List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.optionsUnderHeading(heading), heading);
         // Every filter option should show as applied (soft: the other checks still run).
         softAssert.assertTrue(sharedFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", sharedFilterFlows.notAppliedOptions));
@@ -746,7 +556,6 @@ public class AmazonTests extends BaseTest {
         // Drop products whose page details were not captured, so they are not reported as mismatches.
         results = genericUtility.onlyCapturedProducts(results, testName);
         // Nothing validated means the test checked nothing, so fail instead of passing.
-        // OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
         genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Display Size' (search term '" + input + "')");
 
 		// Compare each product's Display Size row with the filter (see FilterMatcher): ranges and units work.
@@ -778,52 +587,18 @@ public class AmazonTests extends BaseTest {
 		}
 		log.info("[{}] Summary: {} products read, {} compared, {} skipped (nothing to compare).", testName, results.size(), compared, skipped);
 		// If no product could be compared, nothing was checked, so fail instead of passing.
-		// OLD: Assert.assertTrue(compared > 0, ...)   (failed the test when no product had the row)
 		// The products shown have no Display Size row in the spec table we read, so there is nothing to compare. Skip with the reason
 		// instead of reporting a false failure. (A scraper problem is already caught earlier: no captured products fails the test.)
 		if (compared == 0) {
 			throw new SkipException("No product had a Display Size row to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text, so ranges and units never matched
-        // for (Map<String, Object> product : results) {
-        	// String filter = genericUtility.safeLower(product.get("filter"));
-        	// String title = genericUtility.safeLower(product.get("title"));
-        	// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-        	// String about = genericUtility.safeLower(product.get("about"));
-        	// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-        	// boolean isMatch = title.contains(filter)
-        			// || keyFeatures.contains(filter)
-        			// || about.contains(filter)
-        			// || techDetails.contains(filter);
-
-        	// if (!isMatch) {
-
-        		// log.error("[{}]  Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-        		// log.debug("[{}]  Key Features: {}", testName, keyFeatures);
-        		// log.debug("[{}]  About: {}", testName, about);
-        		// log.debug("[{}]  Tech Details: {}", testName, techDetails);
-
-
-        		// StringBuilder failureMessage = new StringBuilder();
         		// failureMessage.append("filter '").append(filter).append("' not found in product details.\n")
         		// .append("--------------------------------------------------------------------------------------\n")
         		// .append(" Title: ").append(title).append("\n")
         		// .append(" Key Features: ").append(keyFeatures).append("\n")
         		// .append(" About: ").append(about).append("\n")
         		// .append(" Tech Details: ").append(techDetails).append("\n")
-        		// .append("------------------------------------------------------------------------------------------");
-
-        		// softAssert.fail(failureMessage.toString());
-
-
-        	// } else {
-        		// log.info("[{}]  Filter '{}' matched in at least one section.",testName, filter);
-
-        		// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-        	// }
-        // }
 
         log.info("[{}]  Final assertion for display size filter validation starting...", testName);
         softAssert.assertAll(); 
@@ -833,7 +608,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BatteryProcessorStorage" }
 		)
@@ -842,7 +616,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
         GenericUtility genericUtility =new GenericUtility();
@@ -851,29 +624,19 @@ public class AmazonTests extends BaseTest {
         StringBuilder failureMessage = new StringBuilder();
 		
        
-        landingPage.openingLandingPage();
-    	SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-        blockerHandler.clearBlockers();
-        landingPage.givingInputWithinSearchBar(input);
-        landingPage.clickingOnSubmitSearchButton();
-        blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
         String testName=ThreadContext.get("testName");
 
 
         // The heading can differ per search term (for example "HDD Size" for laptops): see data/filterHeadings.json.
         String heading = TestInputs.headingFor("Processor Speed", input);
-        // OLD: if (!genericUtility.filterCheckUnderList("Processor Speed")) {
         if (!genericUtility.filterCheckUnderList(heading)) {
         	log.warn("[{}]  Filter option 'Processor Speed' not available. Skipping test.", testName);
-        	// OLD: return;   (TestNG counts a plain return as a PASS)
-        	// OLD: throw new SkipException("Filter 'Processor Speed' is not available for the search term '" + input + "'");
         	throw new SkipException(genericUtility.filterMissingReason(heading, input));
         }
 
 
 
-        // OLD: List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listProcessorSpeedOptionsBy,"processorspeed");
         List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.optionsUnderHeading(heading), heading);
         // Every filter option should show as applied (soft: the other checks still run).
         softAssert.assertTrue(sharedFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", sharedFilterFlows.notAppliedOptions));
@@ -883,7 +646,6 @@ public class AmazonTests extends BaseTest {
         // Drop products whose page details were not captured, so they are not reported as mismatches.
         results = genericUtility.onlyCapturedProducts(results, testName);
         // Nothing validated means the test checked nothing, so fail instead of passing.
-        // OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
         genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Processor Speed' (search term '" + input + "')");
 
 		// Compare each product's Processor Speed row with the filter (see FilterMatcher): ranges and units work.
@@ -915,34 +677,12 @@ public class AmazonTests extends BaseTest {
 		}
 		log.info("[{}] Summary: {} products read, {} compared, {} skipped (nothing to compare).", testName, results.size(), compared, skipped);
 		// If no product could be compared, nothing was checked, so fail instead of passing.
-		// OLD: Assert.assertTrue(compared > 0, ...)   (failed the test when no product had the row)
 		// The products shown have no Processor Speed row in the spec table we read, so there is nothing to compare. Skip with the reason
 		// instead of reporting a false failure. (A scraper problem is already caught earlier: no captured products fails the test.)
 		if (compared == 0) {
 			throw new SkipException("No product had a Processor Speed row to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text, so ranges and units never matched
-        // for (Map<String, Object> product : results) {
-        	// String filter = genericUtility.safeLower(product.get("filter"));
-        	// String title = genericUtility.safeLower(product.get("title"));
-        	// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-        	// String about = genericUtility.safeLower(product.get("about"));
-        	// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-        	// boolean isMatch = title.contains(filter)
-        			// || keyFeatures.contains(filter)
-        			// || about.contains(filter)
-        			// || techDetails.contains(filter);
-
-        	// if (!isMatch) {
-
-
-
-        		// log.error("[{}] Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-        		// log.debug("[{}] Key Features: {}", testName, keyFeatures);
-        		// log.debug("[{}] About: {}", testName, about);
-        		// log.debug("[{}] Tech Details: {}", testName, techDetails);
 
 
 
@@ -952,14 +692,6 @@ public class AmazonTests extends BaseTest {
         		// .append(" Key Features: ").append(keyFeatures).append("\n")
         		// .append(" About: ").append(about).append("\n")
         		// .append(" Tech Details: ").append(techDetails).append("\n")
-        		// .append("-------------------------------------------------------------");
-
-        		// softAssert.fail(failureMessage.toString());
-        	// } else {
-        		// log.info("[{}]  Filter '{}' matched in at least one section.", testName, filter);
-        		// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-        	// }
-        // }
         log.info("[{}] Final assertion for processor speed filter validation starting...", testName);
         softAssert.assertAll(); 
 		
@@ -968,7 +700,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BrandsScreenSizeTypeCamEtc" }
 		)
@@ -978,7 +709,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -986,20 +716,11 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Display Type")){
-			System.out.println("Filter option 'Display Type' does not exist. Skipping the test.");
 			log.warn("[{}]  Filter option 'Display Type' does not exist. Skipping the test.", testName);
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Display Type' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason("Display Type", input));
 		}
 
@@ -1013,7 +734,6 @@ public class AmazonTests extends BaseTest {
 		// Drop products whose page details were not captured, so they are not reported as mismatches.
 		results = genericUtility.onlyCapturedProducts(results, testName);
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Display Type' (search term '" + input + "')");
 
 		// Compare each product's Display Type row with the filter (see FilterMatcher): whole words only, so "led" is not found in "controlled".
@@ -1051,42 +771,12 @@ public class AmazonTests extends BaseTest {
 			throw new SkipException("No product had Display Type to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text ("led" was found in "controlled")
-		// for (Map<String, Object> product : results) {
-			// String filter = genericUtility.safeLower(product.get("filter"));
-			// String title = genericUtility.safeLower(product.get("title"));
-			// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-			// String about = genericUtility.safeLower(product.get("about"));
-			// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-			// boolean isMatch = title.contains(filter)
-					// || keyFeatures.contains(filter)
-					// || about.contains(filter)
-					// || techDetails.contains(filter);
-
-			// if (!isMatch) {
-
-				// log.error("[{}] Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-				// log.debug("[{}] Key Features: {}", testName, keyFeatures);
-				// log.debug("[{}] About: {}", testName, about);
-				// log.debug("[{}] Tech Details: {}", testName, techDetails);
-
-
-				// StringBuilder failureMessage = new StringBuilder();
 				// failureMessage.append(" filter '").append(filter).append("' not found in product details.\n")
 				// .append("-------------------------------------------------------------\n")
 				// .append(" Title: ").append(title).append("\n")
 				// .append(" Key Features: ").append(keyFeatures).append("\n")
 				// .append(" About: ").append(about).append("\n")
 				// .append(" Tech Details: ").append(techDetails).append("\n")
-				// .append("-------------------------------------------------------------");
-
-				// softAssert.fail(failureMessage.toString());
-			// } else {
-				// log.info("[{}]  Filter '{}' matched in at least one section.", testName, filter);
-				// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-			// }
-		// }
 
 		log.info("[{}]  Final assertion for display type filter validation...", testName);
 		softAssert.assertAll(); 
@@ -1096,7 +786,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "DeliveryPriceOs" }
 		)
@@ -1107,27 +796,17 @@ public class AmazonTests extends BaseTest {
 		
 		GenericUtility genericUtility=new GenericUtility();
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		OperatingSystemFilterFlows operatingSystemFilterFlows = new OperatingSystemFilterFlows();
 		SoftAssert softAssert = new SoftAssert();
 		
 		
-		  landingPage.openingLandingPage();	
-			SafeActions safeAct = new SafeActions();
-			safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		  blockerHandler.clearBlockers();
-		  landingPage.givingInputWithinSearchBar(input);
-		  landingPage.clickingOnSubmitSearchButton();
-		  blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		  String testName=ThreadContext.get("testName");
 
 		  if (!genericUtility.filterCheckUnderList("Operating System", "Operating System Version")) {
-			  System.out.println("Filter option 'Operating System' or 'Operating System Version' does not exist in the list. Skipping the test.");
 			  log.warn("[{}]  Filter option 'Operating System' or 'Operating System Version' not found. Skipping test.", ThreadContext.get("testName"));
-			  // OLD: return;   (TestNG counts a plain return as a PASS)
-			  // OLD: throw new SkipException("Filter 'Operating System' is not available for the search term '" + input + "'");
 			  throw new SkipException(genericUtility.filterMissingReason("Operating System", input));
 		  }
 
@@ -1140,7 +819,6 @@ public class AmazonTests extends BaseTest {
 		  // Drop products whose page details were not captured, so they are not reported as mismatches.
 		  results = genericUtility.onlyCapturedProducts(results, testName);
 		  // Nothing validated means the test checked nothing, so fail instead of passing.
-		  // OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		  // Every option should show as applied (soft: the other checks still run).
 		  softAssert.assertTrue(operatingSystemFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", operatingSystemFilterFlows.notAppliedOptions));
 		  genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Operating System' (search term '" + input + "')");
@@ -1178,7 +856,6 @@ public class AmazonTests extends BaseTest {
 				  softAssert.fail(failureMessage.toString());
 			  } else {
 				  log.info("[{}]  Filter '{}' matched in at least one section.", testName, filter);
-				  System.out.println("Filter '" + filter + "' matched in at least one section of product details.");
 			  }
 		  }
 
@@ -1190,7 +867,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BrandsScreenSizeTypeCamEtc" }
 		)
@@ -1200,7 +876,6 @@ public class AmazonTests extends BaseTest {
 		ReportManager.getTest().info("Test Input Parameter: <b>" + input + "</b>");
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		GenericUtility genericUtility= new GenericUtility();
 		ProductListingPage productPage=new ProductListingPage();
@@ -1208,21 +883,12 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 		StringBuilder failureMessage = new StringBuilder();
 
-		landingPage.openingLandingPage();
-		SafeActions safeAct = new SafeActions();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Mobile Phone Primary Camera Resolution")) {
-			System.out.println("Filter option 'Mobile Phone Primary Camera Resolution' does not exist in the list. Skipping the test.");
 			log.warn("[{}]   Filter 'Mobile Phone Primary Camera Resolution' not found. Skipping test.",
 					ThreadContext.get("testName"));
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Mobile Phone Primary Camera Resolution' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason("Mobile Phone Primary Camera Resolution", input));
 		}
 
@@ -1237,7 +903,6 @@ public class AmazonTests extends BaseTest {
 		// Drop products whose page details were not captured, so they are not reported as mismatches.
 		results = genericUtility.onlyCapturedProducts(results, testName);
 		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Mobile Phone Primary Camera Resolution' (search term '" + input + "')");
 
 		// Compare each product's Camera Resolution row with the filter (see FilterMatcher): ranges and units work.
@@ -1269,33 +934,12 @@ public class AmazonTests extends BaseTest {
 		}
 		log.info("[{}] Summary: {} products read, {} compared, {} skipped (nothing to compare).", testName, results.size(), compared, skipped);
 		// If no product could be compared, nothing was checked, so fail instead of passing.
-		// OLD: Assert.assertTrue(compared > 0, ...)   (failed the test when no product had the row)
 		// The product pages do not show a Camera Resolution row in the part of the page we read (the details sit in collapsed
 		// sections), so there is nothing to compare. Skip with the reason instead of reporting a false failure.
 		if (compared == 0) {
 			throw new SkipException("No product had a Camera Resolution row to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the filter text anywhere in the page text, so ranges and units never matched
-		// for (Map<String, Object> product : results) {
-			// String filter = genericUtility.safeLower(product.get("filter"));
-			// String title = genericUtility.safeLower(product.get("title"));
-			// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-			// String about = genericUtility.safeLower(product.get("about"));
-			// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-			// boolean isMatch = title.contains(filter)
-					// || keyFeatures.contains(filter)
-					// || about.contains(filter)
-					// || techDetails.contains(filter);
-
-			// if (!isMatch) {
-
-
-				// log.error("[{}]  Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-				// log.debug("[{}]  Key Features: {}",testName, keyFeatures);
-				// log.debug("[{}]  About: {}", testName, about);
-				// log.debug("[{}]  Tech Details: {}", testName, techDetails);
 
 
 
@@ -1305,14 +949,6 @@ public class AmazonTests extends BaseTest {
 				// .append(" Key Features: ").append(keyFeatures).append("\n")
 				// .append(" About: ").append(about).append("\n")
 				// .append(" Tech Details: ").append(techDetails).append("\n")
-				// .append("-------------------------------------------------------------");
-
-				// softAssert.fail(failureMessage.toString());
-			// } else {
-				// log.info("[{}]  Filter '{}' matched in product details.", testName, filter);
-				// System.out.println(" Filter '" + filter + "' matched in at least one section of product details.");
-			// }
-		// }
 
 		log.info("[{}]  Final assertion for Camera Resolution filter validation...", testName);
 		softAssert.assertAll(); 
@@ -1322,7 +958,6 @@ public class AmazonTests extends BaseTest {
 	
 
 	@Test(
-		    // OLD: dataProvider = "ExcelData",   (every search term from Products.xlsx)
 		    dataProvider = "TestRuns",   // the search terms for this test come from data/filterCoverage.json
 		    dataProviderClass = TestDataProvider.class, groups = { "BatteryProcessorStorage" }
 		)
@@ -1333,8 +968,6 @@ public class AmazonTests extends BaseTest {
 		
 		
 		AmazonLandingPage landingPage=new AmazonLandingPage();
-		SafeActions act=new SafeActions();
-		CaptchaHandler capHandler=new CaptchaHandler();
 		BlockerHandler blockerHandler = new BlockerHandler();
 		ProductListingPage productPage=new ProductListingPage();
 		GenericUtility genericUtility=new GenericUtility();
@@ -1342,26 +975,17 @@ public class AmazonTests extends BaseTest {
 		SoftAssert softAssert = new SoftAssert();
 		
 
-		landingPage.openingLandingPage();
-		act.safeFindElement(landingPage.amazonLogoLandingPage);
-		blockerHandler.clearBlockers();
-		landingPage.givingInputWithinSearchBar(input);
-		landingPage.clickingOnSubmitSearchButton();
-		blockerHandler.clearBlockers();
+		openAmazonAndSearch(landingPage, blockerHandler, input, false);
 		String testName=ThreadContext.get("testName");
 
 		if (!genericUtility.filterCheckUnderList("Discount")) {
 			log.warn("[{}]   Filter 'Discount' not available. Skipping test.", ThreadContext.get("testName"));
-			System.out.println("Filter option 'Discount' does not exist in the list. Skipping the test.");
-			// OLD: return;   (TestNG counts a plain return as a PASS)
-			// OLD: throw new SkipException("Filter 'Discount' is not available for the search term '" + input + "'");
 			throw new SkipException(genericUtility.filterMissingReason("Discount", input));
 		}
 
 
 
 
-		// OLD: List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listDiscountOptionsBy,"discount");
 		List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listDiscountOptionsBy, "discount", true);   // true = read only the cards in the list, no product page
 		// Every filter option should show as applied (soft: the other checks still run).
 		softAssert.assertTrue(sharedFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", sharedFilterFlows.notAppliedOptions));
@@ -1369,9 +993,7 @@ public class AmazonTests extends BaseTest {
 
 
 		// Drop products whose page details were not captured, so they are not reported as mismatches.
-		// (not used for Discount: only the list cards are read) results = genericUtility.onlyCapturedProducts(results, testName);
-		// Nothing validated means the test checked nothing, so fail instead of passing.
-		// OLD: Assert.assertTrue(results != null && !results.isEmpty(), ...)   (an assertion failure is never retried)
+		// Discount reads only the result cards (no product pages), so the results are not filtered with onlyCapturedProducts here.
 		genericUtility.requireSome(results == null ? 0 : results.size(), "No products were validated for the filter 'Discount' (search term '" + input + "')");
 
 		// The loop below reads the discount shown on each card (for example 44% off) and checks it is at least the filter's percentage.
@@ -1404,44 +1026,31 @@ public class AmazonTests extends BaseTest {
 			throw new SkipException("No product card showed a discount to compare with the filters (search term '" + input + "')");
 		}
 
-		// OLD: matched the percentage text in the product page text, which never contains it
-		// for (Map<String, Object> product : results) {
-			// String filter = genericUtility.safeLower(product.get("filter"));
-			// String title = genericUtility.safeLower(product.get("title"));
-			// String keyFeatures = genericUtility.safeLower(product.get("keyFeatures"));
-			// String about = genericUtility.safeLower(product.get("about"));
-			// String techDetails = genericUtility.safeLower(product.get("techDetails"));
-
-			// boolean isMatch = genericUtility.containsCheck(filter, title)
-					// || genericUtility.containsCheck(filter,keyFeatures)
-					// || genericUtility.containsCheck(filter,about)
-					// || genericUtility.containsCheck(filter,techDetails);
-
-			// if (!isMatch) {
-
-				// log.error("[{}] Mismatch found for filter '{}' on product '{}'",testName, filter, title);
-				// log.debug("[{}]  Key Features: {}", testName, keyFeatures);
-				// log.debug("[{}]  About: {}", testName, about);
-				// log.debug("[{}]  Tech Details: {}", testName, techDetails);
-
-
-				// StringBuilder failureMessage = new StringBuilder();
 				// failureMessage.append(" filter '").append(filter).append("' not found in product details.\n")
 				// .append("-------------------------------------------------------------\n")
 				// .append(" Title: ").append(title).append("\n")
 				// .append(" Key Features: ").append(keyFeatures).append("\n")
 				// .append(" About: ").append(about).append("\n")
 				// .append(" Tech Details: ").append(techDetails).append("\n")
-				// .append("-------------------------------------------------------------");
-
-				// softAssert.fail(failureMessage.toString());
-			// } else {
-				// log.info("[{}]  Filter '{}' matched in at least one product section.", testName, filter);
-				// System.out.println("Filter '" + filter + "' matched in at least one section of product details.");
-			// }
-		// }
 
 		log.info("[{}]  Final assertion for Discount filter validation...", testName);
 		softAssert.assertAll(); 
 	}
+
+	// The steps every filter test starts with, in one place: open amazon.in, wait for the logo, clear any bot-check or 503 page,
+	// type the search term, submit it, and clear blockers again. (It used to be copied into each test.)
+	// screenshotAfterSearch = true also saves a screenshot of the results page right after the search (only "Get It by Tomorrow" does this).
+	private void openAmazonAndSearch(AmazonLandingPage landingPage, BlockerHandler blockerHandler, String searchTerm, boolean screenshotAfterSearch) throws InterruptedException {
+		landingPage.openingLandingPage();
+		SafeActions safeAct = new SafeActions();
+		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
+		blockerHandler.clearBlockers();
+		landingPage.givingInputWithinSearchBar(searchTerm);
+		landingPage.clickingOnSubmitSearchButton();
+		if (screenshotAfterSearch) {
+			ScreenshotUtilUpdated.capture(searchTerm);
+		}
+		blockerHandler.clearBlockers();
+	}
+
 }

@@ -26,7 +26,6 @@ public class BrandMatcher {
 		ALIASES.put("mi", new String[] { "redmi" });
 		ALIASES.put("tecno", new String[] { "spark" });
 		ALIASES.put("creative", new String[] { "sound blaster" });
-		// OLD: ALIASES.put("leaf studios", new String[] { "leaf" });   (removed: "leaf" is an everyday word)
 		ALIASES.put("ant esports", new String[] { "ant" });   // restored: titles say "Ant Glory 20"
 		ALIASES.put("polk audio", new String[] { "polk" });
 		ALIASES.put("samsung", new String[] { "galaxy" });
@@ -39,7 +38,8 @@ public class BrandMatcher {
 		ALIASES.put("acer", new String[] { "predator" });
 		ALIASES.put("audio-technica", new String[] { "audio technica" });   // titles drop the hyphen
 		ALIASES.put("bowers & wilkins", new String[] { "zeppelin" });   // a product line sold with no brand in the title
-		// OLD: ALIASES.put("microsoft", new String[] { "surface" });   (removed: "surface" is an everyday word)
+		// Not aliased on purpose: "leaf" for Leaf Studios and "surface" for Microsoft are everyday words, so an alias would let other
+		// products pass as the brand (see DECISIONS D5: aliases are for real alternative names only).
 	}
 
 	public static boolean titleHasBrand(String brand, String title) {

@@ -14,7 +14,6 @@ import org.openqa.selenium.WebElement;
 import main.java.amazonfilterapplicatione2e.base.BasePage;
 import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
-import main.java.amazonfilterapplicatione2e.pages.AmazonLandingPage;
 import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.BrandMatcher;
@@ -23,6 +22,8 @@ import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 
 
 
+// Flow for the Brands filter (older main-suite test). For each brand option: click it, confirm it shows as applied, open the first products
+// and check that each title names the brand (BrandMatcher knows real alternative names such as iPhone for Apple). Returns the results for the test to assert.
 public class BrandFilterFlows extends BasePage{
 
 	private  final Logger log = LoggerUtility.getLogger(BrandFilterFlows.class);
@@ -73,11 +74,6 @@ public class BrandFilterFlows extends BasePage{
 
 		// Quick-run vs full-regression toggle: nightly/full runs test every brand, push/dev
 		// runs cap it to a small count so feedback stays fast.
-		// boolean runAll= ConfigManager.getBoolean("runForAllFilterOptions", false);
-		// if(runAll==false) {
-			// filterOptionSize=ConfigManager.getInt("overideFilteOptionsCount", 3);
-		// }
-		// OLD: the commented lines above used the shared option limit (3 brands on a push run).
 		// Brands: every brand the page shows by default (key brandsFilterOptions: a number or "all"). Every product under a brand is already checked.
 		filterOptionSize = ConfigManager.getLimit("brandsFilterOptions", filterOptions.size());
 
@@ -131,12 +127,6 @@ public class BrandFilterFlows extends BasePage{
 				continue;
 			}
 			// Soft-skip on click failure — one flaky/stale brand checkbox shouldn't fail the whole loop.
-			// if (!safeAct.safeClickBooleanWithScreenShot(productPage.getfilterByTypeAndName(filterName, str),filterName,str)) {
-				// System.out.println("Filter click failed for: " + str);
-				// log.info("[{}] Checking if The Filter is being applied else continuing to next filter , filter option ->"+str+"  ", ThreadContext.get("testName"));
-				// continue;
-			// }
-			// OLD: the commented lines above clicked once and did not check that the brand was selected.
 			// Click, check it shows as selected (reload once and click again if it does not): see GenericUtility.applyOption.
 			String notApplied = genericUtility.applyOption(safeAct, filterName, str, listingUrl);
 			if (notApplied != null) {
@@ -171,7 +161,6 @@ public class BrandFilterFlows extends BasePage{
 
 					String title = productNameListingPage.get(k).getText();
 
-					// OLD: boolean titleMatches = title.toLowerCase().contains(str.toLowerCase());   (substring match, no aliases)
 					// The brand must be a whole word in the title, or one of the brand's own aliases (see BrandMatcher).
 					boolean titleMatches = BrandMatcher.titleHasBrand(str, title);
 					log.info("[{}] Product index {} for brand '{}' — title: '{}', matches: {}",
@@ -198,20 +187,7 @@ public class BrandFilterFlows extends BasePage{
 
 			// Two ways to reset state for the next brand: prefer clicking "clear", but if
 			// that button isn't there (layout changed), fall back to navigating back instead.
-			// try {
-				// if (genericUtility.isElementInViewport(productPage.clearButtonBy)) {
-					// safeAct.safeClick(productPage.clearButtonBy);
-					// log.info("[" + ThreadContext.get("testName") + "] Clicked clear button for the filter ->"+str);
-
-				// }
-			// } catch (Exception e) {
-				// driver.navigate().back();
-				// log.info("[" + ThreadContext.get("testName") + "] Cannot click clear button hence navigating back to fresh page for filter->"+str);
-
-			// }
-			// OLD: the commented block above clicked Clear, or went back one page when that failed.
 			// Now: clear, confirm the brand is gone, and fall back to the stored results page address.
-			// OLD: genericUtility.clearOption(safeAct, productPage.getAppliedfilterByTypeAndName(filterName, str), listingUrl);
 			genericUtility.clearOption(safeAct, filterName, listingUrl);
 
 			// Periodic refresh to mitigate browser memory/storage buildup over a long brand loop.

@@ -2,37 +2,37 @@ package test.java.retry;
 
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;
-import java.util.Arrays;
-import java.util.List;
 
+import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
+import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
+import org.apache.logging.log4j.Logger;
+
+// Decides whether a failed test runs once more: yes after a technical error (browser, timeout, ...), no after an assertion failure,
+// because a failed check is a real result and must not be hidden by a second run.
+// TestNG creates one RetryFailedTest per test method (see RetryListener) and calls retry() after every failure of that test.
 public class RetryFailedTest implements IRetryAnalyzer {
 
-    private int retryCount = 0;
-    private static final int maxRetryCount = 1; // Retry only once
+    private static final Logger log = LoggerUtility.getLogger(RetryFailedTest.class);
 
-    // List of exceptions to retry on (excluding assertion errors)
-    private static final List<Class<? extends Throwable>> nonRetryableExceptions =
-            Arrays.asList(AssertionError.class);
+    private static final int MAX_RETRIES = Math.max(0, ConfigManager.getInt("retries.RetryFailedTest.testRetries", 1));   // default: retry once
+    private int retryCount = 0;                 // how many retries this test has used so far
 
     @Override
     public boolean retry(ITestResult result) {
         Throwable cause = result.getThrowable();
 
-        if (retryCount < maxRetryCount && (cause == null || isRetryable(cause))) {
+        // An assertion failure is the test's real answer ("the page does not match the filter"), so it is never retried.
+        // No error at all (cause == null) or any other error (browser crash, timeout, ...) is technical, so one retry is allowed.
+        boolean technicalError = !(cause instanceof AssertionError);
+
+        // Retry only while the single allowed retry is unused.
+        if (technicalError && retryCount < MAX_RETRIES) {
             retryCount++;
-            System.out.println("Retrying test: " + result.getName() + " due to " + cause);
+            // The listener reads this to write "Retry n of m" into the Extent report, so a green test that needed a retry is visible.
+            result.setAttribute("retry", retryCount + " of " + MAX_RETRIES);
+            log.info("Retrying test: {} due to {}", result.getName(), cause);
             return true;
         }
         return false;
     }
-
-    private boolean isRetryable(Throwable cause) {
-        for (Class<? extends Throwable> nonRetryable : nonRetryableExceptions) {
-            if (nonRetryable.isInstance(cause)) {
-                return false;
-            }
-        }
-        return true;
-    }
 }
-

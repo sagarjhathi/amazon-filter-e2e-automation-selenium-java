@@ -200,7 +200,7 @@ public class ProductPageFlows extends BasePage {
 	// Loads the product page, with one more try. Returns "" when it loaded, otherwise the reason.
 	private String openProduct(String asin) {
 		String problem = "";
-		for (int attempt = 1; attempt <= 2; attempt++) {
+		for (int attempt = 1; attempt <= Math.max(1, ConfigManager.getInt("retries.ProductPageFlows.openProduct", 2)); attempt++) {
 			try {
 				driver.get(ConfigManager.get("Url") + "dp/" + asin);
 				return "";
@@ -240,12 +240,12 @@ public class ProductPageFlows extends BasePage {
 
 	// Waits (5 s) for the element to be in the page. When it is not, reloads the page once and waits again. True when it showed up.
 	private boolean waitForElement(By element) {
-		for (int attempt = 1; attempt <= 2; attempt++) {
+		for (int attempt = 1; attempt <= Math.max(1, ConfigManager.getInt("retries.ProductPageFlows.waitForElement", 2)); attempt++) {
 			if (waitUntilPresent(element, 5)) {
 				return true;
 			}
 			if (attempt == 1) {
-				log.info("[{}] The element was not in the page after 5s; reloading the page once and waiting again", ThreadContext.get("testName"));
+				log.info("[{}] The element was not in the page after 5s; reloading the page and waiting again", ThreadContext.get("testName"));
 				driver.navigate().refresh();
 				blockerHandler.clearBlockers();   // a blocked page skips the test, instead of counting as a page without the element
 			}
@@ -283,11 +283,9 @@ public class ProductPageFlows extends BasePage {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.presenceOfElementLocated(productPage.pageOfferSellersBy));
 			pause(1000);
 
-			// OLD: 5 rounds, each scrolled the last seller into view and waited 1 s; it stopped at the first round with nothing new,
-			//      and the panel stopped at 10-11 sellers in the CI run (more load slowly, or only when the panel itself is scrolled).
 			// The panel lists about 12 offers and loads more as it is scrolled. Scroll the panel to its end and wait up to 2 s for new
 			// sellers; repeat until a whole wait brings none (or 5 rounds). Only then are the sellers read.
-			for (int round = 0; round < 5; round++) {
+			for (int round = 0; round < ConfigManager.getInt("retries.ProductPageFlows.sellerScrollRounds", 5); round++) {
 				int before = driver.findElements(productPage.pageOfferSellersBy).size();
 				scrollOffersPanelToEnd();
 				boolean grew = false;

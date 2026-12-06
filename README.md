@@ -56,8 +56,6 @@ This framework is built using a rich, modern, and production oriented technology
 
 ## Data and Input Systems
 - **JSON data files (read with Gson)**: `searchTerms.json`, `filterCoverage.json` (the search terms each filter runs for) and `filterHeadings.json` (headings that differ per search term), so a test only runs for products where its filter applies.
-- **Apache POI 5.4.1** for reading Excel files (`Products.xlsx` is still available through the `ExcelData` data provider).
-- **Custom FileReader classes** for handling property files and environment configurations.
 - **ConfigManager** for centralized configuration control.
 
 ## Stability, Reliability, and Resilience Systems
@@ -67,7 +65,6 @@ This framework is built using a rich, modern, and production oriented technology
   - Centralized waiting logic.
   - Automatic screenshot capture.
   - Standardized exceptions and logs.
-- **WaitUtility** for explicit waits with reusable conditions.
 - **GenericUtility** for parsing, URL handling, string normalization, and product detail extraction.
 - **TestNG retry analyzer** that re-runs a test once after a technical error (assertion failures are not retried).
 
@@ -157,7 +154,7 @@ SafeActions Layer
    Stable interaction layer improving reliability across all flows
          |
 Driver and Utility Layer
-   DriverManager, WaitUtility, GenericUtility, ExcelReader
+   DriverManager, GenericUtility
          |
 Reporting and Logging Layer
    ExtentReports, Allure and Log4j2 managing artifacts and diagnostics
@@ -225,7 +222,7 @@ The two suites in numbers (read from `filterCoverage.json`; the published Allure
 Suite         Class                Methods   Runs   Runner XML                          Workflow
 Main suite    AmazonTests          14        47     AllTestsGlobal.xml (+ -Dgroups)     main-suite.yml (3 groups)
 Card checks   CardFilterChecks     10        50     CardFilterChecks.xml (+ -Dgroups)   card-checks.yml (4 groups)
-Unit tests    3 classes            -         41     UnitTests.xml                       check job of both workflows
+Unit tests    3 classes            -         47     UnitTests.xml                       check job of both workflows
 ```
 
 The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Only a run on `master` that is not a pull request publishes; a pull request or a manual run on another branch builds the same reports and uploads them as artifacts (`allure-report-merged` for the Main suite, `card-checks-site` for the card checks) without touching the site. Both workflows share that one site:
@@ -291,7 +288,7 @@ project-root/
 │       │   ├── captcha/           CaptchaHandler
 │       │   ├── configManager/     ConfigManager
 │       │   ├── driverManager/     DriverManager
-│       │   ├── fileReader/        ExcelReader, FileReader, TestInputs
+│       │   ├── fileReader/        TestInputs
 │       │   ├── flows/             SharedFilterFlows, BrandFilterFlows,
 │       │   │                      PriceSliderFlows, DeliveryFilterFlows,
 │       │   │                      OperatingSystemFilterFlows
@@ -301,21 +298,21 @@ project-root/
 │       │   ├── reporting/         ReportManager, TestListenerUpdated, Attachers
 │       │   ├── safeActions/       SafeActions
 │       │   ├── SeleniumGrid/      GlobalGridUtility
-│       │   └── utilities/         GenericUtility, WaitUtility,
+│       │   └── utilities/         GenericUtility,
 │       │                          ScreenshotUtilUpdated, ImageCompressor
 │       │
 │       ├── main/resources/
 │       │   ├── configs/           UtilData.properties
-│       │   ├── data/              searchTerms.json, filterCoverage.json, filterHeadings.json, enabledTests.json, Products.xlsx
+│       │   ├── data/              searchTerms.json, filterCoverage.json, filterHeadings.json, enabledTests.json
 │       │   └── log4j2.xml
 │       │
 │       └── test/
 │           ├── java/tests/            AmazonTests (tests tagged with groups), CardFilterChecks (card checks)
 │           ├── java/unit/             unit tests (no browser)
 │           ├── java/retry/            RetryFailedTest, RetryListener
-│           ├── testDataProvider/      TestDataProvider (TestRuns, ExcelData)
+│           ├── testDataProvider/      TestDataProvider (TestRuns)
 │           └── runners/               AllTestsGlobal.xml (default suite), CardFilterChecks.xml,
-│                                      UnitTests.xml, plus per-group suite files
+│                                      UnitTests.xml
 │
 ├── .github/workflows/
 │     main-suite.yml (matrix-sharded tests, publish job, Discord, Pages)
@@ -384,7 +381,7 @@ This keeps a filter from running on a category where Amazon does not show it, wh
 
 A filter set to `false` is not run for any search term: TestNG creates no run for it, so the report shows no entry for that test. Shards, groups, reports and publishing are untouched; a shard whose tests are all switched off just has nothing to run. This is not a skip: a skipped test means "checked nothing" in this project, and switching a test off is a choice. A filter missing from the file counts as ON, so a typo cannot silently disable a test, and `CoverageConsistencyTest` fails when a key in the file matches no filter used by a test. The lookup is in `TestInputs.termsFor`. Switch it back to `true` to run the test again; the 47 + 50 run counts above are with everything on.
 
-**Currently switched off (2026-11-24), from the Allure history of the last 20 main-suite runs (2026-11-07 to 2026-11-24):** these tests could not assert the data the way the filter promises, so they either checked nothing or failed for a known data reason. That leaves 24 main-suite runs (of 47) plus the 50 card runs.
+**Currently switched off (2026-11-24), from the Allure history of the last 20 main-suite runs (2026-11-07 to 2026-11-24):** these tests could not assert the data the way the filter promises, so they either checked nothing or failed for a known data reason. That left 24 main-suite runs (of 47) plus the 50 card runs; on 2026-12-06 Storage Capacity and Processor Speed were switched off too (see the next list), which leaves 18 main-suite runs.
 
 ```text
 Battery                            skipped in 20 of 20 runs (not in the left navigation, or no Battery row)
@@ -393,6 +390,8 @@ Discount (older strict test)       failed in 15 to 20 of 20 runs: cards print le
 Brands (older strict test)         failed in 13 to 20 of 20 runs: titles without the brand (reseller or typo names); the card Brands check covers it
 Operating System Version           failed in 9 to 20 of 20 runs: the version text is not in the product details we read
 Display Size                       Laptop failed in 20 of 20 runs ("35 to 39 cm" vs "15.6 inches"); Tablet and Mobile were mixed
+Storage Capacity                   switched off 2026-12-06 (owner): no reliable way to check the value on the product pages
+Processor Speed                    switched off 2026-12-06 (owner): many products have no Processor Speed row, so most runs only skipped
 ```
 
 Turn one back on when its reason is fixed (a matcher change, or a coverage change for Display Size).
@@ -435,7 +434,7 @@ CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSelle
 
 # Unit Tests
 
-Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 41 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
+Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 47 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
 
 ```bash
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"

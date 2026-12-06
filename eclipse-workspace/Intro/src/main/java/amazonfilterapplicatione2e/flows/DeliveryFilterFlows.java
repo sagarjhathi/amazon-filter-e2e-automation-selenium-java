@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -24,8 +25,12 @@ import main.java.amazonfilterapplicatione2e.base.BasePage;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Verdict;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
+// Flow for the delivery filters (Get It Today / by Tomorrow / in 2 Days, and Free Delivery). It clicks the option, confirms it shows as selected,
+// then checks the delivery text of every result card against the days that option accepts. Returns [all valid?, message, number of cards].
 public class DeliveryFilterFlows extends BasePage{
 
 	private  final Logger log = LoggerUtility.getLogger(DeliveryFilterFlows.class);
@@ -60,9 +65,6 @@ public class DeliveryFilterFlows extends BasePage{
 
 		// Make sure the option really shows as selected (Amazon makes a selected option bold).
 		// If the click did not work, the cards below are unfiltered and checking them proves nothing.
-		// OLD: built the selected locator by editing the clicked xpath text (hardcoded here)
-		// By selectedOption = By.xpath(filterOptions.toString().replace("By.xpath: ", "")
-		// 		.replace("a-color-base' and text", "a-color-base a-text-bold' and text"));
 		By selectedOption = productPage.getSelectedDeliveryOptionBy(filterOption);
 		try {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.presenceOfElementLocated(selectedOption));
@@ -84,40 +86,6 @@ public class DeliveryFilterFlows extends BasePage{
 			return Arrays.asList(false, "No product cards were found after applying the filter", -1);
 		}
 
-		// OLD: one shared set for all four tests, so a card could pass on another option's text
-		// DateTimeFormatter formatter = DateTimeFormatter.ofPattern("E, dd MMM");
-		// String todayFormatted = LocalDate.now().format(formatter);
-		// String tomorrowFormatted = LocalDate.now().plusDays(1).format(formatter);
-		// 
-		// // Split into loose word/number fragments (not whole date strings) and matched with
-		// // contains() below because Amazon's delivery text on the card is inconsistently
-		// // formatted/dynamic — an exact or full-phrase match against the card text was too brittle.
-		// Set<String> allowedDateParts = new HashSet<>();
-		// Collections.addAll(allowedDateParts, todayFormatted.replace(",", "").split(" "));
-		// Collections.addAll(allowedDateParts, tomorrowFormatted.replace(",", "").split(" "));
-		// allowedDateParts.add("Today");
-		// allowedDateParts.add("Tomorrow");
-		// // Not date-based — this method also backs the Free Delivery filter test, which has no date to check.
-		// allowedDateParts.add("FREE delivery");
-
-		// OLD (first version): each option accepted only its own text and used the runner's date.
-		// // Each option accepts only its own text, so Tomorrow cannot pass on Today's text and so on.
-		// // Dates are matched as day + month (e.g. "22 Oct"), which fits "Thu, 22 Oct" on the card.
-		// DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH);
-		// String today = LocalDate.now().format(formatter);
-		// String tomorrow = LocalDate.now().plusDays(1).format(formatter);
-		// String inTwoDays = LocalDate.now().plusDays(2).format(formatter);
-		// 
-		// Set<String> allowedDateParts = new HashSet<>();
-		// switch (filterOption) {
-		// case "Get It By Today":
-		// 	Collections.addAll(allowedDateParts, "Today", today);
-		// 	break;
-		// case "Get It by Tomorrow":
-		// 	Collections.addAll(allowedDateParts, "Tomorrow", tomorrow);
-		// 	break;
-		// case "Get It in 2 Days":
-		// 	allowedDateParts.add(inTwoDays);
 
 		// "Get It by Tomorrow" and "Get It in 2 Days" mean "by" that day, so a card with fastest delivery
 		// Today also qualifies. Each option therefore accepts its own text plus the earlier days.
@@ -153,42 +121,40 @@ public class DeliveryFilterFlows extends BasePage{
 
 		log.info("[" + ThreadContext.get("testName") + "] this is the set  " + allowedDateParts);
 
-		// No Assert here on purpose — this is a flow method, not a test. It just checks each
-		// card and returns (isValid, text, index) so the actual test in AmazonTests decides
-		// what to assert on.
+		// Card flow: each card gets a verdict from CardChecks.deliveryVerdict (FITS, DOES_NOT_FIT, NO_VALUE).
+		// Strict (owner, D44): ONE card that prints a delivery line without an allowed day fails the test, and every such card is listed.
+		// A card that prints no delivery line at all is listed as "not judged", not failed. Nothing judged is a failure, never a pass.
+		// No Assert here on purpose: this is a flow method; the test in AmazonTests asserts on (isValid, text, index).
+		int judged = 0;
+		int firstBadIndex = -1;
+		List<String> notFitting = new ArrayList<>();
+		List<String> notJudged = new ArrayList<>();
 		for (int i = 0; i < deliveryElements.size(); i++) {
-			log.info("[{}] Within deliveryElements loop iterating over the products  Within validateDeliveryFilterOptionsWithResult method", ThreadContext.get("testName"));
-
 			String text = deliveryElements.get(i).getText();
-
-			boolean found = false;
-			for (String part : allowedDateParts) {
-				if (text.contains(part)) {
-					log.info("[{}] Checking if the allowedDateParts have the assert text — index {}, text: {}",
-							ThreadContext.get("testName"), i, text);
-					System.out.println("Found the The text from delivery element --> " + text +
-							" | List size: " + deliveryElements.size() +
-							" | Index: " + i);
-					found = true;
-					break;
-				}
+			Verdict verdict = CardChecks.deliveryVerdict(text, allowedDateParts);
+			if (verdict == Verdict.NO_VALUE) {
+				notJudged.add("#" + i);
+				continue;
 			}
-			System.out.println("------------------------------------------------------");
-			if (!found) {
-
-				log.info("[{}] Assert text not found within AllowedDateParts — index {}, text: {}",
-						ThreadContext.get("testName"), i, text);
-				// Fails fast here instead of soft-asserting like the other filter flows —
-				// delivery filters are the most dynamic/often-missing ones, so richer
-				// per-product diagnostics weren't worth the investment for this flow specifically.
-				return Arrays.asList(false, text, i);
+			judged++;
+			if (verdict == Verdict.DOES_NOT_FIT) {
+				if (firstBadIndex < 0) {
+					firstBadIndex = i;
+				}
+				notFitting.add("#" + i + ": " + text);
+				log.info("[{}] Card {} does not fit '{}': {}", ThreadContext.get("testName"), i, filterOption, text);
 			}
 		}
+		log.info("[{}] Delivery cards for '{}': {} judged, {} do not fit, {} not judged (no delivery line): {}", ThreadContext.get("testName"),
+				filterOption, judged, notFitting.size(), notJudged.size(), notJudged);
 
-		log.info("[{}] Returning the list with boolean values   Within validateDeliveryFilterOptionsWithResult method", ThreadContext.get("testName"));
-
-
-		return Arrays.asList(true, "All the things are valid no errors", -1);
+		if (judged == 0) {
+			return Arrays.asList(false, "No card showed a delivery line, so '" + filterOption + "' could not be checked (" + deliveryElements.size() + " cards read)", -1);
+		}
+		if (!notFitting.isEmpty()) {
+			return Arrays.asList(false, notFitting.size() + " of " + judged + " cards do not show an allowed day for '" + filterOption + "': " + String.join(" || ", notFitting), firstBadIndex);
+		}
+		return Arrays.asList(true, "All " + judged + " cards with a delivery line fit (" + notJudged.size() + " cards show none and were not judged)", -1);
 	}
 		
 	

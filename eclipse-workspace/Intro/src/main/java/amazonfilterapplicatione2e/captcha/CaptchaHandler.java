@@ -13,6 +13,8 @@ import main.java.amazonfilterapplicatione2e.base.BasePage;
 import main.java.amazonfilterapplicatione2e.configManager.*;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 
+// Handles the "Continue shopping" bot-check page: clicks the button and waits for the page, up to handleCaptcha.retries attempts.
+// If the page is still there afterwards it throws SkipException ("Blocked by Amazon"): that is an environment problem, not a filter bug.
 public class CaptchaHandler extends BasePage{
 
 	private final Logger log = LoggerUtility.getLogger(CaptchaHandler.class);
@@ -35,7 +37,7 @@ public class CaptchaHandler extends BasePage{
 	            "//*[translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='continue shopping']"
 	        )).isEmpty();
 
-	    } catch (WebDriverException e) {  // [3.2] was: catch (Exception e)
+	    } catch (WebDriverException e) {
 	        return false;
 	    }
 	}
@@ -52,7 +54,6 @@ public class CaptchaHandler extends BasePage{
 	        // since this runs right after the prior click + page-load wait + backoff sleep.
 	        if (!isCaptchaPage()) return;
 
-	        // [3.1] System.out.println("Captcha detected. Attempt " + i);
 	        log.warn("[{}] Captcha detected. Attempt {}", ThreadContext.get("testName"), i);
 
 	        try {
@@ -86,7 +87,6 @@ public class CaptchaHandler extends BasePage{
 	            backoff = Math.min(backoff * 2, 5000);
 
 	        } catch (Exception e) {
-	            // [3.1] System.out.println("Captcha handling attempt failed: " + e.getMessage());
 	            log.warn("[{}] Captcha handling attempt failed: {}", ThreadContext.get("testName"), e.getMessage());
 	        }
 	    }
@@ -98,7 +98,6 @@ public class CaptchaHandler extends BasePage{
 
 	    // SkipException (not a failure) - a persistent bot-check is an environment/rate-limit
 	    // issue, not a real product/filter bug, so the test is marked skipped rather than failed.
-	    // OLD: throw new SkipException("Captcha persisted after retries.");
 	    throw new SkipException("Blocked by Amazon: the captcha / continue-shopping page persisted after " + retries + " attempts. URL: " + driver.getCurrentUrl());
 	}
 	

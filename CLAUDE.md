@@ -23,14 +23,13 @@ End-to-end tests for the product-list filters on Amazon India (amazon.in), writt
 | Part | Version / note | Source |
 |---|---|---|
 | Java | `maven.compiler.release` 21 | `pom.xml` |
-| Maven | compiler plugin 3.13.0, surefire 3.0.0-M5 (`<groups>${groups}</groups>`, one profile per runner) | `pom.xml` |
+| Maven | compiler plugin 3.13.0, surefire 3.0.0-M5 (`<groups>${groups}</groups>`; the three per-group profiles were removed 2026-12-06, CI uses `-Dgroups`) | `pom.xml` |
 | TestNG | 7.10.2 | `pom.xml` |
 | Selenium | 4.40.0 (`selenium-java`, `selenium-devtools-v144`) | `pom.xml` |
 | WebDriverManager | 6.1.0 | `pom.xml` |
 | Reporting | ExtentReports 5.1.2; Allure `allure-testng` 2.29.0 (`target/allure-results`) | `pom.xml` |
 | Logging | Log4j2 2.20.0, one log file per test | `pom.xml` |
-| Data and helpers | Gson 2.10.1, Apache POI 5.4.1, Failsafe 3.3.2, thumbnailator 0.4.21 | `pom.xml` |
-| Unused | `cucumber-java`, `cucumber-testng` are declared but unused (owner confirmed; removal is a backlog item) | `pom.xml` |
+| Data and helpers | Gson 2.10.1, thumbnailator 0.4.21 | `pom.xml` |
 | Browser | Chrome by default; Firefox and Edge configured; optional Selenium Grid | `UtilData.properties` |
 | CI | GitHub Actions on `windows-latest` (card `report` job on `ubuntu-latest`); Pages from `gh-pages` | `.github/workflows/` |
 | Alerts | Discord webhook, secret `DISCORD_WEBHOOK`, `main-suite.yml` only | `main-suite.yml` |
@@ -52,7 +51,7 @@ eclipse-workspace/Intro/
   src/main/resources/
     configs/UtilData.properties          all run settings
     data/  searchTerms.json, filterCoverage.json, filterHeadings.json,
-           enabledTests.json (false = no runs, not a skip; missing = on), Products.xlsx
+           enabledTests.json (false = no runs, not a skip; missing = on)
   src/test/java/  tests/ (AmazonTests, CardFilterChecks)  unit/  retry/  testDataProvider/
   src/test/runners/   TestNG suite XMLs (AllTestsGlobal is the pom default)
 README.md, LICENSE, CLAUDE.md   tracked at the repo root
@@ -85,14 +84,14 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 
 **Naming.** Older tests: `verifying<Filter>FilterFunctionality`. Card tests: `<thing>FilterCheckedOn<Cards|TheProductPages>`. A new test needs: a `groups` tag matching a CI shard (else CI skips it), an entry in `TestInputs.FILTER_OF_TEST`, its terms in `filterCoverage.json` (enforced by `CoverageConsistencyTest`). To switch a test off, set its filter to `false` in `enabledTests.json`; never use a skip for that.
 
-**Code style.** Simple, clear code with short plain-language comments. Replaced code stays as `// OLD:` comments. No formatter: match the file you edit. New code logs through `LoggerUtility.getLogger(...)`, not `System.out`.
+**Code style.** Simple, clear code with short plain-language comments. Replaced code is deleted, not kept as a `// OLD:` comment (rule changed 2026-12-06, D42): git history and `docs/cleanup/removed-comments.txt` keep it, and a short comment says WHY the current code is the way it is. Every class has a header comment saying what it is for and where it fits in the flow. No formatter: match the file you edit. New code logs through `LoggerUtility.getLogger(...)`, not `System.out`.
 
 **Test patterns.**
 - A filter or option Amazon does not show: `throw new SkipException(reason)`, never a bare `return` (TestNG counts it as a pass). Flows must not swallow `SkipException`.
 - A filter shown but nothing validated is a fail. Products with no captured details are not mismatches. Soft asserts inside loops, hard asserts for preconditions.
 - Card checks judge each item `FITS`, `DOES_NOT_FIT` or `NO_VALUE` (`NO_VALUE` is listed, not judged) and need a share of fits per rule. The rules and thresholds live in `utilities/CardChecks.java`; read them there.
 - `RetryListener` retries once on a non-assertion error only.
-- Waits are explicit (WaitUtility, SafeActions); `Thread.sleep` only through `BasePage.pause`.
+- Waits are explicit (the `wait` field in BasePage, SafeActions; the unused WaitUtility was removed 2026-12-06); `Thread.sleep` only through `BasePage.pause`.
 - Brand aliases are for real alternative names (iPhone for Apple), never for Amazon typos or reseller names (DECISIONS D5).
 
 **Git.** `master` is the default branch. `gh-pages` holds published reports only (rewritten as one parentless commit per publish): never work on it. The branch `arch-improvement` is retired: never use it.
@@ -118,7 +117,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 
 ## 7. Do-not list
 
-- **Never build or tune anything to evade Amazon's bot detection.** The code clicks "Continue shopping", reloads a 503 page once, and otherwise skips with "Blocked by Amazon" (`BlockerHandler`). No stealth settings, user-agent or fingerprint changes, proxies, challenge solving or human-like input tricks. Two undecided items already exist (`--disable-blink-features=AutomationControlled` in `DriverManager`, a fixed `userAgent` in `UtilData.properties`): do not add to them, do not copy them.
+- **Never build or tune anything to evade Amazon's bot detection.** The code clicks "Continue shopping", reloads a 503 page once, and otherwise skips with "Blocked by Amazon" (`BlockerHandler`). No stealth settings, user-agent or fingerprint changes, proxies, challenge solving or human-like input tricks. One undecided item exists (`--disable-blink-features=AutomationControlled` in `DriverManager`): do not add to it, do not copy it. The unread fixed `userAgent` key was removed from `UtilData.properties` (cleanup, 2026-12-06).
 - **Never run two Maven builds at once.** They share `target/` and the `run_*` folders.
 - **Do not run tests in a loop, in big parallel batches, or to collect data.** One search term and one group at a time, only when the owner approves.
 - **Never use a bare `return` for a missing filter;** throw `SkipException`.
@@ -129,7 +128,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 - **Do not make the card Discount threshold depend on the option level** (`CardChecks.DISCOUNT`, D9).
 - **Do not decide a filter was applied by comparing the card list before and after a click.** The filter group's own "Clear" link is the signal (D28).
 - **Do not rely on `.gitignore` to untrack a file:** a tracked file stays tracked (L11).
-- **Do not rename packages, remove the cucumber dependencies, or edit `pom.xml`, runners or workflows** as a side effect (rule 3).
+- **Do not rename packages, or edit `pom.xml`, runners or workflows** as a side effect (rule 3).
 - **Do not use the branch `arch-improvement`,** and do not run `git push --force`, `git reset --hard` or delete branches without being asked.
 
 ## 8. Glossary
@@ -141,7 +140,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 | Card | one product tile on the results page (`Card`) |
 | Option | one value of a filter ("4 Stars & Up", "Samsung") |
 | Shard / group | one parallel CI job = one TestNG **group** tag (not a numbered slice) |
-| Runner | a TestNG suite XML in `src/test/runners/`; a pom profile of the same name selects it |
+| Runner | a TestNG suite XML in `src/test/runners/` (AllTestsGlobal, CardFilterChecks, UnitTests) |
 | Data provider | `TestRuns` (older tests) and `SearchTerms` (card checks); terms come from `filterCoverage.json` via `TestInputs.FILTER_OF_TEST` |
 | Verdict / threshold | `FITS` / `DOES_NOT_FIT` / `NO_VALUE` per item; share of judged items that must fit (`CardChecks`) |
 | Blocker | captcha, "Continue shopping" or 503 page (`BlockerHandler`, `CaptchaHandler`) |

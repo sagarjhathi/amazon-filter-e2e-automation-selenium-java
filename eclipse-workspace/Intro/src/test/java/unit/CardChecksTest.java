@@ -215,4 +215,27 @@ public class CardChecksTest {
 			Assert.assertTrue(groups.contains("CardChecks"), method.getName() + " must also be in the CardChecks group");
 		}
 	}
+
+	// ---- delivery filters judged on the card text ----
+
+	private static final String MOTOROLA_CARD = "Motorola Edge 70 Fusion (Pantone Silhouette, 8GB RAM, 128GB Storage)\n4.3\n(653)\n3K+ bought in past month\n₹31,749\nM.R.P:\n₹42,999 (26% off)\nFREE delivery Tue, 8 Dec\nAdd to cart";
+
+	@Test
+	public void deliveryVerdictCardWithOnlyALaterDateDoesNotFitTomorrow() {
+		java.util.Set<String> tomorrow = new java.util.HashSet<>(Arrays.asList("Today", "7 Dec", "Tomorrow"));
+		Assert.assertEquals(CardChecks.deliveryVerdict(MOTOROLA_CARD, tomorrow), Verdict.DOES_NOT_FIT);
+	}
+
+	@Test
+	public void deliveryVerdictCardWithATomorrowLineFits() {
+		java.util.Set<String> tomorrow = new java.util.HashSet<>(Arrays.asList("Today", "Tomorrow", "7 Dec"));
+		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Tue, 8 Dec\nOr fastest delivery Tomorrow 8 am - 12 pm", tomorrow), Verdict.FITS);
+	}
+
+	@Test
+	public void deliveryVerdictCardWithNoDeliveryLineIsNotJudged() {
+		java.util.Set<String> tomorrow = new java.util.HashSet<>(Arrays.asList("Today", "Tomorrow", "7 Dec"));
+		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nCurrently unavailable.", tomorrow), Verdict.NO_VALUE);
+		Assert.assertEquals(CardChecks.deliveryVerdict("", tomorrow), Verdict.NO_VALUE);
+	}
 }
