@@ -56,8 +56,6 @@ This framework is built using a rich, modern, and production oriented technology
 
 ## Data and Input Systems
 - **JSON data files (read with Gson)**: `searchTerms.json`, `filterCoverage.json` (the search terms each filter runs for) and `filterHeadings.json` (headings that differ per search term), so a test only runs for products where its filter applies.
-- **Apache POI 5.4.1** for reading Excel files (`Products.xlsx` is still available through the `ExcelData` data provider).
-- **Custom FileReader classes** for handling property files and environment configurations.
 - **ConfigManager** for centralized configuration control.
 
 ## Stability, Reliability, and Resilience Systems
@@ -67,7 +65,6 @@ This framework is built using a rich, modern, and production oriented technology
   - Centralized waiting logic.
   - Automatic screenshot capture.
   - Standardized exceptions and logs.
-- **WaitUtility** for explicit waits with reusable conditions.
 - **GenericUtility** for parsing, URL handling, string normalization, and product detail extraction.
 - **TestNG retry analyzer** that re-runs a test once after a technical error (assertion failures are not retried).
 
@@ -157,7 +154,7 @@ SafeActions Layer
    Stable interaction layer improving reliability across all flows
          |
 Driver and Utility Layer
-   DriverManager, WaitUtility, GenericUtility, ExcelReader
+   DriverManager, GenericUtility
          |
 Reporting and Logging Layer
    ExtentReports, Allure and Log4j2 managing artifacts and diagnostics
@@ -225,7 +222,7 @@ The two suites in numbers (read from `filterCoverage.json`; the published Allure
 Suite         Class                Methods   Runs   Runner XML                          Workflow
 Main suite    AmazonTests          14        47     AllTestsGlobal.xml (+ -Dgroups)     main-suite.yml (3 groups)
 Card checks   CardFilterChecks     10        50     CardFilterChecks.xml (+ -Dgroups)   card-checks.yml (4 groups)
-Unit tests    3 classes            -         41     UnitTests.xml                       check job of both workflows
+Unit tests    3 classes            -         44     UnitTests.xml                       check job of both workflows
 ```
 
 The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Only a run on `master` that is not a pull request publishes; a pull request or a manual run on another branch builds the same reports and uploads them as artifacts (`allure-report-merged` for the Main suite, `card-checks-site` for the card checks) without touching the site. Both workflows share that one site:
@@ -291,7 +288,7 @@ project-root/
 │       │   ├── captcha/           CaptchaHandler
 │       │   ├── configManager/     ConfigManager
 │       │   ├── driverManager/     DriverManager
-│       │   ├── fileReader/        ExcelReader, FileReader, TestInputs
+│       │   ├── fileReader/        TestInputs
 │       │   ├── flows/             SharedFilterFlows, BrandFilterFlows,
 │       │   │                      PriceSliderFlows, DeliveryFilterFlows,
 │       │   │                      OperatingSystemFilterFlows
@@ -301,21 +298,21 @@ project-root/
 │       │   ├── reporting/         ReportManager, TestListenerUpdated, Attachers
 │       │   ├── safeActions/       SafeActions
 │       │   ├── SeleniumGrid/      GlobalGridUtility
-│       │   └── utilities/         GenericUtility, WaitUtility,
+│       │   └── utilities/         GenericUtility,
 │       │                          ScreenshotUtilUpdated, ImageCompressor
 │       │
 │       ├── main/resources/
 │       │   ├── configs/           UtilData.properties
-│       │   ├── data/              searchTerms.json, filterCoverage.json, filterHeadings.json, enabledTests.json, Products.xlsx
+│       │   ├── data/              searchTerms.json, filterCoverage.json, filterHeadings.json, enabledTests.json
 │       │   └── log4j2.xml
 │       │
 │       └── test/
 │           ├── java/tests/            AmazonTests (tests tagged with groups), CardFilterChecks (card checks)
 │           ├── java/unit/             unit tests (no browser)
 │           ├── java/retry/            RetryFailedTest, RetryListener
-│           ├── testDataProvider/      TestDataProvider (TestRuns, ExcelData)
+│           ├── testDataProvider/      TestDataProvider (TestRuns)
 │           └── runners/               AllTestsGlobal.xml (default suite), CardFilterChecks.xml,
-│                                      UnitTests.xml, plus per-group suite files
+│                                      UnitTests.xml
 │
 ├── .github/workflows/
 │     main-suite.yml (matrix-sharded tests, publish job, Discord, Pages)
