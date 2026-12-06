@@ -169,173 +169,100 @@ public class SafeActions extends BasePage{
 	}
 
 
-		public WebElement safeFindElement(WebElement locator) {
-			log.info("[{}] Within safeFindElement method", ThreadContext.get("testName"));
-
-		    int attempts = 0;
-		    int maxAttempts = attemptsFor("findElement", 2);
-		    while (attempts < maxAttempts) {
-		        try {
-		        	
-		            WebElement element = getSafeWait().until(ExpectedConditions.visibilityOf(locator));
-		            getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
-					log.info("[{}]Found the element returning it ,element ->"+element, ThreadContext.get("testName"));
-		            return element;
-		        } catch (TimeoutException | StaleElementReferenceException e) {
-					log.info("[{}]Retrying findElement for: ->"+locator, ThreadContext.get("testName"));
-
-		            attempts++;
-		            
-		                driver.navigate().refresh();
-						log.info("[{}]Refrehsing the page , while trying to safely find : ->"+locator, ThreadContext.get("testName"));
-		             
-		             
-		        }
-		    }
-		
-
-
-			log.info("[{}] Skipping action: Element not found after "+attempts+"   attemps", ThreadContext.get("testName"));
-
-		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping action: Element not found after " + maxAttempts + " attempts - " + locator);
-		    return null;
+	// Same as safeFindElement(By) for an element that was found earlier. Returns null when it is not usable.
+	public WebElement safeFindElement(WebElement element) {
+		log.info("[{}] Within safeFindElement method (WebElement)", ThreadContext.get("testName"));
+		int maxAttempts = attemptsFor("findElement", 2);
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				getSafeWait().until(ExpectedConditions.visibilityOf(element));
+				getSafeWait().until(ExpectedConditions.elementToBeClickable(element));
+				log.info("[{}] Found the element (try {} of {})", ThreadContext.get("testName"), attempt, maxAttempts);
+				return element;
+			} catch (TimeoutException | StaleElementReferenceException e) {
+				log.info("[{}] Element not usable (try {} of {})", ThreadContext.get("testName"), attempt, maxAttempts);
+				if (attempt < maxAttempts) {
+					driver.navigate().refresh();
+					log.info("[{}] Refreshed the page before trying again", ThreadContext.get("testName"));
+				}
+			}
 		}
+		log.info("[{}] Skipping action: element not usable after {} attempts", ThreadContext.get("testName"), maxAttempts);
+		return null;
+	}
 
+	// Clicks one option of a filter group and scrolls to the applied-filter line. Returns false when it could not be clicked.
+	// A failed try takes a screenshot; the page is reloaded only before another try, never after the last one.
+	public boolean safeClickBooleanWithScreenShot(By locator, String filterName, String filterOption) throws InterruptedException, java.util.concurrent.TimeoutException {
+		log.info("[{}] Within safeClickBooleanWithScreenShot method", ThreadContext.get("testName"));
 
+		GenericUtility genericUtility = new GenericUtility();
+		ProductListingPage productPage = new ProductListingPage();
+		String testName = ThreadContext.get("logFileName");
+		int maxAttempts = attemptsFor("clickFilterOption", 3);
 
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				showFilterOptions(genericUtility, productPage, filterName);
 
+				WebElement element = getSafeWait().until(ExpectedConditions.presenceOfElementLocated(locator));
+				getSafeWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+				getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
+				element.click();
 
+				showFilterOptions(genericUtility, productPage, filterName);
+				genericUtility.smoothScrollToElement(productPage.getAppliedfilterByTypeAndName(filterName, filterOption));
 
-
-		public boolean safeClickBooleanWithScreenShot(By locator,String filterName,String filterOption) throws InterruptedException, java.util.concurrent.TimeoutException {
-			    log.info("[{}] Within safeClickBooleanWithScreenShot method", ThreadContext.get("testName"));
-
-				GenericUtility genericUtility=new GenericUtility();
-				SafeActions safeAct=new SafeActions();
-				ProductListingPage productPage=new ProductListingPage();
-				String testName = ThreadContext.get("logFileName");
-				String filterOptionToPass=filterOption;
-				
-		    int attempts = 0;
-		    int maxAttempts = attemptsFor("clickFilterOption", 3);
-		    while (attempts < maxAttempts) {
-		        try {
-
-                	genericUtility.smoothScrollToElement(productPage.getfilterHeaderByTypeAndName(filterName));
-                
-                	try {
-                    	genericUtility.clickMoreButtonIfPresent(safeAct, genericUtility, productPage.getMoreButtonByFilterTypeAndName(filterName));
-
-                	}catch(Exception e) {
-        			    log.info("[{}] could not find more button", ThreadContext.get("testName"));
-                	}
-                	
-
-                	WebElement element = getSafeWait().until(ExpectedConditions.presenceOfElementLocated(locator));
-		            getSafeWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
-		            getSafeWait().until(ExpectedConditions.elementToBeClickable(locator));
-		            element.click();
-		         
-		            
-		            genericUtility.smoothScrollToElement(productPage.getfilterHeaderByTypeAndName(filterName));
-		                   
-		            
-		        
-		    
-		            try {
-                    	genericUtility.clickMoreButtonIfPresent(safeAct, genericUtility, productPage.getMoreButtonByFilterTypeAndName(filterName));
-                	}catch(Exception e) {
-        			    log.info("[{}] could not find more button", ThreadContext.get("testName"));
-                	}
-		            
-		    
-                	
-		            genericUtility.smoothScrollToElement(productPage.getAppliedfilterByTypeAndName(filterName, filterOption));
-		    
-					log.info("[{}] Clicked the element using safe click ,element is "+element ,ThreadContext.get("testName"));
-		            ScreenshotUtilUpdated.capture(testName,filterOptionToPass);
-		            return true; // success
-		        } catch (TimeoutException | ElementClickInterceptedException | StaleElementReferenceException e) {
-		            log.info("[{}] {}", ThreadContext.get("testName"), "Retrying click for: " + locator + " - Attempt " + (attempts + 1));
-					log.info("[{}] Cannot click the button, element ->"+locator ,ThreadContext.get("testName"));
-		            attempts++;
-		            
-		            try {
-		            	
-		                   driver.navigate().refresh();
-		                		
-		                	log.info("[{}] Cannot apply filter taking failed screenshot for ->"+filterOption ,ThreadContext.get("testName"));
-		                	genericUtility.smoothScrollToElement(productPage.getfilterHeaderByTypeAndName(filterName));
-		               
-
-		                	try {
-		                    	genericUtility.clickMoreButtonIfPresent(safeAct, genericUtility, productPage.getMoreButtonByFilterTypeAndName(filterName));
-
-		                	}catch(Exception E) {
-		        			    log.info("[{}] could not find more button", ThreadContext.get("testName"));
-		                	}
-		                	
-		       
-				            ScreenshotUtilUpdated.capture(testName,filterOptionToPass,"failed filter apply screenshot-");
-		                
-		                
-						log.info("[{}] Refrshing the page , while trying to click ->"+locator ,ThreadContext.get("testName"));
-
-
-
-		     }
-		            catch(Exception ee) {
-
-		            }
-		    }
-		    }
-			log.info("[{}]Skipping click action: Element not clickable after"+attempts+"   attempts" ,ThreadContext.get("testName"));
-
-		    log.info("[{}] {}", ThreadContext.get("testName"), "Skipping click action: Element not clickable after " + maxAttempts + " attempts - " + locator);
-			return false;
-		    }
-		
-		
-		
-		
-		
-		
-		public String safeGetFilterOptionText(By locator, int index) {
-
-		    for (int attempt = 1; attempt <= 3; attempt++) {
-		        try {
-		            log.info("[{}] Trying to read filter option {} (attempt {}/3)",
-		                     ThreadContext.get("testName"), index, attempt);
-
-		   
-		            List<WebElement> list= getSafeWait().until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
-
-		            if (index >= list.size()) {
-		                log.warn("[{}] Index {} out of bounds (size={})",
-		                         ThreadContext.get("testName"), index, list.size());
-		                return "";
-		            }
-
-		            String text = list.get(index).getText().trim();
-		            log.info("[{}] Successfully read filter option {} = '{}'",
-		                     ThreadContext.get("testName"), index, text);
-		            return text;   // SUCCESS
-
-		        } catch (StaleElementReferenceException sere) {
-		            log.warn("[{}] Stale element for index {} on attempt {}/3 — retrying...",
-		                     ThreadContext.get("testName"), index, attempt);
-		        } catch (Exception e) {
-		            log.warn("[{}] Error reading filter option {} on attempt {}/3 — {}",
-		                     ThreadContext.get("testName"), index, attempt, e.getMessage());
-		        }
-
-		    }
-
-		    log.error("[{}] Failed to read filter option {} after 3 attempts",
-		              ThreadContext.get("testName"), index);
-
-		    return "";
+				log.info("[{}] Clicked {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				ScreenshotUtilUpdated.capture(testName, filterOption);
+				return true;
+			} catch (TimeoutException | ElementClickInterceptedException | StaleElementReferenceException e) {
+				log.info("[{}] Cannot click {} (try {} of {})", ThreadContext.get("testName"), locator, attempt, maxAttempts);
+				try {
+					if (attempt < maxAttempts) {
+						driver.navigate().refresh();
+						log.info("[{}] Refreshed the page before trying again", ThreadContext.get("testName"));
+					}
+					showFilterOptions(genericUtility, productPage, filterName);
+					ScreenshotUtilUpdated.capture(testName, filterOption, "failed filter apply screenshot-");
+				} catch (Exception screenshotError) {
+					log.info("[{}] Could not take the failed-click screenshot: {}", ThreadContext.get("testName"), screenshotError.getMessage());
+				}
+			}
 		}
+		log.info("[{}] Skipping click action: element not clickable after {} attempts - {}", ThreadContext.get("testName"), maxAttempts, locator);
+		return false;
+	}
 
+	// Scrolls to the filter group and opens its "See more" list when there is one.
+	private void showFilterOptions(GenericUtility genericUtility, ProductListingPage productPage, String filterName) {
+		genericUtility.smoothScrollToElement(productPage.getfilterHeaderByTypeAndName(filterName));
+		try {
+			genericUtility.clickMoreButtonIfPresent(this, genericUtility, productPage.getMoreButtonByFilterTypeAndName(filterName));
+		} catch (Exception e) {
+			log.info("[{}] could not find more button", ThreadContext.get("testName"));
+		}
+	}
+
+	// Reads the text of one filter option. Returns "" when it cannot be read.
+	public String safeGetFilterOptionText(By locator, int index) {
+		int maxAttempts = attemptsFor("filterOptionText", 3);
+		for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+			try {
+				List<WebElement> list = getSafeWait().until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
+				if (index >= list.size()) {
+					log.warn("[{}] Filter option {} is out of bounds (size={})", ThreadContext.get("testName"), index, list.size());
+					return "";
+				}
+				String text = list.get(index).getText().trim();
+				log.info("[{}] Read filter option {} = '{}' (try {} of {})", ThreadContext.get("testName"), index, text, attempt, maxAttempts);
+				return text;
+			} catch (Exception e) {
+				log.warn("[{}] Could not read filter option {} (try {} of {}): {}", ThreadContext.get("testName"), index, attempt, maxAttempts, e.getMessage());
+			}
+		}
+		log.error("[{}] Failed to read filter option {} after {} attempts", ThreadContext.get("testName"), index, maxAttempts);
+		return "";
+	}
 
 }

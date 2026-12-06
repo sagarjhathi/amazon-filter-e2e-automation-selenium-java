@@ -414,26 +414,22 @@ public class GenericUtility extends ProductListingPage{
 
 
  public String fetchTextWithRetries(By locator, SafeActions safeAct) {
-	    String text = "";
-	    int retryCount = 0;
-
 	    int maxTries = Math.max(1, ConfigManager.getInt("retries.GenericUtility.fetchText", 2));
-	    while (text.isEmpty() && retryCount < maxTries) {
+	    for (int attempt = 1; attempt <= maxTries; attempt++) {
 	        try {
 	            WebElement element = safeAct.safeFindElementIfPresent(locator);
-	            if (element != null) {
-	                text = element.getText().trim();
-	            } else {
-	           
+	            if (element == null) {
+	                return "";   // the optional lookup already waited; asking again would only add waiting time
+	            }
+	            String text = element.getText().trim();
+	            if (!text.isEmpty()) {
+	                return text;
 	            }
 	        } catch (Exception e) {
 	            log.warn("[{}] {}", ThreadContext.get("testName"), "Exception while fetching element text: " + e.getMessage());
 	        }
-
-	        retryCount++;
 	    }
-
-	    return text;
+	    return "";
 	}
 
  
