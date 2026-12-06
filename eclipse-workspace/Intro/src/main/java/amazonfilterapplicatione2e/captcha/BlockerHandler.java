@@ -27,7 +27,7 @@ public class BlockerHandler extends BasePage {
 
 	// The 503 page says "Please try again in a short while", so we reload it a few times, waiting a little between tries.
 	// Reloaded ONCE: reloading again and again makes Amazon throttle us harder. (Was 3 reloads.)
-	private static final int UNAVAILABLE_RETRIES = 1;
+	private static final int UNAVAILABLE_RETRIES = Math.max(1, main.java.amazonfilterapplicatione2e.configManager.ConfigManager.getInt("retries.BlockerHandler.reloadUnavailablePage", 1));
 	private static final int UNAVAILABLE_WAIT_MS = 3000;
 
 	private static final String CONTINUE_SHOPPING_XPATH =
