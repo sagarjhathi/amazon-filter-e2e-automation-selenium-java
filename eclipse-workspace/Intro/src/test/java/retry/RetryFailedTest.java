@@ -3,6 +3,7 @@ package test.java.retry;
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;
 
+import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import org.apache.logging.log4j.Logger;
 
@@ -13,7 +14,7 @@ public class RetryFailedTest implements IRetryAnalyzer {
 
     private static final Logger log = LoggerUtility.getLogger(RetryFailedTest.class);
 
-    private static final int MAX_RETRIES = Math.max(0, main.java.amazonfilterapplicatione2e.configManager.ConfigManager.getInt("retries.RetryFailedTest.testRetries", 1));   // default: retry once
+    private static final int MAX_RETRIES = Math.max(0, ConfigManager.getInt("retries.RetryFailedTest.testRetries", 1));   // default: retry once
     private int retryCount = 0;                 // how many retries this test has used so far
 
     @Override
