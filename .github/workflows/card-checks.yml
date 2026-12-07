@@ -3,7 +3,7 @@ name: Card checks
 # Runs only tests/CardFilterChecks (src/test/runners/CardFilterChecks.xml), in 4 shards: one TestNG group per job, named after what it tests.
 # Each test gets its search terms from data/filterCoverage.json; 2 terms run at a time inside a shard.
 # Runs on a push to master, on a pull request to master (reports built and downloadable, nothing published), by hand (Actions > Card checks > Run workflow),
-# and nightly at 14:37 UTC (8:07 PM IST), about 3 hours before main-suite.yml's 17:50 UTC run.
+# and nightly at 18:09 UTC (11:39 PM IST), about 2 hours before main-suite.yml's 20:04 UTC run.
 # Only runs on master that are not pull requests publish to gh-pages (the report job): push, nightly, and manual runs started on master.
 # Pull requests and manual runs on other branches build the reports and upload them as the artifact card-checks-site, but publish nothing.
 # Jobs: check (compile + unit tests) -> card-checks (one job per shard) -> report (merged Allure report + one site, published to gh-pages).
@@ -14,9 +14,9 @@ on:
     branches: [master]
   workflow_dispatch:
   schedule:
-    # 14:37 UTC = 8:07 PM IST daily. Off the hour on purpose (GitHub can delay or drop runs at the start of an hour),
-    # and about 3 hours before main-suite.yml (17:50 UTC), so the two never hit amazon.in together.
-    - cron: "37 14 * * *"
+    # 18:09 UTC = 11:39 PM IST daily. Off the hour on purpose (GitHub can delay or drop runs at the start of an hour),
+    # and about 2 hours before main-suite.yml (20:04 UTC), so the two never hit amazon.in together.
+    - cron: "9 18 * * *"
 
 permissions:
   contents: read
@@ -65,7 +65,7 @@ jobs:
       matrix:
         group: [CardSeller, CardBrandsReviewsDelivery, CardTopBrandsPayOnDelivery, CardRatingPriceDiscountSelfCheck]
     env:
-      IS_CRON: ${{ github.event_name == 'schedule' }}   # same as main-suite.yml: "true" only for the nightly cron (14:37 UTC). The card checks use the same run size either way for now (both runForAllFilterOptions keys are true)
+      IS_CRON: ${{ github.event_name == 'schedule' }}   # same as main-suite.yml: "true" only for the nightly cron (18:09 UTC). The card checks use the same run size either way for now (both runForAllFilterOptions keys are true)
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
