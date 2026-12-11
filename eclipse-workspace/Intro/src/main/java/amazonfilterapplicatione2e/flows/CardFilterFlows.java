@@ -84,8 +84,10 @@ public class CardFilterFlows extends BasePage {
 		notAppliedOptions = new ArrayList<>();
 
 		landingPage.openingLandingPage();
-		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
+		// Blockers first: when Amazon shows "Continue shopping" or a captcha page first, the logo is not there yet, and looking for it
+		// first cost two failed tries and a page refresh in most runs (the logs of 2026-12-11).
 		blockerHandler.clearBlockers();
+		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
 
 		landingPage.givingInputWithinSearchBar(searchTerm);
 		landingPage.clickingOnSubmitSearchButton();
