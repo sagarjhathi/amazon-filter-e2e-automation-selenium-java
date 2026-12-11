@@ -119,27 +119,26 @@ public class FilterMatcherTest {
 		assertEquals(displayType("oled", "tv", "display type oled panel"), Status.MATCH);
 	}
 
+	// Decision D52: the Display Type row is the only source, and the words are compared as they are.
 	@Test
-	public void ledAndLcdCountAsTheSamePanel() {
-		assertEquals(displayType("led", "tv", "display type lcd"), Status.MATCH);
-		assertEquals(displayType("lcd", "tv", "display type led"), Status.MATCH);
-		assertEquals(displayType("led", "tv", "display type oled"), Status.MISMATCH);   // "oled" is not "led"
+	public void ledAndLcdAreDifferentPanels() {
+		assertEquals(displayType("led", "tv", "display type lcd"), Status.MISMATCH);
+		assertEquals(displayType("lcd", "tv", "display type led"), Status.MISMATCH);
+		assertEquals(displayType("led", "tv", "display type oled"), Status.MISMATCH);
+		assertEquals(displayType("lcd", "tv", "display type lcd"), Status.MATCH);
 	}
 
 	@Test
-	public void displayTypeRowSaysOtherButTitleNamesTheFilter() {
-		FilterMatcher.MatchResult fromTitle = FilterMatcher.displayTypeMatch("oled", "laptop 16 wuxga oled", "display type lcd", "", "");
-		assertEquals(fromTitle.status, Status.MATCH);
-		assertTrue(fromTitle.fromTitle);
-		FilterMatcher.MatchResult notNamed = FilterMatcher.displayTypeMatch("oled", "laptop 16 wuxga", "display type lcd", "", "");
-		assertEquals(notNamed.status, Status.MISMATCH);
-		assertFalse(notNamed.fromTitle);
+	public void theTitleDoesNotOverrideTheRow() {
+		FilterMatcher.MatchResult result = FilterMatcher.displayTypeMatch("oled", "laptop 16 wuxga oled", "display type lcd", "", "");
+		assertEquals(result.status, Status.MISMATCH);   // the row says lcd: the title is not a source
+		assertEquals(result.rowValue, "lcd");
 	}
 
 	@Test
-	public void displayTypeWithoutARowLooksInTheTextButCannotFail() {
-		assertEquals(displayType("lcd", "lenovo tab with lcd display", "brand lenovo"), Status.MATCH);
-		assertEquals(displayType("lcd", "lenovo tab", "brand lenovo"), Status.UNKNOWN);   // never MISMATCH without a row
+	public void displayTypeWithoutARowIsNotJudged() {
+		assertEquals(displayType("lcd", "lenovo tab with lcd display", "brand lenovo"), Status.UNKNOWN);   // the title says lcd, but it is not a source
+		assertEquals(displayType("lcd", "lenovo tab", "brand lenovo"), Status.UNKNOWN);
 	}
 
 	// ---------------------------------------------------------------------------------------------

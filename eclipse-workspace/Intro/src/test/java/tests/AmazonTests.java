@@ -748,7 +748,7 @@ public class AmazonTests extends BaseTest {
 
 			FilterMatcher.MatchResult match = FilterMatcher.displayTypeMatch(filter, title, keyFeatures, about, techDetails);
 
-			// No Display Type row and the word is nowhere in the text: nothing can be said, so do not count it as a mismatch.
+			// No Display Type row on the product page: nothing can be judged, so it is not checked and not counted as a mismatch.
 			if (match.status == FilterMatcher.Status.UNKNOWN) {
 				log.warn("[{}] No Display Type found for filter '{}' on product '{}'. Not counting it as a mismatch.", testName, filter, title);
 				skipped++;
@@ -759,8 +759,6 @@ public class AmazonTests extends BaseTest {
 			if (match.status == FilterMatcher.Status.MISMATCH) {
 				log.error("[{}] Mismatch found for filter '{}' on product '{}' (row says: {})", testName, filter, title, match.rowValue);
 				softAssert.fail("Filter '" + filter + "' does not fit the product (Display Type row says: " + match.rowValue + "): " + title);
-			} else if (match.fromTitle) {
-				log.warn("[{}] The Display Type row says '{}' but the title names '{}'; counted as fitting: {}", testName, match.rowValue, filter, title);
 			} else {
 				log.info("[{}] Filter '{}' fits the Display Type on '{}'", testName, filter, title);
 			}
