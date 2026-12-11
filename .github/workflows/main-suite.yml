@@ -9,7 +9,7 @@ on:
       - master
   workflow_dispatch:
   schedule:
-    - cron: "55 19 * * *"   # 19:55 UTC = 1:25 AM IST daily (about 2 hours after card-checks.yml)
+    - cron: "57 19 * * *"   # 19:57 UTC = 1:27 AM IST daily (same time as card-checks.yml, owner's choice 2026-12-11)
 
 permissions:
   contents: read   # only the publish job writes (it sets its own permissions below)
