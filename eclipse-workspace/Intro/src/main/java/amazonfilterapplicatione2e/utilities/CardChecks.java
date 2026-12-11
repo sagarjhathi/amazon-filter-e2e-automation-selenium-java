@@ -75,7 +75,7 @@ public class CardChecks {
 		MISSING.put("brands", "the card shows no title");
 		MISSING.put("customerReviews", "the card shows no rating");
 		MISSING.put("freeDelivery", "the card shows no delivery line");
-		MISSING.put("discount", "the card shows no discount (no 'NN% off' anywhere in its text)");
+		MISSING.put("discount", "the card prints no '(NN% off)' discount");
 		MISSING.put("price", "the card shows no price");
 		MISSING.put("selfCheck", "the card does not show all of price, M.R.P. and printed discount");
 		MISSING.put("cardRating", "the card or its product page shows no rating");
@@ -162,30 +162,14 @@ public class CardChecks {
 			"the card prints a \"FREE delivery\" line",
 			(option, card) -> card.delivery.isEmpty() ? Verdict.NO_VALUE : card.delivery.toLowerCase().contains("free delivery") ? Verdict.FITS : Verdict.DOES_NOT_FIT);
 
-	// A simple check: does the card show the option's level of discount (or more) anywhere in its text? Amazon's own basis for "60% Off or more"
-	// is not on the page, so the card is not recalculated: the highest "NN% off" the card prints is compared with the level
-	// (cardChecks.discount.bufferPoints allows some points below it; 0 by default). Decision D51.
+	// A simple check on the discount the card PRINTS next to its price, "(44% off)" (Card.discount). Other "% off" text on a card (coupons, bank
+	// offers, deal badges) is not the discount of the product and is not looked at. Amazon's own basis for "60% Off or more" is not on the page, so
+	// the card is not recalculated: the printed percent is compared with the level (cardChecks.discount.bufferPoints allows some points below it;
+	// 0 by default). Decisions D51 and D54.
 	public static final CardRule DISCOUNT = new CardRule("Discount", "discount",
-			"the card prints a discount of the option's level or more somewhere in its text (\"NN% off\")",
-			(option, card) -> {
-				double printed = highestPercentOff(card.cardText);
-				return Double.isNaN(printed) ? Verdict.NO_VALUE
-						: printed >= firstNumber(option) - discountBufferPoints() ? Verdict.FITS : Verdict.DOES_NOT_FIT;
-			});
-
-	// The highest "NN% off" in a text ("Up to 60% off", "(44% off)"): NaN when there is none.
-	public static double highestPercentOff(String text) {
-		if (text == null) {
-			return Double.NaN;
-		}
-		Matcher found = Pattern.compile("(\\d+)\\s*%\\s*off", Pattern.CASE_INSENSITIVE).matcher(text);
-		double highest = Double.NaN;
-		while (found.find()) {
-			double percent = Double.parseDouble(found.group(1));
-			highest = Double.isNaN(highest) ? percent : Math.max(highest, percent);
-		}
-		return highest;
-	}
+			"the discount printed on the card, \"(NN% off)\", is the option's level or more",
+			(option, card) -> card.discount.isEmpty() ? Verdict.NO_VALUE
+					: firstNumber(card.discount) >= firstNumber(option) - discountBufferPoints() ? Verdict.FITS : Verdict.DOES_NOT_FIT);
 
 	// A delivery filter (Get It Today / by Tomorrow / in 2 Days, Eligible for Free Delivery) judged on ONE result card's text.
 	// allowedParts are the words or dates the option accepts (for example "Tomorrow", "7 Dec"). A card that prints no delivery line at all

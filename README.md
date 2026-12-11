@@ -222,7 +222,7 @@ The two suites in numbers (read from `filterCoverage.json`; the published Allure
 Suite         Class                Methods   Runs   Runner XML                          Workflow
 Main suite    AmazonTests          14        47     AllTestsGlobal.xml (+ -Dgroups)     main-suite.yml (3 groups)
 Card checks   CardFilterChecks     10        50     CardFilterChecks.xml (+ -Dgroups)   card-checks.yml (4 groups)
-Unit tests    3 classes            -         52     UnitTests.xml                       check job of both workflows
+Unit tests    3 classes            -         53     UnitTests.xml                       check job of both workflows
 ```
 
 The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Only a run on `master` that is not a pull request publishes; a pull request or a manual run on another branch builds the same reports and uploads them as artifacts (`allure-report-merged` for the Main suite, `card-checks-site` for the card checks) without touching the site. Both workflows share that one site:
@@ -413,7 +413,7 @@ Check                                   Judged on        Rule (every judged item
 Brands                                  cards            brand or a known alias is a whole word of the title
 Customer Reviews                        cards            card rating is at least the option's stars
 Eligible for Free Delivery              cards            card prints a "FREE delivery" line
-Discount                                cards            card text shows the option's discount level or more anywhere ("NN% off")
+Discount                                cards            the discount printed on the card, "(NN% off)", is the option's level or more; coupon and bank-offer text is ignored
 Price range                             cards            every card price inside the applied range; a card with no price fails
 Card self-check                         cards            (M.R.P. - price) / M.R.P. rounds to the printed percent; a card missing one of them fails
 Card rating vs product page             product pages    within 0.1
@@ -436,7 +436,7 @@ CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSelle
 
 # Unit Tests
 
-Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 52 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
+Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 53 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
 
 ```bash
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"

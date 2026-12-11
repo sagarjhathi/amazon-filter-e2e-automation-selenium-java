@@ -224,28 +224,32 @@ public class CardChecksTest {
 
 	// ---- discount ----
 
-	private Card cardWithText(String text) {
-		Card card = card("a", "", "", "", "", "");
-		card.cardText = text;
-		return card;
+	@Test
+	public void discountRuleComparesThePrintedDiscountWithTheLevel() {
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "(65% off)", "", "")), Verdict.FITS);
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "(60% off)", "", "")), Verdict.FITS);   // exactly the level fits
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "(59% off)", "", "")), Verdict.DOES_NOT_FIT);   // no buffer by default
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "", "", "")), Verdict.NO_VALUE);
+		Assert.assertEquals(CardChecks.DISCOUNT.threshold(), 1.0);
 	}
 
+	// D54: a coupon or bank offer on the card is not the discount of the product.
 	@Test
-	public void discountRuleLooksForTheLevelAnywhereInTheCardText() {
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone \u20b910,999 (65% off) FREE delivery")), Verdict.FITS);
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone Up to 60% off deal")), Verdict.FITS);   // exactly the level fits
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (44% off) and Up to 61% off on exchange")), Verdict.FITS);   // the highest one counts
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (59% off)")), Verdict.DOES_NOT_FIT);   // no buffer by default
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone with no discount shown")), Verdict.NO_VALUE);
-		Assert.assertEquals(CardChecks.DISCOUNT.threshold(), 1.0);
+	public void discountRuleIgnoresOtherPercentTextOnTheCard() {
+		Card coupon = card("a", "", "", "", "", "");
+		coupon.cardText = "Phone Save extra 70% off with coupon, 10% off with bank card";
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", coupon), Verdict.NO_VALUE);   // no printed discount: the coupon text does not count
+		Card both = card("a", "", "", "(44% off)", "", "");
+		both.cardText = "Phone (44% off) Up to 70% off on exchange";
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", both), Verdict.DOES_NOT_FIT);   // the printed 44% decides
 	}
 
 	@Test
 	public void discountBufferCanBeSetInTheSettings() {
 		System.setProperty("cardChecks.discount.bufferPoints", "5");
 		try {
-			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (55% off)")), Verdict.FITS);
-			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (54% off)")), Verdict.DOES_NOT_FIT);
+			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "(55% off)", "", "")), Verdict.FITS);
+			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", card("a", "", "", "(54% off)", "", "")), Verdict.DOES_NOT_FIT);
 		} finally {
 			System.clearProperty("cardChecks.discount.bufferPoints");
 		}
