@@ -123,10 +123,15 @@ jobs:
       - name: Run Maven Tests
         working-directory: ${{ env.WORKDIR }}
         run: mvn test -Dgroups=${{ matrix.group }}
+        # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step, and the steps below still run (if: always())
+        # and upload what exists: the Allure results of the finished tests, and the Extent report (flushed after every test).
+        # TEMPORARY SHORT VALUE to see a timeout work on master (owner, 2026-12-11): after that, set it below the job limit (45), for example 40.
+        timeout-minutes: 3
         continue-on-error: true
        
 
       - name: Find latest run folder
+        if: always()
         id: find_run
         shell: pwsh
         run: |
@@ -141,6 +146,7 @@ jobs:
 
 
       - name: Upload test artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: extent-${{ matrix.group }}

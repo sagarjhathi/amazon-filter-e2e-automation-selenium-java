@@ -45,7 +45,7 @@ public class ReportManager {
 	    } 
 
 	    // 🔹 Flush report (write to file)
-	    public static void flush() {
+	    public static synchronized void flush() {   // synchronized: tests finish on several threads and each one flushes
 	        extent.flush();
 	    }
 }

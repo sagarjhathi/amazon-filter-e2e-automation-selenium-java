@@ -25,6 +25,7 @@ public class TestListenerUpdated implements ITestListener{
         ReportManager.getTest().pass("Test Passed");
         Attachers.attachAllLogFolders(ThreadContext.get("testName"));
         Attachers.attachAllImageFolders(ThreadContext.get("testName"));
+        flushNow();
     }
 
     @Override
@@ -41,7 +42,7 @@ public class TestListenerUpdated implements ITestListener{
             Attachers.attachAllLogFolders(ThreadContext.get("testName"));
             Attachers.attachAllImageFolders(ThreadContext.get("testName"));
         }
-        
+        flushNow();
     }
 
     @Override
@@ -61,6 +62,17 @@ public class TestListenerUpdated implements ITestListener{
         }
         Attachers.attachAllLogFolders(ThreadContext.get("testName"));
         Attachers.attachAllImageFolders(ThreadContext.get("testName"));
+        flushNow();
+    }
+
+    // The report file is written after EVERY test, not only at the end of the run: when the run is stopped (a time limit, a killed job),
+    // the report still holds every test that finished (B-1, D56). A failed write must never fail a test.
+    private void flushNow() {
+        try {
+            ReportManager.flush();
+        } catch (RuntimeException e) {
+            // the final flush in onFinish tries again
+        }
     }
 
     @Override
