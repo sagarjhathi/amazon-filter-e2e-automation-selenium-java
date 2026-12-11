@@ -125,8 +125,8 @@ jobs:
         run: mvn test -Dgroups=${{ matrix.group }}
         # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step, and the steps below still run (if: always())
         # and upload what exists: the Allure results of the finished tests, and the Extent report (flushed after every test).
-        # TEMPORARY SHORT VALUE to see a timeout work on master (owner, 2026-12-11): after that, set it below the job limit (45), for example 40.
-        timeout-minutes: 3
+        # 40 minutes: below the job limit (45) and above a nightly run (about 33 minutes). The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
+        timeout-minutes: 40
         continue-on-error: true
        
 

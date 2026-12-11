@@ -87,8 +87,8 @@ jobs:
         working-directory: ${{ env.WORKDIR }}
         run: mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-Dgroups=${{ matrix.group }}"
         # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step and the steps below still run (if: always()).
-        # TEMPORARY SHORT VALUE to see a timeout work on master (owner, 2026-12-11): after that, set it below the job limit.
-        timeout-minutes: 3
+        # 40 minutes: far above a card shard (the whole card run takes about 15 minutes) and far below the job limit (300). The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
+        timeout-minutes: 40
         continue-on-error: true   # a failed check is a result: the reports are still uploaded below
 
       - name: Find latest run folder
