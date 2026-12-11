@@ -132,7 +132,7 @@ public class CardFilterChecks extends BaseTest {
 				soft.assertEquals(CardChecks.firstNumber(range.sliderMax), (double) max, "'" + range.option + "': the upper slider reads '" + range.sliderMax + "'");
 			}
 			CardChecks.checkShare(soft, searchTerm + " Price '" + range.option + "'",
-					range.cards.stream().map(card -> CardChecks.priceVerdict(card, min, max)).collect(Collectors.toList()), 1.0);
+					range.cards.stream().map(card -> CardChecks.priceVerdict(card, min, max)).collect(Collectors.toList()), "price");
 		}
 		soft.assertAll();
 	}
@@ -140,7 +140,7 @@ public class CardFilterChecks extends BaseTest {
 	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "price, M.R.P. and printed discount of each card agree")
 	public void cardSelfCheck(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": price, M.R.P. and printed discount of each card agree",
-				searchTerm + " card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 95% of the cards must agree");
+				searchTerm + " card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least " + share("selfCheck") + " of the cards must agree");
 		SoftAssert soft = new SoftAssert();
 		CardFilterFlows cardFilterFlows = new CardFilterFlows();
 
@@ -150,7 +150,7 @@ public class CardFilterChecks extends BaseTest {
 
 		cardFilterFlows.logDisagreeingCards(cards);   // RAW lines for the cards that disagree, so a wrong M.R.P. can be told from a wrong read
 		CardChecks.checkShare(soft, searchTerm + " card self-check",
-				cards.stream().map(CardChecks::selfCheckVerdict).collect(Collectors.toList()), 0.95);
+				cards.stream().map(CardChecks::selfCheckVerdict).collect(Collectors.toList()), "selfCheck");
 		soft.assertAll();
 	}
 
@@ -162,7 +162,7 @@ public class CardFilterChecks extends BaseTest {
 	@Test(dataProvider = "SearchTerms", groups = { "CardTopBrandsPayOnDelivery", "CardChecks" }, description = "Pay On Delivery filter, checked on the product pages")
 	public void payOnDeliveryFilterCheckedOnTheProductPages(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Pay On Delivery filter, checked on the product pages",
-				searchTerm + " Pay On Delivery: the filter is applied; at least 80% of the product pages read must show the Pay on Delivery card (a product that cannot be shipped to the location is not judged)");
+				searchTerm + " Pay On Delivery: the filter is applied; at least " + share("payOnDelivery") + " of the product pages read must show the Pay on Delivery card (a product that cannot be shipped to the location is not judged)");
 		SoftAssert soft = new SoftAssert();
 		ProductListingPage productPage = new ProductListingPage();
 		GenericUtility genericUtility = new GenericUtility();
@@ -176,7 +176,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertEquals(cardFilterFlows.notAppliedOptions, new ArrayList<String>(), "Options not applied");
 		soft.assertTrue(!results.isEmpty(), "The filter was applied");
 
-		// The filter is applied, so at least 80% of the product pages must show the Pay on Delivery card (a page or two can miss the badge). A product with no main offer is not opened.
+		// The filter is applied, so the share of product pages (cardChecks.threshold.payOnDelivery) must show the Pay on Delivery card. A product with no main offer is not opened.
 		List<Judged> judged = new ArrayList<>();
 		List<Object> saved = new ArrayList<>();
 		for (OptionCards result : results) {
@@ -185,14 +185,14 @@ public class CardFilterChecks extends BaseTest {
 			products.forEach(product -> judged.add(CardChecks.badgeVerdict(product, result.option)));
 		}
 		CardChecks.saveCollected(searchTerm, "Pay On Delivery pages", saved);
-		CardChecks.checkShare(soft, searchTerm + " Pay on Delivery card on the product pages", judged, 0.8);
+		CardChecks.checkShare(soft, searchTerm + " Pay on Delivery card on the product pages", judged, "payOnDelivery");
 		soft.assertAll();
 	}
 
 	@Test(dataProvider = "SearchTerms", groups = { "CardTopBrandsPayOnDelivery", "CardChecks" }, description = "Top Brands filter, checked on the product pages")
 	public void topBrandsFilterCheckedOnTheProductPages(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Top Brands filter, checked on the product pages",
-				searchTerm + " Top Brands: the filter is applied; at least 80% of the product pages read must show the Top Brand card (a product that cannot be shipped to the location is not judged)");
+				searchTerm + " Top Brands: the filter is applied; at least " + share("topBrand") + " of the product pages read must show the Top Brand card (a product that cannot be shipped to the location is not judged)");
 		SoftAssert soft = new SoftAssert();
 		ProductListingPage productPage = new ProductListingPage();
 		CardFilterFlows cardFilterFlows = new CardFilterFlows();
@@ -211,7 +211,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertEquals(cardFilterFlows.notAppliedOptions, new ArrayList<String>(), "Options not applied");
 		soft.assertTrue(!results.isEmpty(), "The filter was applied");
 
-		// The filter is applied, so at least 80% of the product pages must show the Top Brand card (a page or two can miss the badge). A product with no main offer is not opened.
+		// The filter is applied, so the share of product pages (cardChecks.threshold.topBrand) must show the Top Brand card. A product with no main offer is not opened.
 		List<Judged> judged = new ArrayList<>();
 		List<Object> saved = new ArrayList<>();
 		for (OptionCards result : results) {
@@ -220,7 +220,7 @@ public class CardFilterChecks extends BaseTest {
 			products.forEach(product -> judged.add(CardChecks.badgeVerdict(product, result.option)));
 		}
 		CardChecks.saveCollected(searchTerm, "Top Brands pages", saved);
-		CardChecks.checkShare(soft, searchTerm + " Top Brand card on the product pages", judged, 0.8);
+		CardChecks.checkShare(soft, searchTerm + " Top Brand card on the product pages", judged, "topBrand");
 		soft.assertAll();
 	}
 
@@ -266,7 +266,7 @@ public class CardFilterChecks extends BaseTest {
 	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "rating on the card equals the rating on the product page")
 	public void ratingOnTheCardEqualsRatingOnTheProductPage(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": rating on the card equals the rating on the product page",
-				searchTerm + " rating: the rating on the card equals the rating on the product page (within 0.1); at least 90% must agree");
+				searchTerm + " rating: the rating on the card equals the rating on the product page (within 0.1); at least " + share("cardRating") + " must agree");
 		SoftAssert soft = new SoftAssert();
 		CardFilterFlows cardFilterFlows = new CardFilterFlows();
 		ProductPageFlows productPageFlows = new ProductPageFlows();
@@ -284,7 +284,7 @@ public class CardFilterChecks extends BaseTest {
 		CardChecks.saveCollected(searchTerm, "Rating pages", saved);
 
 		CardChecks.checkShare(soft, searchTerm + " card rating against product page",
-				products.stream().map(product -> CardChecks.ratingVerdict(product, cardRatingOf.getOrDefault(product.asin, ""))).collect(Collectors.toList()), 0.9);
+				products.stream().map(product -> CardChecks.ratingVerdict(product, cardRatingOf.getOrDefault(product.asin, ""))).collect(Collectors.toList()), "cardRating");
 		soft.assertAll();
 	}
 
@@ -297,7 +297,7 @@ public class CardFilterChecks extends BaseTest {
 	private void checkCardRule(String searchTerm, CardRule rule) throws InterruptedException {
 		String heading = rule.heading;
 		start(searchTerm + ": " + heading + " filter, checked on the cards",
-				searchTerm + " " + heading + ": every option is applied; " + rule.description + "; at least " + Math.round(rule.threshold * 100) + "% of the cards must fit");
+				searchTerm + " " + heading + ": every option is applied; " + rule.description + "; at least " + share(rule.key) + " of the cards must fit");
 		SoftAssert soft = new SoftAssert();
 		ProductListingPage productPage = new ProductListingPage();
 		GenericUtility genericUtility = new GenericUtility();
@@ -314,7 +314,7 @@ public class CardFilterChecks extends BaseTest {
 			List<Judged> judged = result.cards.stream()
 					.map(card -> new Judged(shorten(card.title, 50), rule.judge(result.option, card)))
 					.collect(Collectors.toList());
-			CardChecks.checkShare(soft, searchTerm + " " + heading + " '" + result.option + "'", judged, rule.threshold);
+			CardChecks.checkShare(soft, searchTerm + " " + heading + " '" + result.option + "'", judged, rule.key);
 		}
 		soft.assertTrue(countCards(results) > 0, EXPECT_CARDS);
 		soft.assertAll();
@@ -366,6 +366,11 @@ public class CardFilterChecks extends BaseTest {
 		entry.put("product", product);
 		entry.put("cardRating", cardRating);
 		return entry;
+	}
+
+	// The share a check needs, as text for the test description ("100%"), read from the settings.
+	private String share(String key) {
+		return Math.round(CardChecks.thresholdFor(key) * 100) + "%";
 	}
 
 	private String shorten(String text, int max) {

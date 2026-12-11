@@ -46,9 +46,47 @@ public class CardChecks {
 	}
 
 
+	// ---- How strict a check is (UtilData.properties, or -D on the command line). Nothing about strictness is fixed in the code. ----
+	// Every check has a key: brands, customerReviews, freeDelivery, discount, price, selfCheck, cardRating, payOnDelivery, topBrand.
+
+	// The share of judged cards that must fit, for one check. A missing key means 1.0: every judged card must fit.
+	public static double thresholdFor(String key) {
+		return ConfigManager.getDouble("cardChecks.threshold." + key, 1.0);
+	}
+
+	// Does a card that shows nothing for this check count as a failure? A missing key means no: the card is listed, not judged.
+	public static boolean noValueIsFailure(String key) {
+		return ConfigManager.getBoolean("cardChecks.noValueIsFailure." + key, false);
+	}
+
+	// What a check does when not one card could be judged: "fail" (the default) or "inconclusive" (a warning on the test, no failure).
+	public static boolean nothingJudgedFails() {
+		return !"inconclusive".equalsIgnoreCase(ConfigManager.get("cardChecks.nothingJudged", "fail").trim());
+	}
+
+	// How many points below the level of a Discount option a card may print and still fit. 0 means the card must show the level or more.
+	public static int discountBufferPoints() {
+		return ConfigManager.getInt("cardChecks.discount.bufferPoints", 0);
+	}
+
+	// What is missing, in words, when a card with no value is turned into a failure (used in the failure message).
+	private static final Map<String, String> MISSING = new LinkedHashMap<>();
+	static {
+		MISSING.put("brands", "the card shows no title");
+		MISSING.put("customerReviews", "the card shows no rating");
+		MISSING.put("freeDelivery", "the card shows no delivery line");
+		MISSING.put("discount", "the card shows no discount (no 'NN% off' anywhere in its text)");
+		MISSING.put("price", "the card shows no price");
+		MISSING.put("selfCheck", "the card does not show all of price, M.R.P. and printed discount");
+		MISSING.put("cardRating", "the card or its product page shows no rating");
+		MISSING.put("payOnDelivery", "the product page could not be read or cannot ship to the chosen location");
+		MISSING.put("topBrand", "the product page could not be read or cannot ship to the chosen location");
+	}
+
+
 	// ---- Verdicts ----
 
-	// NO_VALUE: the page does not show what the rule needs, so it is listed, not judged.
+	// NO_VALUE: the page does not show what the rule needs, so it is listed, not judged (unless the check's noValueIsFailure is true).
 	public enum Verdict { FITS, DOES_NOT_FIT, NO_VALUE }
 
 	public static class Judged {
@@ -91,15 +129,20 @@ public class CardChecks {
 	// One rule: what the filter promises about every card.
 	public static class CardRule {
 		public final String heading;
+		public final String key;           // the name of this check in the settings (cardChecks.threshold.<key>)
 		public final String description;
-		public final double threshold;
 		private final java.util.function.BiFunction<String, Card, Verdict> rule;
 
-		CardRule(String heading, String description, double threshold, java.util.function.BiFunction<String, Card, Verdict> rule) {
+		CardRule(String heading, String key, String description, java.util.function.BiFunction<String, Card, Verdict> rule) {
 			this.heading = heading;
+			this.key = key;
 			this.description = description;
-			this.threshold = threshold;
 			this.rule = rule;
+		}
+
+		// Read from the settings each time, so a -D on the command line is always seen.
+		public double threshold() {
+			return thresholdFor(key);
 		}
 
 		public Verdict judge(String option, Card card) {
@@ -107,23 +150,42 @@ public class CardChecks {
 		}
 	}
 
-	public static final CardRule BRANDS = new CardRule("Brands",
-			"the brand, or a known alias of it, is a whole word of the card's title", 0.9,
+	public static final CardRule BRANDS = new CardRule("Brands", "brands",
+			"the brand, or a known alias of it, is a whole word of the card's title",
 			(option, card) -> card.title.isEmpty() ? Verdict.NO_VALUE : BrandMatcher.titleHasBrand(option, card.title) ? Verdict.FITS : Verdict.DOES_NOT_FIT);
 
-	public static final CardRule CUSTOMER_REVIEWS = new CardRule("Customer Reviews",
-			"the card's rating is at least the option's stars", 0.95,
+	public static final CardRule CUSTOMER_REVIEWS = new CardRule("Customer Reviews", "customerReviews",
+			"the card's rating is at least the option's stars",
 			(option, card) -> card.rating.isEmpty() ? Verdict.NO_VALUE : firstNumber(card.rating) >= firstNumber(option) ? Verdict.FITS : Verdict.DOES_NOT_FIT);
 
-	public static final CardRule FREE_DELIVERY = new CardRule("Eligible for Free Delivery",
-			"the card prints a \"FREE delivery\" line", 0.9,
+	public static final CardRule FREE_DELIVERY = new CardRule("Eligible for Free Delivery", "freeDelivery",
+			"the card prints a \"FREE delivery\" line",
 			(option, card) -> card.delivery.isEmpty() ? Verdict.NO_VALUE : card.delivery.toLowerCase().contains("free delivery") ? Verdict.FITS : Verdict.DOES_NOT_FIT);
 
-	// The discount a card prints is not always the one the filter uses (on Mobile only 7 of 16 cards under "60% Off or more" print 60% or more),
-	// so this rule is loose: it allows 5 points below the level (rounding, and the card showing a slightly different price than the filter used) and only catches a filter that gives cards that print far less. The threshold stays low (0.4): the worst share seen without the buffer was 43%.
-	public static final CardRule DISCOUNT = new CardRule("Discount",
-			"the discount the card prints is within 5 points of the option's level or higher (a card that prints none is not judged)", 0.4,
-			(option, card) -> card.discount.isEmpty() ? Verdict.NO_VALUE : firstNumber(card.discount) >= firstNumber(option) - 5 ? Verdict.FITS : Verdict.DOES_NOT_FIT);
+	// A simple check: does the card show the option's level of discount (or more) anywhere in its text? Amazon's own basis for "60% Off or more"
+	// is not on the page, so the card is not recalculated: the highest "NN% off" the card prints is compared with the level
+	// (cardChecks.discount.bufferPoints allows some points below it; 0 by default). Decision D51.
+	public static final CardRule DISCOUNT = new CardRule("Discount", "discount",
+			"the card prints a discount of the option's level or more somewhere in its text (\"NN% off\")",
+			(option, card) -> {
+				double printed = highestPercentOff(card.cardText);
+				return Double.isNaN(printed) ? Verdict.NO_VALUE
+						: printed >= firstNumber(option) - discountBufferPoints() ? Verdict.FITS : Verdict.DOES_NOT_FIT;
+			});
+
+	// The highest "NN% off" in a text ("Up to 60% off", "(44% off)"): NaN when there is none.
+	public static double highestPercentOff(String text) {
+		if (text == null) {
+			return Double.NaN;
+		}
+		Matcher found = Pattern.compile("(\\d+)\\s*%\\s*off", Pattern.CASE_INSENSITIVE).matcher(text);
+		double highest = Double.NaN;
+		while (found.find()) {
+			double percent = Double.parseDouble(found.group(1));
+			highest = Double.isNaN(highest) ? percent : Math.max(highest, percent);
+		}
+		return highest;
+	}
 
 	// A delivery filter (Get It Today / by Tomorrow / in 2 Days, Eligible for Free Delivery) judged on ONE result card's text.
 	// allowedParts are the words or dates the option accepts (for example "Tomorrow", "7 Dec"). A card that prints no delivery line at all
@@ -203,8 +265,26 @@ public class CardChecks {
 
 	// ---- Reporting and saving ----
 
+	// The usual way to check: the check's key (see "How strict a check is") says the threshold and what a card with no value counts as.
+	public static void checkShare(SoftAssert soft, String label, List<Judged> items, String key) {
+		checkShare(soft, label, applyNoValuePolicy(key, items), thresholdFor(key));
+	}
+
+	// When the check's noValueIsFailure is true, a card that shows nothing for the check does not fit: it becomes DOES_NOT_FIT, and the
+	// failure message says what the card did not show. Otherwise the items are returned as they are.
+	public static List<Judged> applyNoValuePolicy(String key, List<Judged> items) {
+		if (!noValueIsFailure(key)) {
+			return items;
+		}
+		String missing = MISSING.getOrDefault(key, "the page shows nothing to judge");
+		return items.stream()
+				.map(item -> item.verdict == Verdict.NO_VALUE ? new Judged(item.what + " [" + missing + "]", Verdict.DOES_NOT_FIT) : item)
+				.collect(Collectors.toList());
+	}
+
 	// Counts the judged items and fails (softly, so every check of the test is reported) when the share that fits is under the threshold.
-	// When nothing could be judged (every item shows no value), the check says nothing either way: it is marked "inconclusive", not failed.
+	// When nothing could be judged (no item at all, or every item shows no value) the check proves nothing: it fails, unless the setting
+	// cardChecks.nothingJudged is "inconclusive", which only puts a warning on the test.
 	public static void checkShare(SoftAssert soft, String label, List<Judged> items, double threshold) {
 		long fits = items.stream().filter(item -> item.verdict == Verdict.FITS).count();
 		List<String> misfits = items.stream().filter(item -> item.verdict == Verdict.DOES_NOT_FIT).map(item -> item.what).collect(Collectors.toList());
@@ -222,8 +302,14 @@ public class CardChecks {
 		}
 
 		if (judged == 0) {
-			log.warn("[{}] {}: nothing could be judged, so the check is marked inconclusive (not failed)", testName, label);
-			markInconclusive(label + ": nothing could be judged (" + unjudged.size() + " show no value)");
+			String message = label + ": nothing could be judged (" + items.size() + " item(s), " + unjudged.size() + " show no value)";
+			if (nothingJudgedFails()) {
+				log.warn("[{}] {}: nothing could be judged, so the check fails (cardChecks.nothingJudged=fail)", testName, label);
+				soft.fail(message);
+			} else {
+				log.warn("[{}] {}: nothing could be judged, so the check is marked inconclusive (cardChecks.nothingJudged=inconclusive)", testName, label);
+				markInconclusive(message);
+			}
 			return;
 		}
 		soft.assertTrue((double) fits / judged >= threshold,

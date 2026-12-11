@@ -97,6 +97,18 @@ public final class ConfigManager {
 	        }
 	    }
 
+	    // Same as getInt, for a decimal such as a share (0.95). A malformed value falls back to defaultValue.
+	    public static double getDouble(String key, double defaultValue) {
+	        String value = get(key);
+	        try {
+	            return (value == null || value.isBlank())
+	                    ? defaultValue
+	                    : Double.parseDouble(value.trim());
+	        } catch (NumberFormatException e) {
+	            return defaultValue;
+	        }
+	    }
+
 	    // How many filter options / products a test uses: a number or the word "all", never more than the page shows.
 	    // Two keys: a true/false key that means "all" (the older style), and a key holding a number or "all".
 	    //   getLimit("runForAllFilterOptions", "overideFilteOptionsCount", 12)

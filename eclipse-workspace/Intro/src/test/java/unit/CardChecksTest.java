@@ -64,7 +64,7 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.BRANDS.judge("Apple", card("iPhone 15 128 GB", "", "", "", "", "")), Verdict.FITS);
 		Assert.assertEquals(CardChecks.BRANDS.judge("Sony", card("boAt Rockerz 450", "", "", "", "", "")), Verdict.DOES_NOT_FIT);
 		Assert.assertEquals(CardChecks.BRANDS.judge("Sony", card("", "", "", "", "", "")), Verdict.NO_VALUE);
-		Assert.assertEquals(CardChecks.BRANDS.threshold, 0.9);
+		Assert.assertEquals(CardChecks.BRANDS.threshold(), 1.0);   // every rule is strict unless the settings say otherwise
 	}
 
 	@Test
@@ -72,7 +72,7 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.judge("4 Stars & Up", card("", "", "", "", "4.1 out of 5 stars", "")), Verdict.FITS);
 		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.judge("4 Stars & Up", card("", "", "", "", "3.9 out of 5 stars", "")), Verdict.DOES_NOT_FIT);
 		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.judge("4 Stars & Up", card("", "", "", "", "", "")), Verdict.NO_VALUE);
-		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.threshold, 0.95);
+		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.threshold(), 1.0);
 	}
 
 	@Test
@@ -163,23 +163,92 @@ public class CardChecksTest {
 	}
 
 	@Test
-	public void checkShareWithNothingJudgedIsInconclusiveNotFailed() {
-		SoftAssert soft = new SoftAssert();
-		CardChecks.checkShare(soft, "none", Arrays.asList(judged(Verdict.NO_VALUE), judged(Verdict.NO_VALUE)), 0.9);
-		CardChecks.checkShare(soft, "empty", new ArrayList<Judged>(), 0.9);
-		soft.assertAll();
+	public void checkShareWithNothingJudgedFailsByDefault() {
+		SoftAssert none = new SoftAssert();
+		CardChecks.checkShare(none, "none", Arrays.asList(judged(Verdict.NO_VALUE), judged(Verdict.NO_VALUE)), 0.9);
+		Assert.assertThrows(AssertionError.class, none::assertAll);
+		SoftAssert empty = new SoftAssert();
+		CardChecks.checkShare(empty, "empty", new ArrayList<Judged>(), 0.9);
+		Assert.assertThrows(AssertionError.class, empty::assertAll);
+	}
+
+	@Test
+	public void checkShareWithNothingJudgedCanBeSetToInconclusive() {
+		System.setProperty("cardChecks.nothingJudged", "inconclusive");
+		try {
+			SoftAssert soft = new SoftAssert();
+			CardChecks.checkShare(soft, "none", Arrays.asList(judged(Verdict.NO_VALUE)), 0.9);
+			soft.assertAll();   // a warning on the test, no failure
+		} finally {
+			System.clearProperty("cardChecks.nothingJudged");
+		}
+	}
+
+	// ---- the settings: strict unless the file says otherwise ----
+
+	@Test
+	public void aMissingSettingMeansStrict() {
+		Assert.assertEquals(CardChecks.thresholdFor("noSuchCheck"), 1.0);
+		Assert.assertFalse(CardChecks.noValueIsFailure("noSuchCheck"));
+		Assert.assertEquals(CardChecks.discountBufferPoints(), 0);
+	}
+
+	@Test
+	public void aThresholdCanBeChangedWithoutTouchingTheCode() {
+		System.setProperty("cardChecks.threshold.brands", "0.5");
+		try {
+			Assert.assertEquals(CardChecks.BRANDS.threshold(), 0.5);
+			SoftAssert soft = new SoftAssert();
+			CardChecks.checkShare(soft, "half", Arrays.asList(judged(Verdict.FITS), judged(Verdict.DOES_NOT_FIT)), "brands");
+			soft.assertAll();   // 1 of 2 judged fit, 0.5 is enough
+		} finally {
+			System.clearProperty("cardChecks.threshold.brands");
+		}
+	}
+
+	@Test
+	public void aCardWithNoValueIsAFailureWhenTheSettingSaysSo() {
+		System.setProperty("cardChecks.noValueIsFailure.price", "true");
+		System.setProperty("cardChecks.noValueIsFailure.brands", "false");
+		try {
+			List<Judged> items = Arrays.asList(judged(Verdict.FITS), judged(Verdict.NO_VALUE));
+			List<Judged> asFailure = CardChecks.applyNoValuePolicy("price", items);
+			Assert.assertEquals(asFailure.get(1).verdict, Verdict.DOES_NOT_FIT);
+			Assert.assertTrue(asFailure.get(1).what.contains("the card shows no price"), asFailure.get(1).what);   // the reason is in the message
+			Assert.assertEquals(CardChecks.applyNoValuePolicy("brands", items).get(1).verdict, Verdict.NO_VALUE);   // off: listed, not judged
+		} finally {
+			System.clearProperty("cardChecks.noValueIsFailure.price");
+			System.clearProperty("cardChecks.noValueIsFailure.brands");
+		}
 	}
 
 	// ---- discount ----
 
+	private Card cardWithText(String text) {
+		Card card = card("a", "", "", "", "", "");
+		card.cardText = text;
+		return card;
+	}
+
 	@Test
-	public void discountRuleComparesThePrintedPercentWithTheLevel() {
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("50% Off or more", card("a", "", "", "(55% off)", "", "")), Verdict.FITS);
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("50% Off or more", card("a", "", "", "(43% off)", "", "")), Verdict.DOES_NOT_FIT);
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("50% Off or more", card("a", "", "", "(45% off)", "", "")), Verdict.FITS);   // 5 points below is allowed
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("50% Off or more", card("a", "", "", "(44% off)", "", "")), Verdict.DOES_NOT_FIT);
-		Assert.assertEquals(CardChecks.DISCOUNT.judge("50% Off or more", card("a", "", "", "", "", "")), Verdict.NO_VALUE);
-		Assert.assertEquals(CardChecks.DISCOUNT.threshold, 0.4);
+	public void discountRuleLooksForTheLevelAnywhereInTheCardText() {
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone \u20b910,999 (65% off) FREE delivery")), Verdict.FITS);
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone Up to 60% off deal")), Verdict.FITS);   // exactly the level fits
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (44% off) and Up to 61% off on exchange")), Verdict.FITS);   // the highest one counts
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (59% off)")), Verdict.DOES_NOT_FIT);   // no buffer by default
+		Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone with no discount shown")), Verdict.NO_VALUE);
+		Assert.assertEquals(CardChecks.DISCOUNT.threshold(), 1.0);
+	}
+
+	@Test
+	public void discountBufferCanBeSetInTheSettings() {
+		System.setProperty("cardChecks.discount.bufferPoints", "5");
+		try {
+			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (55% off)")), Verdict.FITS);
+			Assert.assertEquals(CardChecks.DISCOUNT.judge("60% Off or more", cardWithText("Phone (54% off)")), Verdict.DOES_NOT_FIT);
+		} finally {
+			System.clearProperty("cardChecks.discount.bufferPoints");
+		}
 	}
 
 	// ---- the card tests: their terms, and the 4 CI shards (TestNG groups) ----
