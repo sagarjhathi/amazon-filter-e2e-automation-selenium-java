@@ -93,7 +93,14 @@ public class CardFilterFlows extends BasePage {
 		blockerHandler.clearBlockers();
 		safeAct.safeFindElement(landingPage.amazonLogoLandingPage);
 
-		landingPage.givingInputWithinSearchBar(searchTerm);
+		try {
+			landingPage.givingInputWithinSearchBar(searchTerm);
+		} catch (WebDriverException e) {
+			// The search box is not there: save a picture and the address so the next run shows which page Amazon gave (B-48).
+			log.error("[{}] The search box was not found. Page: '{}' at {}", ThreadContext.get("testName"), driver.getTitle(), driver.getCurrentUrl());
+			ScreenshotUtilUpdated.capture("landing page", "search box not found");
+			throw e;
+		}
 		landingPage.clickingOnSubmitSearchButton();
 		blockerHandler.clearBlockers();
 
