@@ -71,7 +71,6 @@ public class DriverManager {
 		ChromeOptions options = new ChromeOptions();
 		addArgsIf("chrome.startMaximized", true, options::addArguments, "--start-maximized");
 		addArgsIf("chrome.disableGpu", true, options::addArguments, "--disable-gpu");
-		addArgsIf("chrome.disableBlinkAutomationControl", true, options::addArguments, "--disable-blink-features=AutomationControlled");
 		addArgsIf("chrome.disableDevShmUsage", true, options::addArguments, "--disable-dev-shm-usage");
 		addArgsIf("chrome.noSandbox", true, options::addArguments, "--no-sandbox");
 		addArgsIf("chrome.disableExtensions", true, options::addArguments, "--disable-extensions");
