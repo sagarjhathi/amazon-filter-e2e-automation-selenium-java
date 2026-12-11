@@ -44,6 +44,10 @@ public class CardFilterFlows extends BasePage {
 
 	private final Logger log = LoggerUtility.getLogger(CardFilterFlows.class);
 
+	// Card pictures (CardChecks.cardPictures): what the pictures are named after (the option being read) and how many this test has saved.
+	private String pictureLabel = "listing";
+	private int picturesSaved = 0;
+
 	private final AmazonLandingPage landingPage = new AmazonLandingPage();
 	private final ProductListingPage productPage = new ProductListingPage();
 	private final SafeActions safeAct = new SafeActions();
@@ -201,6 +205,7 @@ public class CardFilterFlows extends BasePage {
 
 				OptionCards read = new OptionCards();
 				read.option = option;
+				pictureLabel = option;
 				read.cards = settleAndReadCards();
 				log.info("[{}] '{}': {}", testName, option, summary(read.cards));
 				results.add(read);
@@ -376,6 +381,7 @@ public class CardFilterFlows extends BasePage {
 			}
 
 			ScreenshotUtilUpdated.capture("Price", name);
+			pictureLabel = name;
 			range.cards = settleAndReadCards();
 			range.urlRange = priceRangeInUrl(driver.getCurrentUrl());
 			range.sliderMin = sliderText(productPage.priceMinSliderButton);
@@ -475,12 +481,34 @@ public class CardFilterFlows extends BasePage {
 		List<Card> cards = new ArrayList<>();
 		for (WebElement element : driver.findElements(productPage.searchResultCardsBy)) {
 			try {
-				cards.add(readCard(element));
+				Card card = readCard(element);
+				cards.add(card);
+				takeCardPicture(element, card, cards.size());
 			} catch (WebDriverException e) {
 				log.info("[{}] A card changed while it was read and is left out: {}", ThreadContext.get("testName"), firstLine(e.getMessage()));
 			}
 		}
 		return cards;
+	}
+
+	// A picture of one card (CardChecks.cardPictures says which cards and how many). The file name holds the option being read, the position
+	// of the card and its ASIN, so a failure message (the product title) can be matched with its picture. A picture that cannot be taken
+	// (the card moved) is left out: the check does not depend on it.
+	private void takeCardPicture(WebElement element, Card card, int position) {
+		String mode = CardChecks.cardPictures();
+		if (mode.equals("off") || picturesSaved >= CardChecks.cardPicturesMaxPerTest()) {
+			return;
+		}
+		boolean problem = card.price.isEmpty() || CardChecks.selfCheckVerdict(card).verdict != CardChecks.Verdict.FITS;
+		if (mode.equals("problems") && !problem) {
+			return;
+		}
+		if (ScreenshotUtilUpdated.captureElement(element, pictureLabel, "card" + position, card.asin, problem ? "problem" : "ok") != null) {
+			picturesSaved++;
+			if (picturesSaved == CardChecks.cardPicturesMaxPerTest()) {
+				log.info("[{}] Card pictures: the limit of {} for this test is reached, no more are saved", ThreadContext.get("testName"), picturesSaved);
+			}
+		}
 	}
 
 	// One card. A part the card does not show is "". Each part is looked up with findElements and no waiting,

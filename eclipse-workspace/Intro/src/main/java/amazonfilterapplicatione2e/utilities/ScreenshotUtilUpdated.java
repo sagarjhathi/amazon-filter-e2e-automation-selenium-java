@@ -8,6 +8,7 @@ import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import main.java.amazonfilterapplicatione2e.driverManager.DriverManager;
@@ -67,4 +68,31 @@ public class ScreenshotUtilUpdated {
 	        }
 	        
 	    }
+
+	// A picture of ONE element (a result card), saved as screenshots/<test>/cards/<names>.png. It goes in its own subfolder on purpose:
+	// the report attaches only the pictures that lie directly in the test folder, so card pictures do not fill the Extent and Allure
+	// reports; they are kept next to them (and published with them). Returns the path, or null when it could not be taken.
+	public static String captureElement(WebElement element, String... names) {
+		try {
+			String folder = PathManager.getScreenshotPath(ThreadContext.get("testName")) + File.separator + "cards";
+			new File(folder).mkdirs();
+			String fileName = String.join("_", names).replaceAll("[^A-Za-z0-9._-]+", "_");
+			String finalPath = folder + File.separator + fileName + ".png";
+			File src = element.getScreenshotAs(OutputType.FILE);
+			if (ConfigManager.getBoolean("compressImage", false)) {
+				try {
+					ImageCompressor.compressImage(src, finalPath, Double.parseDouble(ConfigManager.get("imageCompressionQuality")));
+					return finalPath;
+				} catch (Exception e) {
+					log.warn("[{}] card picture compression failed ({}), saving the normal picture instead.", ThreadContext.get("testName"), e.getMessage());
+				}
+			}
+			FileUtils.copyFile(src, new File(finalPath));
+			return finalPath;
+		} catch (Exception e) {
+			// the card moved or went stale while it was photographed: the check goes on without the picture
+			log.warn("[{}] Card picture failed: {}", ThreadContext.get("testName"), e.getMessage());
+			return null;
+		}
+	}
 }

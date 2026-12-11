@@ -69,6 +69,18 @@ public class CardChecks {
 		return ConfigManager.getInt("cardChecks.discount.bufferPoints", 0);
 	}
 
+	// A picture of each result card read (saved by CardFilterFlows next to the test's screenshots, in the folder cards/):
+	//   "all" (default): every card read, up to cardChecks.cardPictures.maxPerTest per test;  "problems": only a card that shows no price or whose
+	//   price, M.R.P. and printed discount do not agree;  "off": none. A picture shows what the card really looked like when a check disagrees with it.
+	public static String cardPictures() {
+		return ConfigManager.get("cardChecks.cardPictures", "all").trim().toLowerCase();
+	}
+
+	// The most card pictures one test saves (a safety limit: pictures are many, and they are published with the reports).
+	public static int cardPicturesMaxPerTest() {
+		return ConfigManager.getInt("cardChecks.cardPictures.maxPerTest", 40);
+	}
+
 	// What is missing, in words, when a card with no value is turned into a failure (used in the failure message).
 	private static final Map<String, String> MISSING = new LinkedHashMap<>();
 	static {
