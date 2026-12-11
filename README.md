@@ -428,7 +428,7 @@ mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-Dgro
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-DcardChecks.terms=Headphones"
 ```
 
-CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSeller`, `CardBrandsReviewsDelivery`, `CardTopBrandsPayOnDelivery`, `CardRatingPriceDiscountSelfCheck` (`CardChecks` = all). It runs on pushes and pull requests to master, by hand, and every night at 18:09 UTC (11:39 PM IST), about 2 hours before the main suite's nightly run. Push, manual and nightly runs publish its section on the Pages site; pull requests build the reports but publish nothing. The nightly run checks the same number of filter options as a push run. Like the main suite, it retries a test once after a technical error (not after a failed assertion).
+CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSeller`, `CardBrandsReviewsDelivery`, `CardTopBrandsPayOnDelivery`, `CardRatingPriceDiscountSelfCheck` (`CardChecks` = all). It runs on pushes and pull requests to master, by hand, and every night at 17:55 UTC (11:25 PM IST), about 2 hours before the main suite's nightly run. Push, manual and nightly runs publish its section on the Pages site; pull requests build the reports but publish nothing. The nightly run checks the same number of filter options as a push run. Like the main suite, it retries a test once after a technical error (not after a failed assertion).
 
 ---
 
