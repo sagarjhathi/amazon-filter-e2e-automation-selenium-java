@@ -89,7 +89,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 **Test patterns.**
 - A filter or option Amazon does not show: `throw new SkipException(reason)`, never a bare `return` (TestNG counts it as a pass). Flows must not swallow `SkipException`.
 - A filter shown but nothing validated is a fail. Products with no captured details are not mismatches. Soft asserts inside loops, hard asserts for preconditions.
-- Card checks judge each item `FITS`, `DOES_NOT_FIT` or `NO_VALUE` (`NO_VALUE` is listed, not judged) and need a share of fits per rule. The rules and thresholds live in `utilities/CardChecks.java`; read them there.
+- Card checks judge each item `FITS`, `DOES_NOT_FIT` or `NO_VALUE` (`NO_VALUE` is listed, not judged) and need a share of fits per check. The rules live in `utilities/CardChecks.java`; every share and the no-value policy are settings (`cardChecks.*` in `UtilData.properties`, default strict, D50); read them there.
 - `RetryListener` retries once on a non-assertion error only.
 - Waits are explicit (the `wait` field in BasePage, SafeActions; the unused WaitUtility was removed 2026-12-06); `Thread.sleep` only through `BasePage.pause`.
 - Brand aliases are for real alternative names (iPhone for Apple), never for Amazon typos or reseller names (DECISIONS D5).
@@ -117,7 +117,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 
 ## 7. Do-not list
 
-- **Never build or tune anything to evade Amazon's bot detection.** The code clicks "Continue shopping", reloads a 503 page once, and otherwise skips with "Blocked by Amazon" (`BlockerHandler`). No stealth settings, user-agent or fingerprint changes, proxies, challenge solving or human-like input tricks. One undecided item exists (`--disable-blink-features=AutomationControlled` in `DriverManager`): do not add to it, do not copy it. The unread fixed `userAgent` key was removed from `UtilData.properties` (cleanup, 2026-12-06).
+- **Never build or tune anything to evade Amazon's bot detection.** The code clicks "Continue shopping", reloads a 503 page once, and otherwise skips with "Blocked by Amazon" (`BlockerHandler`). No stealth settings, user-agent or fingerprint changes, proxies, challenge solving or human-like input tricks. The `--disable-blink-features=AutomationControlled` argument was removed from `DriverManager` on 2026-12-11 (B-23): do not add it back. The unread fixed `userAgent` key was removed from `UtilData.properties` (cleanup, 2026-12-06).
 - **Never run two Maven builds at once.** They share `target/` and the `run_*` folders.
 - **Do not run tests in a loop, in big parallel batches, or to collect data.** One search term and one group at a time, only when the owner approves.
 - **Never use a bare `return` for a missing filter;** throw `SkipException`.

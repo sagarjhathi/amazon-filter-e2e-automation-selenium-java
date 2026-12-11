@@ -222,7 +222,7 @@ The two suites in numbers (read from `filterCoverage.json`; the published Allure
 Suite         Class                Methods   Runs   Runner XML                          Workflow
 Main suite    AmazonTests          14        47     AllTestsGlobal.xml (+ -Dgroups)     main-suite.yml (3 groups)
 Card checks   CardFilterChecks     10        50     CardFilterChecks.xml (+ -Dgroups)   card-checks.yml (4 groups)
-Unit tests    3 classes            -         47     UnitTests.xml                       check job of both workflows
+Unit tests    3 classes            -         52     UnitTests.xml                       check job of both workflows
 ```
 
 The reports are published to GitHub Pages at https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-java/ (the `gh-pages` branch, one landing page with a Main suite and a Card checks section). Only a run on `master` that is not a pull request publishes; a pull request or a manual run on another branch builds the same reports and uploads them as artifacts (`allure-report-merged` for the Main suite, `card-checks-site` for the card checks) without touching the site. Both workflows share that one site:
@@ -404,23 +404,25 @@ The Pages landing page lists the switched-off tests under each suite (see the Pa
 
 `tests/CardFilterChecks.java` checks the filters whose result the page states exactly (numbers, labels, product IDs) against the product cards or product pages. There are 10 kinds of check, each run for the 5 search terms in `filterCoverage.json` (50 runs). What was read is saved to `collected/` before any check. A filter the search does not show is skipped with the reason.
 
-Each item is judged `fits`, `does not fit` or `no value` (a card that does not print the fact is listed, not judged), and the share of judged items that fit must reach the rule's threshold (from `utilities/CardChecks.java` and the test class). If nothing can be judged the check is marked inconclusive, not failed.
+Each item is judged `fits`, `does not fit` or `no value` (a card that does not print the fact is listed, not judged, except for the price checks, where it fails and the message says what is missing), and the share of judged items that fit must reach the check's share (a setting, see below). If nothing can be judged the check fails.
 
 An option counts as applied when its filter group shows its own "Clear" link, and as cleared when that link is gone. Clear is clicked first; if that fails and the group still shows Clear, the selected option is clicked again (not for Price); if that fails too, the results page is reloaded.
 
 ```text
-Check                                   Judged on        Share that must fit
-Brands                                  cards            0.9   (brand or a known alias is a whole word of the title)
-Customer Reviews                        cards            0.95  (card rating is at least the option's stars)
-Eligible for Free Delivery              cards            0.9   (card prints a "FREE delivery" line)
-Discount                                cards            0.4   (printed discount within 5 points of the level or higher)
-Price range                             cards            1.0   (every card price inside the applied range)
-Card self-check                         cards            0.95  ((M.R.P. - price) / M.R.P. rounds to the printed percent)
-Card rating vs product page             product pages    0.9   (within 0.1)
-Pay On Delivery                         product pages    0.8   (at least 80% of the opened pages show the label)
-Top Brands                              product pages    0.8
+Check                                   Judged on        Rule (every judged item must fit; the share is a setting)
+Brands                                  cards            brand or a known alias is a whole word of the title
+Customer Reviews                        cards            card rating is at least the option's stars
+Eligible for Free Delivery              cards            card prints a "FREE delivery" line
+Discount                                cards            card text shows the option's discount level or more anywhere ("NN% off")
+Price range                             cards            every card price inside the applied range; a card with no price fails
+Card self-check                         cards            (M.R.P. - price) / M.R.P. rounds to the printed percent; a card missing one of them fails
+Card rating vs product page             product pages    within 0.1
+Pay On Delivery                         product pages    the page shows the label
+Top Brands                              product pages    the page shows the label
 Seller                                  product pages    reported as a warning, not failed
 ```
+
+How strict each check is lives in `UtilData.properties` (`cardChecks.threshold.<check>`, `cardChecks.noValueIsFailure.<check>`, `cardChecks.nothingJudged`, `cardChecks.discount.bufferPoints`), not in the code. Every share is 1.0 (every judged card must fit) unless the file says otherwise; a check where nothing could be judged fails.
 
 ```bash
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml"
@@ -434,7 +436,7 @@ CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSelle
 
 # Unit Tests
 
-Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 47 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
+Tests with no browser and no Amazon (`FilterMatcherTest`, `CoverageConsistencyTest`, `CardChecksTest`; 52 tests). Both workflows run them, after a compile, in a `check` job before any browser starts. The project has no lint or style tool.
 
 ```bash
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"
