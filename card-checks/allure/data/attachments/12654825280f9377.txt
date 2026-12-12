@@ -1,0 +1,19 @@
+10:22:31 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:22:32 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - WebDriverManager: chromedriver setup OK
+10:22:34 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - chrome started for thread: 34
+10:22:34 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] TEST: Headphones: price, M.R.P. and printed discount of each card agree
+10:22:34 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] ==================== RULE: Headphones card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Opening amazon Landing page
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] clearBlockers took 32 ms
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Within safeFindElement method
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Giving input within the search bar
+10:22:37 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Within safeClick method
+10:22:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:22:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Clicking on the submit in the search bar
+10:22:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] clearBlockers took 254 ms
+10:22:40 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] SEARCH 'Headphones' -> https://www.amazon.in/s?k=Headphones&crid=S0YB6G0YW58V&sprefix=%2Caps%2C250&ref=nb_sb_noss
+10:22:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] 16 card(s) on screen
+10:22:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Saved what was read to collected\Headphones__Card_self-check.json
+10:22:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] CHECK Headphones card self-check: 15 of 16 judged fit (needs at least 1.0), 0 show no value
+10:22:50 [TestNG-PoolService-1] WARN  cardSelfCheck_Headphones_10-22-31 - [cardSelfCheck_Headphones_10-22-31] Headphones card self-check: do not fit: P9 Wireless Bluetooth 5.0 Over Ear Headp [the card does not show all of price, M.R.P. and printed discount]

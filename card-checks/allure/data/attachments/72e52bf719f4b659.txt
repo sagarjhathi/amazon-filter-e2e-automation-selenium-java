@@ -1,0 +1,15 @@
+10:32:28 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:32:28 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - WebDriverManager: chromedriver setup OK
+10:32:29 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - chrome started for thread: 133
+10:32:29 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] TEST: Tablet: Top Brands filter, checked on the product pages
+10:32:29 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] ==================== RULE: Tablet Top Brands: the filter is applied; at least 100% of the product pages read must show the Top Brand card (a product that cannot be shipped to the location is not judged) ====================
+10:32:30 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Opening amazon Landing page
+10:32:30 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] clearBlockers took 29 ms
+10:32:30 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Within safeFindElement method
+10:32:31 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:32:31 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Giving input within the search bar
+10:32:31 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Within safeClick method
+10:32:33 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:32:33 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] Clicking on the submit in the search bar
+10:32:34 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] clearBlockers took 126 ms
+10:32:34 [TestNG-PoolService-2] INFO  topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28 - [topBrandsFilterCheckedOnTheProductPages_Tablet_10-32-28] SEARCH 'Tablet' -> https://www.amazon.in/s?k=Tablet&ref=nb_sb_noss

@@ -1,0 +1,14 @@
+10:22:02 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - Loaded config from classpath: configs/UtilData.properties
+10:22:02 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:22:07 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - WebDriverManager: chromedriver setup OK
+10:22:16 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - chrome started for thread: 35
+10:22:19 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Opening amazon Landing page
+10:22:22 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Within safeFindElement method
+10:22:22 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:22:22 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] clearBlockers took 44 ms
+10:22:23 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Giving input within the search bar
+10:22:23 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Within safeClick method
+10:22:27 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:22:27 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] Clicking on the submit in the search bar
+10:22:27 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02] clearBlockers took 36 ms
+10:22:38 [TestNG-test-Test-2] WARN  verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTodayFilterFunctionality_Mobile_10-22-02]  Filter option 'Get It Today' does not exist. Skipping the test.

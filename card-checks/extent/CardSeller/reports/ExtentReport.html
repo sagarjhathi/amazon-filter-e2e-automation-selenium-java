@@ -1,0 +1,1543 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Selenium + Java | Amazon Filter E2E</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa -report dark">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Amazon Filter E2E - Selenium + Java Automation Report</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 12, 2026 10:21:56 AM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
+<a class="dropdown-item" status="warning" href="#"><span>Warning</span><span class="status warning"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="warning" test-id="2"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Mobile_10-21-56</p>
+            <p class="text-sm">
+              <span>10:22:08 AM</span> / <span>00:05:37:345</span>
+              <span class="badge warning-bg log float-right">Warning</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-warning">sellerFilterCheckedOnTheProductPages_Mobile_10-21-56</h5>
+<span class='badge badge-success'>12.12.2026 10:22:08 AM</span>
+<span class='badge badge-danger'>12.12.2026 10:27:46 AM</span>
+<span class='badge badge-default'>00:05:37:345</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:22:08 AM</td>
+        <td>
+          <b>Mobile: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          seller-mismatch: B0H2WY8H5C (Awesome Ventures, page shows 'Baltica!')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Mobile_10-21-56.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile177853951000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile177853951000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile215371303500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile215371303500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile218265169500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile218265169500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile253672480300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile253672480300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile256493725300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile256493725300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile287638119800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile287638119800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile290651812700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile290651812700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile298640609300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile298640609300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile306895912800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile306895912800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile314134772800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile314134772800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile470685338300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_10-21-56/Mobile470685338300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Laptop_10-21-56</p>
+            <p class="text-sm">
+              <span>10:22:08 AM</span> / <span>00:07:18:158</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">sellerFilterCheckedOnTheProductPages_Laptop_10-21-56</h5>
+<span class='badge badge-success'>12.12.2026 10:22:08 AM</span>
+<span class='badge badge-danger'>12.12.2026 10:29:26 AM</span>
+<span class='badge badge-default'>00:07:18:158</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:22:08 AM</td>
+        <td>
+          <b>Laptop: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Laptop_10-21-56.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop177712920500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop177712920500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop216716640700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop216716640700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop219658902500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop219658902500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop254410397500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop254410397500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop257218985900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop257218985900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop289499196600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop289499196600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop292208198600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop292208198600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop300042142000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop300042142000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop307908735100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop307908735100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:26 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop315388387100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Laptop_10-21-56/Laptop315388387100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="warning" test-id="3"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Headphones_10-27-47</p>
+            <p class="text-sm">
+              <span>10:27:48 AM</span> / <span>00:07:07:331</span>
+              <span class="badge warning-bg log float-right">Warning</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-warning">sellerFilterCheckedOnTheProductPages_Headphones_10-27-47</h5>
+<span class='badge badge-success'>12.12.2026 10:27:48 AM</span>
+<span class='badge badge-danger'>12.12.2026 10:34:55 AM</span>
+<span class='badge badge-default'>00:07:07:331</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:27:48 AM</td>
+        <td>
+          <b>Headphones: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          seller-mismatch: B0CRRRFZN5 (Cart World, page shows 'Global Klamp')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Headphones_10-27-47.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones516163974000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones516163974000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones551106194200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones551106194200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones554183816100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones554183816100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones587459331600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones587459331600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones590728443700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones590728443700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones624185687100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones624185687100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones627312319700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones627312319700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones635728617200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones635728617200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones643957443500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones643957443500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones652287843000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones652287843000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:55 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones821501272800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Headphones_10-27-47/Headphones821501272800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="warning" test-id="4"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Tablet_10-29-27</p>
+            <p class="text-sm">
+              <span>10:29:28 AM</span> / <span>00:07:33:652</span>
+              <span class="badge warning-bg log float-right">Warning</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-warning">sellerFilterCheckedOnTheProductPages_Tablet_10-29-27</h5>
+<span class='badge badge-success'>12.12.2026 10:29:28 AM</span>
+<span class='badge badge-danger'>12.12.2026 10:37:02 AM</span>
+<span class='badge badge-default'>00:07:33:652</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:29:28 AM</td>
+        <td>
+          <b>Tablet: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0GD5J6HBJ (GLOBAL GUYS, page shows 'Global street')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0CDLBNZQH (Indo Nippon Deals, page shows 'JSSDN')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0CGWTH8YH (Indo Nippon Deals, page shows 'BDS Shop Hub')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0GD5J6HBJ (Infinitikart, page shows 'Global street')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0CTH1JX6P (Infinitikart, page shows '# Global Hub')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0GD5FR4DJ (Infinitikart, page shows 'BDS Shop Hub')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          seller-mismatch: B0FF27GMY8 (Infinitikart, page shows 'SINGLA Collection')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Tablet_10-29-27.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1018035502700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1018035502700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1028644923800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1028644923800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1037885320500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1037885320500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1057969551600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet1057969551600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet616388010200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet616388010200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet650532315800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet650532315800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet653844922700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet653844922700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet699447503700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet699447503700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet702734273800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet702734273800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet737178138900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet737178138900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet740028473500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet740028473500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet748626223300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet748626223300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet755899429100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet755899429100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet764030509300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet764030509300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet871416922100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet871416922100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet937292355100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet937292355100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:37:02 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet958645268500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Tablet_10-29-27/Tablet958645268500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="warning" test-id="5"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Speaker_10-34-56</p>
+            <p class="text-sm">
+              <span>10:34:57 AM</span> / <span>00:06:24:488</span>
+              <span class="badge warning-bg log float-right">Warning</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-warning">sellerFilterCheckedOnTheProductPages_Speaker_10-34-56</h5>
+<span class='badge badge-success'>12.12.2026 10:34:57 AM</span>
+<span class='badge badge-danger'>12.12.2026 10:41:22 AM</span>
+<span class='badge badge-default'>00:06:24:488</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:34:57 AM</td>
+        <td>
+          <b>Speaker: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          seller-mismatch: B0C9TCDLLN (STS Shop, page shows 'Global Klamp')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          seller-mismatch: B0C9TCDLLN (Violet US store, page shows 'Global Klamp')
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Speaker_10-34-56.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1017850770600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1017850770600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1020853293600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1020853293600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1054133295100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1054133295100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1056946962100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1056946962100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1064339207500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1064339207500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1071810751700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1071810751700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1079308940000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1079308940000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1185442760500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1185442760500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1251740673900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker1251740673900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker946298619300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker946298619300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker980593798600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker980593798600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>10:41:22 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker983594818200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_10-34-56/Speaker983594818200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 12, 2026 10:21:56 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 12, 2026 10:41:22 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Tests Passed</p>
+<h3>1</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Tests Failed</p>
+<h3>0</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Tests</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='20%'>
+<b>1</b> tests passed
+</small>
+</div>
+<div>
+<small data-tooltip='0%'><b>0</b> tests failed,
+<b>0</b> skipped, <b data-tooltip='80%'>4</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Log events</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='events-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='5%'><b>5</b> events passed</small></div>
+<div>
+<small data-tooltip='0%'><b>0</b> events failed,
+<b data-tooltip='%'>92</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"sellerFilterCheckedOnTheProductPages_Mobile_10-21-56":337.345,"sellerFilterCheckedOnTheProductPages_Laptop_10-21-56":438.158,"sellerFilterCheckedOnTheProductPages_Headphones_10-27-47":427.331,"sellerFilterCheckedOnTheProductPages_Tablet_10-29-27":453.652,"sellerFilterCheckedOnTheProductPages_Speaker_10-34-56":384.488
+};
+</script>
+<div class="row">
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 1,
+failParent: 0,
+warningParent: 4,
+skipParent: 0,
+childCount: 5,
+passChild: 0,
+failChild: 0,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 0,
+failGrandChild: 0,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+passEvents: 5,
+failEvents: 0,
+warningEvents: 11,
+skipEvents: 0,
+infoEvents: 81
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c05cd28cde1617b9d0c05a831daff6cb97fd9fd5/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>

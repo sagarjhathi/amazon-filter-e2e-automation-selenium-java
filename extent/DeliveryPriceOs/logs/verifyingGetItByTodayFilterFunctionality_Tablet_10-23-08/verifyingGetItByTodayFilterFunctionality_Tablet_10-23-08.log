@@ -1,0 +1,13 @@
+10:23:08 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:23:08 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - WebDriverManager: chromedriver setup OK
+10:23:10 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - chrome started for thread: 35
+10:23:12 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Opening amazon Landing page
+10:23:13 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Within safeFindElement method
+10:23:13 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:23:13 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] clearBlockers took 28 ms
+10:23:14 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Giving input within the search bar
+10:23:14 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Within safeClick method
+10:23:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:23:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] Clicking on the submit in the search bar
+10:23:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08] clearBlockers took 54 ms
+10:23:28 [TestNG-test-Test-2] WARN  verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08 - [verifyingGetItByTodayFilterFunctionality_Tablet_10-23-08]  Filter option 'Get It Today' does not exist. Skipping the test.

@@ -1,0 +1,13 @@
+10:22:42 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:22:42 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - WebDriverManager: chromedriver setup OK
+10:22:44 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - chrome started for thread: 35
+10:22:46 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Opening amazon Landing page
+10:22:47 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Within safeFindElement method
+10:22:47 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:22:47 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] clearBlockers took 15 ms
+10:22:47 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Giving input within the search bar
+10:22:47 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Within safeClick method
+10:22:54 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:22:54 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] Clicking on the submit in the search bar
+10:22:54 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42] clearBlockers took 255 ms
+10:23:04 [TestNG-test-Test-2] WARN  verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42 - [verifyingGetItByTodayFilterFunctionality_Laptop_10-22-42]  Filter option 'Get It Today' does not exist. Skipping the test.

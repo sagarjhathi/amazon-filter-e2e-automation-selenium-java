@@ -1,0 +1,52 @@
+10:22:02 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:22:07 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - WebDriverManager: chromedriver setup OK
+10:22:16 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - chrome started for thread: 36
+10:22:18 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Opening amazon Landing page
+10:22:18 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within safeFindElement method
+10:22:20 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:22:20 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] clearBlockers took 24 ms
+10:22:21 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Giving input within the search bar
+10:22:21 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within safeClick method
+10:22:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:22:25 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Clicking on the submit in the search bar
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] clearBlockers took 37 ms
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within validateDeliveryFilterOptionsWithResult method
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within safeClick method
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Clicked By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It by Tomorrow'] (try 1 of 2)
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within getMoreButtonByFilterTypeAndName method
+10:22:26 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It by Tomorrow']
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Within safeFindElements 
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Found 16 elements for By.xpath: //div[@class='a-section a-spacing-small a-spacing-top-small'] (try 1 of 2)
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] this is the set  [Today, Tomorrow, 12 Dec, 13 Dec]
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Card 10 does not fit 'Get It by Tomorrow': Motorola g max 5G, 6GB RAM, 128GB, Snapdragon 6s Gen 4, 6.72-inch FHD+ Display, 7000mAh, 50MP+8MP Rear, 32MP Front, 33W Charger, Pantone Stargazer (Grey)
+3.9
+(13)
+500+ bought in past month
+One-time purchase
+₹22,990
+M.R.P:
+₹44,999 (49% off)
+FREE delivery 17 - 19 Dec
+Add to cart
+Get it faster
+₹23,450
+M.R.P:
+₹44,999 (48% off)
+FREE delivery Wed, 16 Dec
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Delivery cards for 'Get It by Tomorrow': 16 judged, 1 do not fit, 0 not judged (no delivery line): []
+10:22:28 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02 - [verifyingGetItByTomorrowFilterFunctionality_Mobile_10-22-02] Asserting delivery filter: isValid=false, index=10, text=1 of 16 cards do not show an allowed day for 'Get It by Tomorrow': #10: Motorola g max 5G, 6GB RAM, 128GB, Snapdragon 6s Gen 4, 6.72-inch FHD+ Display, 7000mAh, 50MP+8MP Rear, 32MP Front, 33W Charger, Pantone Stargazer (Grey)
+3.9
+(13)
+500+ bought in past month
+One-time purchase
+₹22,990
+M.R.P:
+₹44,999 (49% off)
+FREE delivery 17 - 19 Dec
+Add to cart
+Get it faster
+₹23,450
+M.R.P:
+₹44,999 (48% off)
+FREE delivery Wed, 16 Dec

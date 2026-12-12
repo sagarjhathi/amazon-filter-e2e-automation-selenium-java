@@ -1,0 +1,23 @@
+10:22:01 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+10:22:04 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - WebDriverManager: chromedriver setup OK
+10:22:14 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - chrome started for thread: 35
+10:22:15 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] TEST: Mobile: price, M.R.P. and printed discount of each card agree
+10:22:15 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] ==================== RULE: Mobile card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Opening amazon Landing page
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] clearBlockers took 45 ms
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Within safeFindElement method
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Giving input within the search bar
+10:22:18 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Within safeClick method
+10:22:21 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+10:22:21 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Clicking on the submit in the search bar
+10:22:22 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] clearBlockers took 169 ms
+10:22:22 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] SEARCH 'Mobile' -> https://www.amazon.in/s?k=Mobile&ref=nb_sb_noss
+10:22:31 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] 16 card(s) on screen
+10:22:31 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Saved what was read to collected\Mobile__Card_self-check.json
+10:22:31 [TestNG-PoolService-2] WARN  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] RAW card B0FVW9B8GQ: title 'Motorola G06 Power (Pantone Laurel Oak, 4GB RAM, 64GB Storag'
+10:22:31 [TestNG-PoolService-2] WARN  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] RAW card B0FVW9B8GQ: price '₹12,697', M.R.P. '₹13,999', discount '(37% off)'
+10:22:31 [TestNG-PoolService-2] WARN  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] RAW card B0FVW9B8GQ: price blocks [class='a-price' offscreen='₹12,697' visible='₹12,697'] [class='a-price-symbol' offscreen='' visible='₹'] [class='a-price-whole' offscreen='' visible='12,697'] [class='a-price a-text-price' offscreen='₹19,999' visible='₹19,999'] [class='a-price' offscreen='₹12,799' visible='₹12,799'] [class='a-price-symbol' offscreen='' visible='₹'] [class='a-price-whole' offscreen='' visible='12,799'] [class='a-price a-text-price' offscreen='₹13,999' visible='₹13,999']
+10:22:31 [TestNG-PoolService-2] WARN  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] RAW card B0FVW9B8GQ: card text 'Motorola G06 Power (Pantone Laurel Oak, 4GB RAM, 64GB Storage) | 6.88" 120Hz Display | 50MP Camera | Helio G81 Ultra Processor | 7000mAh Battery | Android 15 3.8 (418) 2K+ bought in past month One-time purchase ₹12,697 M.R.P: ₹19,999 (37% off) Up to 5% back with Amazon Pay ICI... FREE delivery Wed, 16 Dec Add to cart Get it faster ₹12,799 M.R.P: ₹13,999 (9% off) Up to 5% back with Amazon Pay ICI... FREE delivery Mon, 14 Dec Or fastest delivery Tomorrow 8 am - 12 pm'
+10:22:31 [TestNG-PoolService-2] INFO  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] CHECK Mobile card self-check: 15 of 16 judged fit (needs at least 1.0), 0 show no value
+10:22:31 [TestNG-PoolService-2] WARN  cardSelfCheck_Mobile_10-22-01 - [cardSelfCheck_Mobile_10-22-01] Mobile card self-check: do not fit: Motorola G06 Power (Pantone Laurel Oak,  price 12697.0, M.R.P. 13999.0, printed 37.0% (as read: '₹12,697', '₹13,999', '(37% off)')
