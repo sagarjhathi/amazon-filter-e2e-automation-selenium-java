@@ -57,6 +57,9 @@ public class CardFilterFlows extends BasePage {
 	// Options that could not be applied, as "<option> (<reason>)". The tests report them later.
 	public List<String> notAppliedOptions = new ArrayList<>();
 
+	// Options that were in the list when it was read but were gone when their turn came. They are logged, not failed.
+	public List<String> droppedOptions = new ArrayList<>();
+
 	// The address of the results page before any option is applied. A reload goes back to it.
 	private String listingUrl = "";
 
@@ -86,6 +89,7 @@ public class CardFilterFlows extends BasePage {
 	// Opens the landing page, searches, and remembers the results address. A blocked page skips the test, before and after the search.
 	public void openSearchResults(String searchTerm) throws InterruptedException {
 		notAppliedOptions = new ArrayList<>();
+		droppedOptions = new ArrayList<>();
 
 		landingPage.openingLandingPage();
 		// Blockers first: when Amazon shows "Continue shopping" or a captcha page first, the logo is not there yet, and looking for it
@@ -206,6 +210,13 @@ public class CardFilterFlows extends BasePage {
 			String clickProblem = clickOptionWithRetry(filterName, optionLinks, option);
 			blockerHandler.clearBlockers();
 
+			// The click failed and the page no longer lists the option (Amazon changes some lists, such as Seller): it is dropped, not failed.
+			if (clickProblem != null && isNoLongerListed(filterName, optionLinks, option)) {
+				droppedOptions.add(option);
+				log.warn("[{}] '{}' is no longer in the '{}' list, so it is dropped and not counted as failed", testName, option, filterName);
+				continue;
+			}
+
 			if (clickProblem == null && genericUtility.isElementVisible(clearLink)) {
 				log.info("[{}] '{}' applied after {} ms", testName, option, System.currentTimeMillis() - start);
 				ScreenshotUtilUpdated.capture(filterName, option);
@@ -224,8 +235,18 @@ public class CardFilterFlows extends BasePage {
 				recordNotApplied(filterName, option, reason);
 			}
 		}
-		log.info("[{}] DONE: {} option(s) read, not applied: {}", testName, results.size(), notAppliedOptions);
+		log.info("[{}] DONE: {} option(s) read, not applied: {}, dropped (no longer listed): {}", testName, results.size(), notAppliedOptions, droppedOptions);
 		return results;
+	}
+
+	// True when the group still lists other options but not this one. A list that cannot be read at all does not count as "gone".
+	private boolean isNoLongerListed(String filterName, By optionLinks, String option) throws InterruptedException {
+		try {
+			List<String> names = readOptionNames(filterName, optionLinks);
+			return !names.isEmpty() && names.stream().noneMatch(name -> name.equalsIgnoreCase(option));
+		} catch (WebDriverException e) {
+			return false;
+		}
 	}
 
 	// Waits until the option list is complete, opens "See more", and reads the option names: the text of each link,

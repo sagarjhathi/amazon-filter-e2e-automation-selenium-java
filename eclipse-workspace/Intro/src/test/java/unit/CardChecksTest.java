@@ -311,4 +311,12 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nCurrently unavailable.", tomorrow), Verdict.NO_VALUE);
 		Assert.assertEquals(CardChecks.deliveryVerdict("", tomorrow), Verdict.NO_VALUE);
 	}
+
+	// An allowed "3 Dec" must not be found inside "13 Dec" (a substring match would be a false pass).
+	@Test
+	public void deliveryVerdictDateIsMatchedAsAWholeWord() {
+		java.util.Set<String> allowed = new java.util.HashSet<>(Arrays.asList("Today", "3 Dec", "Tomorrow", "4 Dec"));
+		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Sun, 13 Dec", allowed), Verdict.DOES_NOT_FIT);
+		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Thu, 3 Dec", allowed), Verdict.FITS);
+	}
 }

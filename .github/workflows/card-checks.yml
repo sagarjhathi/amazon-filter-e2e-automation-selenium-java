@@ -59,7 +59,7 @@ jobs:
   card-checks:
     needs: check
     runs-on: windows-latest
-    timeout-minutes: 300
+    timeout-minutes: 60   # the test step is cut at 40 minutes (below); a card run takes about 18 minutes in all
     strategy:
       fail-fast: false   # one shard failing shouldn't cancel the others
       matrix:
@@ -99,6 +99,10 @@ jobs:
           $runFolder = Get-ChildItem -Path "${{ env.WORKDIR }}" -Directory -Filter "run_*" |
                        Sort-Object LastWriteTime -Descending |
                        Select-Object -First 1
+
+          # No run folder means the tests never started: fail here instead of uploading the whole project folder.
+          if (-not $runFolder) { Write-Error "No run_* folder found"; exit 1 }
+
           echo "RUN_FOLDER=$($runFolder.Name)" >> $env:GITHUB_ENV
 
       # The run folder is the report: reports/ExtentReport.html, with logs/ and screenshots/ next to it (the report links to them).
@@ -199,7 +203,7 @@ jobs:
       - name: Set up Node (for Allure CLI)
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       # The gh-pages branch holds the previously published reports; the last Allure report of the card checks (card-checks/allure)
       # keeps its history there, which is copied back so the trend graphs carry over.

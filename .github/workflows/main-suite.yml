@@ -58,12 +58,15 @@ jobs:
         shell: bash
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
         run: |
           runUrl="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          timestamp=$(TZ='Asia/Kolkata' date +"%Y-%m-%d %I:%M %p IST")
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
           commit_short="${GITHUB_SHA:0:7}"
 
-          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"❌ **Main suite** (${{ github.ref_name }}): checks failed\n The compile or the unit tests failed, so no browser tests were run.\n Triggered by: ${{ github.actor }}\n Commit: \`$commit_short\`\n Time: $timestamp\n [View Run]($runUrl)\"}" "$DISCORD_WEBHOOK"
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"❌ **Main suite** ($BRANCH): checks failed\n The compile or the unit tests failed, so no browser tests were run.\n Triggered by: $ACTOR\n Commit: \`$commit_short\`\n Time: $timestamp\n [View Run]($runUrl)\"}" "$DISCORD_WEBHOOK"
 
   # One job per TestNG group (a third of the main suite each).
   test:
@@ -105,12 +108,13 @@ jobs:
         shell: bash
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          actor: ${{ github.actor }}
+          branch: ${{ github.ref_name }}
+          job_name: ${{ matrix.group }}
         run: |
           runUrl="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          timestamp=$(TZ='Asia/Kolkata' date +"%Y-%m-%d %I:%M %p IST")
-          actor="${{ github.actor }}"
-          branch="${{ github.ref_name }}"
-          job_name="${{ matrix.group }}"
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
 
           curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"**CI Test Started - $job_name**\\n Triggered by: $actor\\n Branch: $branch\\n Start Time: $timestamp\\n [View Run]($runUrl)\"}" "$DISCORD_WEBHOOK"
 
@@ -359,6 +363,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           REF: ${{ github.ref }}
           BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
           JOB_STATUS: ${{ job.status }}
         run: |
           runUrl="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -373,7 +378,7 @@ jobs:
           fi
 
           commit_short="${GITHUB_SHA:0:7}"
-          timestamp=$(TZ='Asia/Kolkata' date +"%Y-%m-%d %I:%M %p IST")
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
 
           # Link to the report hub only on runs that publish (master, not a pull request) and only if no step above failed.
           # Built from the repo name, so it follows a rename. Any other run publishes nothing, so the message says where the reports are.
@@ -386,7 +391,7 @@ jobs:
             reportLine="\n Not published (not master). Download the reports from the run page, under Artifacts."
           fi
 
-          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"$status_emoji **Main suite** ($BRANCH): tests $status\n Triggered by: ${{ github.actor }}\n Commit: \`$commit_short\`\n Completed at: $timestamp\n [View Full Run Details]($runUrl)$reportLine\"}" "$DISCORD_WEBHOOK"
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"$status_emoji **Main suite** ($BRANCH): tests $status\n Triggered by: $ACTOR\n Commit: \`$commit_short\`\n Completed at: $timestamp\n [View Full Run Details]($runUrl)$reportLine\"}" "$DISCORD_WEBHOOK"
 
       # Only when a step above failed (for example the deploy). The message above reports the test result, not this.
       - name: Notify Discord – Publish failed
@@ -395,8 +400,9 @@ jobs:
         shell: bash
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           runUrl="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          timestamp=$(TZ='Asia/Kolkata' date +"%Y-%m-%d %I:%M %p IST")
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
 
-          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"❌ **Main suite** (${{ github.ref_name }}): report publish failed\n The reports were not published to GitHub Pages.\n Time: $timestamp\n [View Run]($runUrl)\"}" "$DISCORD_WEBHOOK"
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"❌ **Main suite** ($BRANCH): report publish failed\n The reports were not published to GitHub Pages.\n Time: $timestamp\n [View Run]($runUrl)\"}" "$DISCORD_WEBHOOK"

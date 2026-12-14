@@ -193,11 +193,16 @@ public class CardChecks {
 			return Verdict.NO_VALUE;
 		}
 		for (String part : allowedParts) {
-			if (cardText.contains(part)) {
+			if (hasWholePart(cardText, part)) {
 				return Verdict.FITS;
 			}
 		}
 		return Verdict.DOES_NOT_FIT;
+	}
+
+	// True when the part stands alone in the text: "3 Dec" is not found inside "13 Dec", and "Today" not inside "Todays".
+	private static boolean hasWholePart(String text, String part) {
+		return java.util.regex.Pattern.compile("(?<!\\w)" + java.util.regex.Pattern.quote(part) + "(?!\\w)").matcher(text).find();
 	}
 
 	// The price of the card is inside the range. A side that is open (null) has no limit.

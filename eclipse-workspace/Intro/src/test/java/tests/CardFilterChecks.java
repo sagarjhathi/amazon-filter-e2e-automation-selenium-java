@@ -131,8 +131,13 @@ public class CardFilterChecks extends BaseTest {
 			if (max != null) {
 				soft.assertEquals(CardChecks.firstNumber(range.sliderMax), (double) max, "'" + range.option + "': the upper slider reads '" + range.sliderMax + "'");
 			}
-			CardChecks.checkShare(soft, searchTerm + " Price '" + range.option + "'",
-					range.cards.stream().map(card -> CardChecks.priceVerdict(card, min, max)).collect(Collectors.toList()), "price");
+			// A card with no main offer ("currently unavailable") has no price to judge: it is left out and the count is logged.
+				List<Card> offered = withMainOffer(range.cards);
+				if (offered.size() < range.cards.size()) {
+					log.info("[{}] Price '{}': {} card(s) with no main offer are not judged", ThreadContext.get("testName"), range.option, range.cards.size() - offered.size());
+				}
+				CardChecks.checkShare(soft, searchTerm + " Price '" + range.option + "'",
+					offered.stream().map(card -> CardChecks.priceVerdict(card, min, max)).collect(Collectors.toList()), "price");
 		}
 		soft.assertAll();
 	}
