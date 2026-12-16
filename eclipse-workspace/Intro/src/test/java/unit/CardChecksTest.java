@@ -319,4 +319,19 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Sun, 13 Dec", allowed), Verdict.DOES_NOT_FIT);
 		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Thu, 3 Dec", allowed), Verdict.FITS);
 	}
+
+	// Card #50, Motorola G06 Power: a second "Get it faster" offer has its own M.R.P.; the first offer's M.R.P. goes with the main price.
+	@Test
+	public void firstMrpTakesTheFirstOffer() {
+		String twoOffers = "Motorola G06 Power 3.8 (427) One-time purchase ₹12,299 M.R.P: ₹19,999 (39% off) FREE delivery 21 - 22 Dec Get it faster ₹12,989 M.R.P: ₹13,999 (7% off)";
+		Assert.assertEquals(CardChecks.firstMrp(twoOffers), "₹19,999");
+	}
+
+	// Card #27: a unit price "(₹49,900/100 g)" comes before the real M.R.P. and has no "M.R.P:" in front of it.
+	@Test
+	public void firstMrpSkipsAUnitPrice() {
+		Assert.assertEquals(CardChecks.firstMrp("Cable ₹499 (₹49,900/100 g) M.R.P: ₹1,299 (62% off)"), "₹1,299");
+		Assert.assertEquals(CardChecks.firstMrp("Echo Dot ₹4,999 FREE delivery"), "");
+		Assert.assertEquals(CardChecks.firstMrp(null), "");
+	}
 }

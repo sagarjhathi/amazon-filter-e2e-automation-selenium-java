@@ -123,6 +123,17 @@ public class CardChecks {
 		return number.find() ? Double.parseDouble(number.group().replace(",", "")) : Double.NaN;
 	}
 
+	// The M.R.P. of the FIRST offer on a card, read from the card text: "₹12,299 M.R.P: ₹19,999 (39% off) ... Get it faster ₹12,989 M.R.P: ₹13,999"
+	// gives "₹19,999". The first offer is the one the main price and the printed discount belong to; a second offer further down
+	// has its own M.R.P. A unit price such as "(₹49,900/100 g)" has no "M.R.P:" in front of it, so it is never taken. "" when there is none.
+	public static String firstMrp(String cardText) {
+		if (cardText == null) {
+			return "";
+		}
+		Matcher mrp = Pattern.compile("M\\.R\\.P:?\\s*(₹\\s?[\\d,]+(?:\\.\\d+)?)").matcher(cardText);
+		return mrp.find() ? mrp.group(1).replaceAll("\\s+", "") : "";
+	}
+
 	// A brand or seller name without the "..." Amazon puts at the end of a long one.
 	public static String cleanName(String name) {
 		return name.replaceAll("\\s*(\\.{3}|…)\\s*$", "").replaceAll("\\s+", " ").trim();

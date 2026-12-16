@@ -546,10 +546,15 @@ public class CardFilterFlows extends BasePage {
 		card.asin = collapse(element.getAttribute("data-asin"));
 		card.title = partText(element, productPage.cardTitleBy);
 		card.price = partText(element, productPage.cardPriceBy);
-		card.mrp = partText(element, productPage.cardMrpBy);
 		card.delivery = partText(element, productPage.cardDeliveryBy);
 		card.rating = partText(element, productPage.cardRatingBy);
 		card.cardText = collapse(element.getText());
+		// The M.R.P. of the first offer, from the card text, so it pairs with the main price and the printed discount (a card with a
+		// second "Get it faster" offer has a second M.R.P. further down: Card #50, Motorola G06 Power). The block lookup is the fallback.
+		card.mrp = CardChecks.firstMrp(card.cardText);
+		if (card.mrp.isEmpty()) {
+			card.mrp = partText(element, productPage.cardMrpBy);
+		}
 
 		Matcher printed = Pattern.compile("\\(\\d+% off\\)").matcher(card.cardText);
 		card.discount = printed.find() ? printed.group() : "";
