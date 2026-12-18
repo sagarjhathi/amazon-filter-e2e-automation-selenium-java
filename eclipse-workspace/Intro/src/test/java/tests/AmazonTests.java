@@ -697,15 +697,19 @@ public class AmazonTests extends BaseTest {
 		
 	}
 
-	// The lines of a spec table text that mention "display", joined with " | " and cut to 200 characters (for the log only).
+	// The lines of a spec table text that mention "display" AND the 3 lines after each (a heading "display" has its rows below it),
+	// joined with " | " and cut to 400 characters (for the log only).
 	private static String displayLines(String tableText) {
+		String[] all = tableText.split("\n");
 		StringBuilder lines = new StringBuilder();
-		for (String line : tableText.split("\n")) {
-			if (line.contains("display")) {
-				lines.append(lines.length() == 0 ? "" : " | ").append(line.trim());
+		for (int i = 0; i < all.length; i++) {
+			if (all[i].contains("display")) {
+				for (int j = i; j < Math.min(all.length, i + 4); j++) {
+					lines.append(lines.length() == 0 ? "" : " | ").append(all[j].trim());
+				}
 			}
 		}
-		return lines.length() > 200 ? lines.substring(0, 200) : lines.toString();
+		return lines.length() > 400 ? lines.substring(0, 400) : lines.toString();
 	}
 
 	@Test(
@@ -760,7 +764,7 @@ public class AmazonTests extends BaseTest {
 			// No Display Type row on the product page: nothing can be judged, so it is not checked and not counted as a mismatch.
 			if (match.status == FilterMatcher.Status.UNKNOWN) {
 				log.warn("[{}] No Display Type found for filter '{}' on product '{}'. Not counting it as a mismatch.", testName, filter, title);
-				// Why no row: the lines of the two tables that mention "display" (cut to 200 characters), so the next run shows the real text.
+				// Why no row: the lines of the two tables that mention "display" (with the 3 lines after each, cut to 400 characters), so the next run shows the real text.
 				log.info("[{}] Display lines on that page: key features [{}] / technical details [{}]", testName,
 						displayLines(keyFeatures), displayLines(techDetails));
 				skipped++;
