@@ -20,7 +20,8 @@ Report hub: https://sagarjhathi.github.io/amazon-filter-e2e-automation-selenium-
 | Triggers | push and pull request to `master`, manual, nightly cron | same |
 
 Both run on `windows-latest`. `check` compiles and runs the unit suite (no browser) before any shard starts.
-Cron times are set in the workflow files and GitHub can start a scheduled run many hours late (see STATUS B-42 in the local notes).
+Cron times are set in the workflow files (main-suite and card checks are 50 minutes apart since D70, so the two do not hit amazon.in together) and GitHub can start a scheduled run many hours late (see STATUS B-42 in the local notes).
+Both workflows have a workflow-level `concurrency` group: a newer push or pull request update cancels the older run of the same ref (a cancelled run publishes no report for its commit); nightly and manual runs are never cancelled by a push.
 
 ## 2. How a test joins a shard
 
@@ -33,8 +34,9 @@ Every `@Test` carries a `groups = { ... }` tag. CI runs one group per job with `
 
 ## 3. Test jobs
 
-`fail-fast: false`, so one failing shard does not cancel the others. The Maven step uses `continue-on-error: true`, so a
-shard job is green even when its tests failed: a green job is not proof that the tests passed. Each shard uploads its
+`fail-fast: false`, so one failing shard does not cancel the others. A failed test fails the Maven step and so
+the shard job: the run turns red (D69, owner decision 2026-12-19, as in the TypeScript twin). The steps below use `if: always()`, so the reports are still
+uploaded and the publish job (which runs when no shard was skipped or cancelled) still publishes. A skipped test does not turn a run red. Each shard uploads its
 `run_<timestamp>/` folder (reports, logs, screenshots together) and its raw Allure results as artifacts named by group.
 Shards never touch `gh-pages`.
 
@@ -62,7 +64,7 @@ Why one parentless commit: an older deploy added a commit per run and `gh-pages`
 ## 6. Other notes
 
 - `git config core.longpaths true` is set in the publish job because test names plus the `run_<timestamp>/logs/<test>/` nesting can pass the old 260-character Windows limit.
-- Discord messages are sent by `main-suite.yml` only (secret `DISCORD_WEBHOOK`). A few older steps still write `${{ github.* }}` inside `run:` scripts (backlog B-4 and B-21); pass such values through `env:` instead.
+- Discord messages are sent by both workflows (secret `DISCORD_WEBHOOK`; `card-checks.yml` since D70: start per shard, checks failed, report publish). A few older steps still write `${{ github.* }}` inside `run:` scripts (backlog B-4 and B-21); pass such values through `env:` instead.
 - Job logs on GitHub need a login. From a plain clone, the published reports and the public API are what can be read.
 
 ## 7. Known limitations

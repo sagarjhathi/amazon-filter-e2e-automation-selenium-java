@@ -94,12 +94,13 @@ This framework is built using a rich, modern, and production oriented technology
 - **Downloadable merged Allure report**: each run also uploads it as a single HTML file (artifact `allure-report-merged`, kept 30 days) that opens without a server.
 
 ## Team Communication and Alerting
-- **Discord Webhooks** integrated into the main suite workflow (`main-suite.yml`) for:
+- **Discord Webhooks** integrated into both workflows (`main-suite.yml` and `card-checks.yml`, D70) for:
   - A start alert per shard
   - An alert when the compile or unit-test check fails (so no browser test ran)
   - A completion message with a status mark, the trigger, the commit and a link to the run
   - A link to the report hub on runs that publish (master, not a pull request); any other run gets the line "Not published (not master). Download the reports from the run page, under Artifacts." instead
-  - An alert when publishing the reports fails
+  - An alert when publishing the reports fails (main suite)
+  - Card checks: a start alert per shard, a "Card Checks Report Publish" message at the end (tests result, and whether the reports were published), and an alert when the compile or unit-test check fails
 
 ## Code Quality and Maintainability
 - **Well-structured object oriented design** with separation of flows, pages, actions, utilities, listeners, and managers.
@@ -128,7 +129,7 @@ The framework reads from a central properties file to decide how extensively the
 The CI pipeline identifies whether the run originated from a code push or from the nightly CRON job. Based on this, the framework automatically adjusts configuration values. Push based runs stay fast while nightly runs are thorough. This removes manual toggling and keeps the pipeline efficient.
 
 ## Real Time Discord Notifications
-Whenever a shard of the main suite starts, a message is sent to Discord with the shard name, the triggering user, the branch, the start time and a link to the run. When the run finishes, a completion message shows the status, the trigger, the commit, the completion time, a link to the run and, on runs that publish (master, not a pull request), a link to the report hub on GitHub Pages; a run that does not publish says "Not published (not master). Download the reports from the run page, under Artifacts." instead. If the check job fails, or the publish step fails, there is a message for that too. The notification steps never fail a job: a missing webhook secret (a pull request from a fork) or an unreachable webhook is ignored. The card checks workflow sends no Discord messages.
+Whenever a shard of the main suite or of the card checks starts, a message is sent to Discord with the shard name, the triggering user, the branch, the start time and a link to the run. When the run finishes, a completion message shows the status, the trigger, the commit, the completion time, a link to the run and, on runs that publish (master, not a pull request), a link to the report hub on GitHub Pages; a run that does not publish says "Not published (not master). Download the reports from the run page, under Artifacts." instead. If the check job fails, or the publish step fails, there is a message for that too. The notification steps never fail a job: a missing webhook secret (a pull request from a fork) or an unreachable webhook is ignored. The card checks workflow sends no Discord messages.
 
 ## Parallel CI Shards
 Tests are tagged with TestNG groups (`BatteryProcessorStorage`, `BrandsScreenSizeTypeCamEtc`, `DeliveryPriceOs`). CI runs one job per group in parallel, so the full suite finishes in roughly the time of its slowest shard instead of the sum of all tests. Group names describe what is being tested, so anyone can also run a single group locally.
@@ -266,9 +267,12 @@ Completion
 
 Publish failed (only if a publish step fails)
    Branch, time, link to the run
+
+Card checks (card-checks.yml): the same start and checks-failed messages, and one "Card Checks Report Publish" message from the report job
+(tests result, whether the reports were published, commit, time, link). A cancelled run sends the start messages only.
 ```
 
-The completion message shows the result of the test jobs. The test step uses `continue-on-error`, so that result can read "success" even when tests failed: always open the report for the real counts (see Known Limitations). The workflow files only reference the webhook secret `DISCORD_WEBHOOK` by name.
+The completion message shows the result of the test jobs: a shard with a failed test makes it read "failure" (a red run, D69). A skipped test does not; always open the report for the real passed, failed and skipped counts (see Known Limitations). The workflow files only reference the webhook secret `DISCORD_WEBHOOK` by name.
 
 ---
 
@@ -419,7 +423,7 @@ Card self-check                         cards            (M.R.P. - price) / M.R.
 Card rating vs product page             product pages    within 0.1
 Pay On Delivery                         product pages    the page shows the label
 Top Brands                              product pages    the page shows the label
-Seller                                  product pages    every product page read must show the seller (buy box or another offer); a page that could not be read is not judged
+Seller                                  product pages    every product page read must show the seller (buy box or another offer); a page that could not be read, or whose offers list was cut short, is not judged
 ```
 
 How strict each check is lives in `UtilData.properties` (`cardChecks.threshold.<check>`, `cardChecks.noValueIsFailure.<check>`, `cardChecks.nothingJudged`, `cardChecks.discount.bufferPoints`), not in the code. Every share is 1.0 (every judged card must fit) unless the file says otherwise; a check where nothing could be judged fails.
@@ -461,7 +465,7 @@ A result should mean something, so the tests follow these rules:
 - Product checks are text based. Correct data can still fail, for example "iPhone" vs "Apple", "Alienware" vs "Dell", mAh values vs a range such as "3,000 to 3,999 mAh", and Discount percentages that never appear in product text.
 - Results depend on live Amazon data, so a filter option, a brand order or a price can differ from one day to the next.
 - Delivery Day options (Today, Tomorrow, In 2 Days) are often not shown, so those tests skip.
-- A green workflow can hide a lot. The test step uses `continue-on-error` so reports still upload, which means a shard job is green even when its tests failed, and skipped tests do not turn a run red. For example the published Main suite run of 2026-11-20 had 47 tests: 15 passed, 18 failed and 14 were skipped (for instance Battery Capacity is not shown for four of the five search terms), so only 33 checked something. Read the passed, failed and skipped counts and the skip reasons in the Allure report, not the workflow status or the Discord message.
+- A green workflow can still hide a lot. A failed test now fails its shard job and turns the run red (D69), and the reports still upload and publish because the steps below use `if: always()`; but skipped tests do not turn a run red. For example the published Main suite run of 2026-11-20 had 47 tests: 15 passed, 18 failed and 14 were skipped (for instance Battery Capacity is not shown for four of the five search terms), so only 33 checked something. Read the passed, failed and skipped counts and the skip reasons in the Allure report, not the workflow status or the Discord message.
 - The Discord completion message shows the result of the test jobs, so it can say "success" when tests failed (see above).
 - Some failures come from Amazon data, not from the filters: reseller or misspelled brand names ("ist computers", "Radmi"), and a printed discount that differs from the one the filter used. Aliases for typos are deliberately not added.
 - The tests are meant for occasional demonstration runs, not continuous execution against the live site.

@@ -32,7 +32,7 @@ End-to-end tests for the product-list filters on Amazon India (amazon.in), writt
 | Data and helpers | Gson 2.10.1, thumbnailator 0.4.21 | `pom.xml` |
 | Browser | Chrome by default; Firefox and Edge configured; optional Selenium Grid | `UtilData.properties` |
 | CI | GitHub Actions on `windows-latest` (card `report` job on `ubuntu-latest`); Pages from `gh-pages` | `.github/workflows/` |
-| Alerts | Discord webhook, secret `DISCORD_WEBHOOK`, `main-suite.yml` only | `main-suite.yml` |
+| Alerts | Discord webhook, secret `DISCORD_WEBHOOK`, both workflows (D70) | `main-suite.yml`, `card-checks.yml` |
 
 Machine versions (JDK, Maven) and test counts are in STATUS.md, not here.
 
@@ -96,7 +96,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 
 **Git.** `master` is the default branch. `gh-pages` holds published reports only (rewritten as one parentless commit per publish): never work on it. The branch `arch-improvement` is retired: never use it.
 
-**CI.** Two workflows, each with its own publish lock and a retried compare-and-swap push to `gh-pages` (DECISIONS D32). Test steps use `continue-on-error: true`, so a shard job is green even when its tests failed. Triggers, cron times and job order: read the workflow files.
+**CI.** Two workflows, each with its own publish lock and a retried compare-and-swap push to `gh-pages` (DECISIONS D32). A failed test fails the shard job, so the run turns red (D69, as in the TypeScript twin); the steps below still run (`if: always()`), so reports upload and publish. Triggers, cron times and job order: read the workflow files.
 
 ## 6. Rules for agents
 
