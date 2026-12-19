@@ -1,0 +1,22 @@
+07:51:03 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+07:51:03 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - WebDriverManager: chromedriver setup OK
+07:51:05 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - chrome started for thread: 59
+07:51:05 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] TEST: Headphones: price, M.R.P. and printed discount of each card agree
+07:51:05 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] ==================== RULE: Headphones card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+07:51:07 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Opening amazon Landing page
+07:51:08 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] clearBlockers took 168 ms
+07:51:08 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Within safeFindElement method
+07:51:08 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+07:51:08 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Giving input within the search bar
+07:51:08 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Within safeClick method
+07:51:12 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+07:51:12 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Clicking on the submit in the search bar
+07:51:12 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] clearBlockers took 218 ms
+07:51:12 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] SEARCH 'Headphones' -> https://www.amazon.in/s?k=Headphones&ref=nb_sb_noss
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] 22 card(s) on screen
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Saved what was read to collected\Headphones__Card_self-check.json
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] CHECK Headphones card self-check: 18 of 22 judged fit (needs at least 1.0), 0 show no value
+07:51:20 [TestNG-PoolService-1] WARN  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Headphones card self-check: do not fit: Wireless Bluetooth 5.0 Over-Ear Headphon [the card does not show all of price, M.R.P. and printed discount] | P9 Wireless Bluetooth 5.0 Over Ear Headp [the card does not show all of price, M.R.P. and printed discount] | Wireless Bluetooth Headphones with 20 Ho [the card does not show all of price, M.R.P. and printed discount] | P9 Wireless Headphone with Built-in Mic, [the card does not show all of price, M.R.P. and printed discount]
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03] Finished 'cardSelfCheck': failed in 14357 ms
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03]   The following asserts failed:
+07:51:20 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_07-51-03 - [cardSelfCheck_Headphones_07-51-03]   	Headphones card self-check: the share that fits must be at least 1.0. Not fitting: Wireless Bluetooth 5.0 Over-Ear Headphon [the card does not show all of price, M.R.P. and printed discount] | P9 Wireless Bluetooth 5.0 Over Ear Headp [the card does not show all of price, M.R.P. and printed discount] | Wireless Bluetooth Headphones with 20 Ho [the card does not show all of price, M.R.P. and printed discount] | P9 Wireless Headphone with Built-in Mic, [the card does not show all of price, M.R.P. and printed discount] expected [true] but found [false]

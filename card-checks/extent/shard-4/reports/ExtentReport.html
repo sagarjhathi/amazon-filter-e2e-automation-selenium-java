@@ -1,0 +1,1898 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Selenium + Java | Amazon Filter E2E</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa -report dark">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Amazon Filter E2E - Selenium + Java Automation Report</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 19, 2026 07:45:22 AM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="pass" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">cardSelfCheck_Laptop_07-45-22</p>
+            <p class="text-sm">
+              <span>7:45:34 AM</span> / <span>00:00:10:452</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">cardSelfCheck_Laptop_07-45-22</h5>
+<span class='badge badge-success'>12.19.2026 7:45:34 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:45:44 AM</span>
+<span class='badge badge-default'>00:00:10:452</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:34 AM</td>
+        <td>
+          <b>Laptop: price, M.R.P. and printed discount of each card agree</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:45:44 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:44 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:44 AM</td>
+        <td>
+          📄 <a href='../logs/cardSelfCheck_Laptop_07-45-22/cardSelfCheck_Laptop_07-45-22.log' target='_blank'>cardSelfCheck_Laptop_07-45-22.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:44 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="2"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45</p>
+            <p class="text-sm">
+              <span>7:45:47 AM</span> / <span>00:00:58:532</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45</h5>
+<span class='badge badge-success'>12.19.2026 7:45:47 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:46:46 AM</span>
+<span class='badge badge-default'>00:00:58:532</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:47 AM</td>
+        <td>
+          <b>Speaker: Customer Reviews filter, checked on the cards</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          📄 <a href='../logs/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45.log' target='_blank'>customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker179172946700.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker179172946700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker212333690500.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker212333690500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker219859064600.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker219859064600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:46 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker225325183000.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45/Speaker225325183000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="3"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45</p>
+            <p class="text-sm">
+              <span>7:45:48 AM</span> / <span>00:00:57:664</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45</h5>
+<span class='badge badge-success'>12.19.2026 7:45:48 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:46:45 AM</span>
+<span class='badge badge-default'>00:00:57:664</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:45:48 AM</td>
+        <td>
+          <b>Mobile: Customer Reviews filter, checked on the cards</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          📄 <a href='../logs/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45.log' target='_blank'>customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile179820120300.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile179820120300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile211872531400.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile211872531400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile219396934700.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile219396934700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:45 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile224934052500.png' src="../screenshots/customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45/Mobile224934052500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="4"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46</p>
+            <p class="text-sm">
+              <span>7:46:48 AM</span> / <span>00:00:41:062</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46</h5>
+<span class='badge badge-success'>12.19.2026 7:46:48 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:47:29 AM</span>
+<span class='badge badge-default'>00:00:41:062</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:46:48 AM</td>
+        <td>
+          <b>Tablet: Eligible for Free Delivery filter, checked on the cards</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          📄 <a href='../logs/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46.log' target='_blank'>freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46/Tablet237454827900.png' src="../screenshots/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46/Tablet237454827900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:29 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46/Tablet270443170600.png' src="../screenshots/freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46/Tablet270443170600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="5"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29</p>
+            <p class="text-sm">
+              <span>7:47:30 AM</span> / <span>00:02:05:982</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29</h5>
+<span class='badge badge-success'>12.19.2026 7:47:30 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:49:36 AM</span>
+<span class='badge badge-default'>00:02:05:982</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:47:30 AM</td>
+        <td>
+          <b>Speaker: Pay On Delivery filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          📄 <a href='../logs/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29.log' target='_blank'>payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29/Speaker280191695400.png' src="../screenshots/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29/Speaker280191695400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:36 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29/Speaker313920100900.png' src="../screenshots/payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29/Speaker313920100900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="6"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">priceRangeFilterCheckedOnTheCards_Laptop_07-49-39</p>
+            <p class="text-sm">
+              <span>7:49:40 AM</span> / <span>00:01:08:821</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">priceRangeFilterCheckedOnTheCards_Laptop_07-49-39</h5>
+<span class='badge badge-success'>12.19.2026 7:49:40 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:50:49 AM</span>
+<span class='badge badge-default'>00:01:08:821</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:49:40 AM</td>
+        <td>
+          <b>Laptop: Price range filter, checked on the cards</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: The following asserts failed:
+	Laptop Price 'Over ₹225,000': the share that fits must be at least 1.0. Not fitting: Lenovo Legion 5 2025 Intel Core i7-13650  [the card shows no price] expected [true] but found [false]
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at test.java.tests.CardFilterChecks.priceRangeFilterCheckedOnTheCards(CardFilterChecks.java:170)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+</textarea>
+          
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          📄 <a href='../logs/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39.log' target='_blank'>priceRangeFilterCheckedOnTheCards_Laptop_07-49-39.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop409212235500.png' src="../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop409212235500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop419804744000.png' src="../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop419804744000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop429555445200.png' src="../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop429555445200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop438237666000.png' src="../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop438237666000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:49 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop455201240700.png' src="../screenshots/priceRangeFilterCheckedOnTheCards_Laptop_07-49-39/Laptop455201240700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="7"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49</p>
+            <p class="text-sm">
+              <span>7:50:51 AM</span> / <span>00:01:30:075</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49</h5>
+<span class='badge badge-success'>12.19.2026 7:50:51 AM</span>
+<span class='badge badge-danger'>12.19.2026 7:52:21 AM</span>
+<span class='badge badge-default'>00:01:30:075</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:50:51 AM</td>
+        <td>
+          <b>Speaker: rating on the card equals the rating on the product page</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>7:52:21 AM</td>
+        <td>
+          Test Passed
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:52:21 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:52:21 AM</td>
+        <td>
+          📄 <a href='../logs/ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49/ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49.log' target='_blank'>ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:52:21 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="8"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Speaker_07-52-21</p>
+            <p class="text-sm">
+              <span>7:52:24 AM</span> / <span>00:16:27:705</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">sellerFilterCheckedOnTheProductPages_Speaker_07-52-21</h5>
+<span class='badge badge-success'>12.19.2026 7:52:24 AM</span>
+<span class='badge badge-danger'>12.19.2026 8:08:51 AM</span>
+<span class='badge badge-default'>00:16:27:705</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:52:24 AM</td>
+        <td>
+          <b>Speaker: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B0B5LCGM46 (BuyGlobal_Store, buy box 'Global Klamp', offers [Global Klamp, SKSB IMPORT, BUY CRAVINGS, USA Warehouse., Round2Earth, STS Shop, ABKAN TRADERS, TRUE VALUE CART, NEXUSMART IN, WISHMASTER, Tokyo Delhi Bazaar])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B00KSLX5QM (BuyGlobal_Store, buy box 'Trendora Global', offers [Trendora Global, SKSB IMPORT, BUY CRAVINGS, Global Klamp, USA Warehouse., TheGlobalGenie, shop_worldwide, Pappy Mart, BENIE STORE, RETAIL IMPAX, STS Shop])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B0C9TCDLLN (Violet US store, buy box 'SKSB IMPORT', offers [SKSB IMPORT, GLOBAL MART⭐⭐⭐⭐⭐, Global Klamp, STS Shop, USA Warehouse., Infinitikart, NewMediaStores, SAAMS Stores, BDS Shop Hub, USA Collective, TheGlobalGenie])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B00KSLX5QM (Violet US store, buy box 'Trendora Global', offers [Trendora Global, SKSB IMPORT, BUY CRAVINGS, Global Klamp, USA Warehouse., TheGlobalGenie, shop_worldwide, Pappy Mart, BENIE STORE, RETAIL IMPAX, STS Shop])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B0CSYG14BQ (Infinitikart, buy box 'Global Klamp', offers [Global Klamp, JSSDN, Trendora Global, Cart World, Expressbox, TheGlobalGenie, BDS Shop Hub, REYANSHI ENTERPRISES, Cart2Globe, Orbit Deals, Round2Earth])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          seller-mismatch: B0DFWGD3GS (Infinitikart, buy box 'Global Klamp', offers [Global Klamp, JSSDN, BUY CRAVINGS, GLOBAL MART⭐⭐⭐⭐⭐, USA Collective, BDS Shop Hub, Trendora Global, TheGlobalGenie, Cart2Globe, Round2Earth, REYANSHI ENTERPRISES])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: The following asserts failed:
+	Speaker Seller 'BuyGlobal_Store': the share that fits must be at least 1.0. Not fitting: B0B5LCGM46 (BuyGlobal_Store, buy box 'Global Klamp', offers [Global Klamp, SKSB IMPORT, BUY CRAVINGS, USA Warehouse., Round2Earth, STS Shop, ABKAN TRADERS, TRUE VALUE CART, NEXUSMART IN, WISHMASTER, Tokyo Delhi Bazaar]) | B00KSLX5QM (BuyGlobal_Store, buy box 'Trendora Global', offers [Trendora Global, SKSB IMPORT, BUY CRAVINGS, Global Klamp, USA Warehouse., TheGlobalGenie, shop_worldwide, Pappy Mart, BENIE STORE, RETAIL IMPAX, STS Shop]) expected [true] but found [false],
+	Speaker Seller 'Violet US store': the share that fits must be at least 1.0. Not fitting: B0C9TCDLLN (Violet US store, buy box 'SKSB IMPORT', offers [SKSB IMPORT, GLOBAL MART⭐⭐⭐⭐⭐, Global Klamp, STS Shop, USA Warehouse., Infinitikart, NewMediaStores, SAAMS Stores, BDS Shop Hub, USA Collective, TheGlobalGenie]) | B00KSLX5QM (Violet US store, buy box 'Trendora Global', offers [Trendora Global, SKSB IMPORT, BUY CRAVINGS, Global Klamp, USA Warehouse., TheGlobalGenie, shop_worldwide, Pappy Mart, BENIE STORE, RETAIL IMPAX, STS Shop]) expected [true] but found [false],
+	Speaker Seller 'Infinitikart': the share that fits must be at least 1.0. Not fitting: B0CSYG14BQ (Infinitikart, buy box 'Global Klamp', offers [Global Klamp, JSSDN, Trendora Global, Cart World, Expressbox, TheGlobalGenie, BDS Shop Hub, REYANSHI ENTERPRISES, Cart2Globe, Orbit Deals, Round2Earth]) | B0DFWGD3GS (Infinitikart, buy box 'Global Klamp', offers [Global Klamp, JSSDN, BUY CRAVINGS, GLOBAL MART⭐⭐⭐⭐⭐, USA Collective, BDS Shop Hub, Trendora Global, TheGlobalGenie, Cart2Globe, Round2Earth, REYANSHI ENTERPRISES]) expected [true] but found [false]
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at test.java.tests.CardFilterChecks.sellerFilterCheckedOnTheProductPages(CardFilterChecks.java:297)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+</textarea>
+          
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Speaker_07-52-21.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1218004414300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1218004414300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1308000999900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1308000999900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1513339641000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1513339641000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1522954694200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker1522954694200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker577463509600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker577463509600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker612927243900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker612927243900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker615805938100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker615805938100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker652527761600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker652527761600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker655404120500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker655404120500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker693998525800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker693998525800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker697044454800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker697044454800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker705843542800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker705843542800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker714332829700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker714332829700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker722475517200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker722475517200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker863476105500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker863476105500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:08:51 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker883754719800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Speaker_07-52-21/Speaker883754719800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="9"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">sellerFilterCheckedOnTheProductPages_Mobile_07-52-21</p>
+            <p class="text-sm">
+              <span>7:52:24 AM</span> / <span>00:13:52:831</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">sellerFilterCheckedOnTheProductPages_Mobile_07-52-21</h5>
+<span class='badge badge-success'>12.19.2026 7:52:24 AM</span>
+<span class='badge badge-danger'>12.19.2026 8:06:17 AM</span>
+<span class='badge badge-default'>00:13:52:831</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>7:52:24 AM</td>
+        <td>
+          <b>Mobile: Seller filter, checked on the product pages</b>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0FVWCT477 (Gold Enterprise, buy box 'Baltica!', offers [Baltica!, YOKSHI, cLicks2Buy, Phonesunlimited, MSVPVTLTD, Digital Voir private limited, The Pop Market, NOVUS RETAILS, ARYAAN MOBILES, YearEndSale, MobileTechIndia])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0H947C5MB (Gold Enterprise, buy box 'mobile-e-mart', offers [mobile-e-mart, NexGen Firm, MOBILES BAZAAR, mobsmart, The Pop Market, Baltica!, Lakshmi Tech, #GreenMobiles, MSVPVTLTD, YOKSHI, AMZ PARTNER])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0H2WY8H5C (The Pop Market, buy box 'Baltica!', offers [Baltica!, Phonesunlimited, Whitepine Mobitech Private Limited, #GreenMobiles, AmazCart, Mmobilepvt, AMZ PARTNER, Lakshmi Tech, KESHAV ENTERPRISES ., FREE TRADE WORLD, Easy Tronics])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0FVW9B8GQ (The Pop Market, buy box 'ARYAAN MOBILES', offers [ARYAAN MOBILES, Baltica!, MOBIQO, SMART CELLULAR ENTERPRISES, cLicks2Buy, AUTHORISED BRAND SELLER, MANEHA VENTURES PRIVATE LIMITED, Phonesunlimited, MSVPVTLTD, Lakshmi Tech, NOVUS RETAILS])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0FVW9B8GQ (Legalseller, buy box 'ARYAAN MOBILES', offers [ARYAAN MOBILES, Baltica!, MOBIQO, SMART CELLULAR ENTERPRISES, cLicks2Buy, AUTHORISED BRAND SELLER, MANEHA VENTURES PRIVATE LIMITED, Phonesunlimited, MSVPVTLTD, Lakshmi Tech, NOVUS RETAILS])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0H2WY8H5C (Legalseller, buy box 'Baltica!', offers [Baltica!, Whitepine Mobitech Private Limited, Phonesunlimited, #GreenMobiles, AmazCart, Mmobilepvt, AMZ PARTNER, Lakshmi Tech, KESHAV ENTERPRISES ., FREE TRADE WORLD, Easy Tronics])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0FVWCT477 (Legalseller, buy box 'Baltica!', offers [Baltica!, YOKSHI, cLicks2Buy, Phonesunlimited, MSVPVTLTD, Digital Voir private limited, The Pop Market, NOVUS RETAILS, ARYAAN MOBILES, YearEndSale, MobileTechIndia])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0GW8DSXW8 (Legalseller, buy box 'MSVPVTLTD', offers [MSVPVTLTD, cLicks2Buy, ARYAAN MOBILES, mobile-e-mart, Whitepine Mobitech Private Limited, The Pop Market, Baltica!, Deals Dhmaka, TECHBASKET E -COMMERCE, Crazzy Dealss, Premium-Seller])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0GVZKMS6D (Legalseller, buy box 'Deals Dhmaka', offers [Deals Dhmaka, YearEndSale, MSVPVTLTD, The Pop Market, Whitepine Mobitech Private Limited, TECHBASKET E -COMMERCE, Crazzy Dealss, Premium-Seller, GlideTech, cLicks2Buy, AUTHORISED BRAND SELLER])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0GVZ3MP99 (Legalseller, buy box 'The Pop Market', offers [The Pop Market, ARYAAN MOBILES, mobile-e-mart, MSVPVTLTD, FoneExpert, Whitepine Mobitech Private Limited, Baltica!, Deals Dhmaka, TECHBASKET E -COMMERCE, Prmobilesblr, Crazzy Dealss])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0H2WZ817R (Legalseller, buy box 'Baltica!', offers [Baltica!, Mobi Technologies, Createl India, Awesome Ventures, Green Spark Tech, TECHBASKET E -COMMERCE, mobile-e-mart, mobsmart, TODAY'S DEAL, Anik, Shri Ganesh E Retail])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log warning-bg">Warning</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          seller-mismatch: B0FVWFSWD7 (Legalseller, buy box 'Baltica!', offers [Baltica!, MOBIQO, SPARKLE MOBILE DEAL, cLicks2Buy, Phonesunlimited, TECHBASKET E -COMMERCE, The Pop Market, Digital Voir private limited, Deal17, NexGen Firm, MSVPVTLTD])
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: The following asserts failed:
+	Mobile Seller 'Gold Enterprise': the share that fits must be at least 1.0. Not fitting: B0FVWCT477 (Gold Enterprise, buy box 'Baltica!', offers [Baltica!, YOKSHI, cLicks2Buy, Phonesunlimited, MSVPVTLTD, Digital Voir private limited, The Pop Market, NOVUS RETAILS, ARYAAN MOBILES, YearEndSale, MobileTechIndia]) | B0H947C5MB (Gold Enterprise, buy box 'mobile-e-mart', offers [mobile-e-mart, NexGen Firm, MOBILES BAZAAR, mobsmart, The Pop Market, Baltica!, Lakshmi Tech, #GreenMobiles, MSVPVTLTD, YOKSHI, AMZ PARTNER]) expected [true] but found [false],
+	Mobile Seller 'The Pop Market': the share that fits must be at least 1.0. Not fitting: B0H2WY8H5C (The Pop Market, buy box 'Baltica!', offers [Baltica!, Phonesunlimited, Whitepine Mobitech Private Limited, #GreenMobiles, AmazCart, Mmobilepvt, AMZ PARTNER, Lakshmi Tech, KESHAV ENTERPRISES ., FREE TRADE WORLD, Easy Tronics]) | B0FVW9B8GQ (The Pop Market, buy box 'ARYAAN MOBILES', offers [ARYAAN MOBILES, Baltica!, MOBIQO, SMART CELLULAR ENTERPRISES, cLicks2Buy, AUTHORISED BRAND SELLER, MANEHA VENTURES PRIVATE LIMITED, Phonesunlimited, MSVPVTLTD, Lakshmi Tech, NOVUS RETAILS]) expected [true] but found [false],
+	Mobile Seller 'Legalseller': the share that fits must be at least 1.0. Not fitting: B0FVW9B8GQ (Legalseller, buy box 'ARYAAN MOBILES', offers [ARYAAN MOBILES, Baltica!, MOBIQO, SMART CELLULAR ENTERPRISES, cLicks2Buy, AUTHORISED BRAND SELLER, MANEHA VENTURES PRIVATE LIMITED, Phonesunlimited, MSVPVTLTD, Lakshmi Tech, NOVUS RETAILS]) | B0H2WY8H5C (Legalseller, buy box 'Baltica!', offers [Baltica!, Whitepine Mobitech Private Limited, Phonesunlimited, #GreenMobiles, AmazCart, Mmobilepvt, AMZ PARTNER, Lakshmi Tech, KESHAV ENTERPRISES ., FREE TRADE WORLD, Easy Tronics]) | B0FVWCT477 (Legalseller, buy box 'Baltica!', offers [Baltica!, YOKSHI, cLicks2Buy, Phonesunlimited, MSVPVTLTD, Digital Voir private limited, The Pop Market, NOVUS RETAILS, ARYAAN MOBILES, YearEndSale, MobileTechIndia]) | B0GW8DSXW8 (Legalseller, buy box 'MSVPVTLTD', offers [MSVPVTLTD, cLicks2Buy, ARYAAN MOBILES, mobile-e-mart, Whitepine Mobitech Private Limited, The Pop Market, Baltica!, Deals Dhmaka, TECHBASKET E -COMMERCE, Crazzy Dealss, Premium-Seller]) | B0GVZKMS6D (Legalseller, buy box 'Deals Dhmaka', offers [Deals Dhmaka, YearEndSale, MSVPVTLTD, The Pop Market, Whitepine Mobitech Private Limited, TECHBASKET E -COMMERCE, Crazzy Dealss, Premium-Seller, GlideTech, cLicks2Buy, AUTHORISED BRAND SELLER]) | B0GVZ3MP99 (Legalseller, buy box 'The Pop Market', offers [The Pop Market, ARYAAN MOBILES, mobile-e-mart, MSVPVTLTD, FoneExpert, Whitepine Mobitech Private Limited, Baltica!, Deals Dhmaka, TECHBASKET E -COMMERCE, Prmobilesblr, Crazzy Dealss]) | B0H2WZ817R (Legalseller, buy box 'Baltica!', offers [Baltica!, Mobi Technologies, Createl India, Awesome Ventures, Green Spark Tech, TECHBASKET E -COMMERCE, mobile-e-mart, mobsmart, TODAY'S DEAL, Anik, Shri Ganesh E Retail]) | B0FVWFSWD7 (Legalseller, buy box 'Baltica!', offers [Baltica!, MOBIQO, SPARKLE MOBILE DEAL, cLicks2Buy, Phonesunlimited, TECHBASKET E -COMMERCE, The Pop Market, Digital Voir private limited, Deal17, NexGen Firm, MSVPVTLTD]) expected [true] but found [false]
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at test.java.tests.CardFilterChecks.sellerFilterCheckedOnTheProductPages(CardFilterChecks.java:297)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+</textarea>
+          
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          📂 Logs:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          📄 <a href='../logs/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21.log' target='_blank'>sellerFilterCheckedOnTheProductPages_Mobile_07-52-21.log</a>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          📸 Screenshots:
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1017604623500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1017604623500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1028542003500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1028542003500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1251158379000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1251158379000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1261312467200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1261312467200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1271959627200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1271959627200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1282431581800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1282431581800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1292365500900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1292365500900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1301545153700.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1301545153700.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1311072511200.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1311072511200.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1340082096600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile1340082096600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile577200365100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile577200365100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile612422634300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile612422634300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile615854594900.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile615854594900.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile652251073000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile652251073000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile655482427800.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile655482427800.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile693493931300.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile693493931300.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile696777850600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile696777850600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile705366060400.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile705366060400.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile713843590500.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile713843590500.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile721589089100.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile721589089100.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile890404550000.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile890404550000.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>8:06:17 AM</td>
+        <td>
+          
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+<img data-featherlight='../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile973187777600.png' src="../screenshots/sellerFilterCheckedOnTheProductPages_Mobile_07-52-21/Mobile973187777600.png">
+  
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">java.lang.AssertionError</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.AssertionError</h4>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>07:49:40 AM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>priceRangeFilterCheckedOnTheCards_Laptop_07-49-39</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>07:52:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='9' id='9'>sellerFilterCheckedOnTheProductPages_Mobile_07-52-21</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>07:52:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='8' id='8'>sellerFilterCheckedOnTheProductPages_Speaker_07-52-21</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 19, 2026 07:45:22 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 19, 2026 08:08:52 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Tests Passed</p>
+<h3>6</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Tests Failed</p>
+<h3>3</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Tests</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='66%'>
+<b>6</b> tests passed
+</small>
+</div>
+<div>
+<small data-tooltip='33%'><b>3</b> tests failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Log events</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='events-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='5%'><b>6</b> events passed</small></div>
+<div>
+<small data-tooltip='2%'><b>3</b> events failed,
+<b data-tooltip='%'>109</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"cardSelfCheck_Laptop_07-45-22":10.452,"customerReviewsFilterCheckedOnTheCards_Speaker_07-45-45":58.532,"customerReviewsFilterCheckedOnTheCards_Mobile_07-45-45":57.664,"freeDeliveryFilterCheckedOnTheCards_Tablet_07-46-46":41.062,"payOnDeliveryFilterCheckedOnTheProductPages_Speaker_07-47-29":125.982,"priceRangeFilterCheckedOnTheCards_Laptop_07-49-39":68.821,"ratingOnTheCardEqualsRatingOnTheProductPage_Speaker_07-50-49":90.075,"sellerFilterCheckedOnTheProductPages_Speaker_07-52-21":987.705,"sellerFilterCheckedOnTheProductPages_Mobile_07-52-21":832.831
+};
+</script>
+<div class="row">
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 6,
+failParent: 3,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 0,
+failChild: 0,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 0,
+failGrandChild: 0,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+passEvents: 6,
+failEvents: 3,
+warningEvents: 18,
+skipEvents: 0,
+infoEvents: 91
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c05cd28cde1617b9d0c05a831daff6cb97fd9fd5/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>

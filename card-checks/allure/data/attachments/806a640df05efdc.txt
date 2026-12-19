@@ -1,0 +1,18 @@
+07:51:03 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+07:51:03 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - WebDriverManager: chromedriver setup OK
+07:51:06 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - chrome started for thread: 60
+07:51:06 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] TEST: Speaker: price, M.R.P. and printed discount of each card agree
+07:51:06 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] ==================== RULE: Speaker card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Opening amazon Landing page
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] clearBlockers took 13 ms
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Within safeFindElement method
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Giving input within the search bar
+07:51:08 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Within safeClick method
+07:51:12 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+07:51:12 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Clicking on the submit in the search bar
+07:51:12 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] clearBlockers took 292 ms
+07:51:13 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] SEARCH 'Speaker' -> https://www.amazon.in/s?k=Speaker&crid=QJ36UIQ452P7&sprefix=speaker%2Caps%2C467&ref=nb_sb_noss_2
+07:51:20 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] 22 card(s) on screen
+07:51:20 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] Saved what was read to collected\Speaker__Card_self-check.json
+07:51:20 [TestNG-PoolService-2] INFO  cardSelfCheck_Speaker_07-51-03 - [cardSelfCheck_Speaker_07-51-03] CHECK Speaker card self-check: 22 of 22 judged fit (needs at least 1.0), 0 show no value

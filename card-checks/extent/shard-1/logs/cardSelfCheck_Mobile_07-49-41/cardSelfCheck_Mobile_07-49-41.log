@@ -1,0 +1,19 @@
+07:49:41 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+07:49:41 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - WebDriverManager: chromedriver setup OK
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - chrome started for thread: 78
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] TEST: Mobile: price, M.R.P. and printed discount of each card agree
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] ==================== RULE: Mobile card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Opening amazon Landing page
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] clearBlockers took 32 ms
+07:49:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Within safeFindElement method
+07:49:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+07:49:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Giving input within the search bar
+07:49:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Within safeClick method
+07:49:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+07:49:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Clicking on the submit in the search bar
+07:49:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] clearBlockers took 200 ms
+07:49:50 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] SEARCH 'Mobile' -> https://www.amazon.in/s?k=Mobile&ref=nb_sb_noss
+07:49:58 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] 16 card(s) on screen
+07:49:58 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Saved what was read to collected\Mobile__Card_self-check.json
+07:49:58 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] CHECK Mobile card self-check: 16 of 16 judged fit (needs at least 1.0), 0 show no value
+07:49:58 [TestNG-PoolService-1] INFO  cardSelfCheck_Mobile_07-49-41 - [cardSelfCheck_Mobile_07-49-41] Finished 'cardSelfCheck': passed in 14257 ms
