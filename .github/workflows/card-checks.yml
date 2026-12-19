@@ -1,6 +1,6 @@
 name: Card checks
 
-# Runs only tests/CardFilterChecks (src/test/runners/CardFilterChecks.xml), in 4 shards: one TestNG group per job, named after what it tests.
+# Runs only tests/CardFilterChecks (src/test/runners/CardFilterChecks.xml), in 4 shards shared by run time (ShardPlanner, data/shardEstimates.json): one job per shard number.
 # Each test gets its search terms from data/filterCoverage.json; 2 terms run at a time inside a shard.
 # Runs on a push to master, on a pull request to master (reports built and downloadable, nothing published), by hand (Actions > Card checks > Run workflow),
 # and nightly at 19:57 UTC (1:27 AM IST), the same time as main-suite.yml.
@@ -53,17 +53,17 @@ jobs:
         run: mvn -q test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"
         working-directory: ${{ env.WORKDIR }}
 
-  # One job per shard (TestNG group): runs that group's card checks and uploads its report, logs and what was read.
-  # CardSeller: Seller. CardBrandsReviewsDelivery: Brands, Customer Reviews, Free Delivery. CardTopBrandsPayOnDelivery: Top Brands, Pay On Delivery.
-  # CardRatingPriceDiscountSelfCheck: rating on the card vs the product page, Price range, Discount, card self-check. Balanced by run time (Seller is the longest).
+  # One job per shard (-DcardChecks.shard=N): runs the card test runs (a test on one search term) that the plan gives that shard and uploads its report, logs and what was read.
+  # The plan puts the longest runs first, each into the shard with the least total (Seller runs are long and are spread over all four). Regroup when a shard is more than 25 percent over the mean.
   card-checks:
+    name: shard ${{ matrix.shard }}/4
     needs: check
     runs-on: windows-latest
-    timeout-minutes: 60   # the test step is cut at 40 minutes (below); a card run takes about 18 minutes in all
+    timeout-minutes: 75   # the test step is cut at 55 minutes (below); a shard is expected at about 23 minutes (all cards, J2)
     strategy:
       fail-fast: false   # one shard failing shouldn't cancel the others
       matrix:
-        group: [CardSeller, CardBrandsReviewsDelivery, CardTopBrandsPayOnDelivery, CardRatingPriceDiscountSelfCheck]
+        shard: [1, 2, 3, 4]
     env:
       IS_CRON: ${{ github.event_name == 'schedule' }}   # same as main-suite.yml: "true" only for the nightly cron (19:57 UTC). The card checks use the same run size either way for now (both runForAllFilterOptions keys are true)
     steps:
@@ -85,10 +85,10 @@ jobs:
 
       - name: Run the card filter checks of one shard
         working-directory: ${{ env.WORKDIR }}
-        run: mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-Dgroups=${{ matrix.group }}"
+        run: mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-DcardChecks.shard=${{ matrix.shard }}"
         # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step and the steps below still run (if: always()).
-        # 40 minutes: far above a card shard (the whole card run takes about 15 minutes) and far below the job limit (300). The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
-        timeout-minutes: 40
+        # 55 minutes: a shard is estimated at about 23 minutes now that every card is opened (J2, D65), and the job limit is 75. The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
+        timeout-minutes: 55
         continue-on-error: true   # a failed check is a result: the reports are still uploaded below
 
       - name: Find latest run folder
@@ -111,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: card-checks-${{ matrix.group }}-report
+          name: card-checks-shard-${{ matrix.shard }}-report
           path: ${{ env.WORKDIR }}/${{ env.RUN_FOLDER }}
           retention-days: 7
 
@@ -119,7 +119,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: card-checks-collected-${{ matrix.group }}
+          name: card-checks-collected-shard-${{ matrix.shard }}
           path: ${{ env.WORKDIR }}/collected
           if-no-files-found: warn
           retention-days: 30
@@ -128,7 +128,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: card-checks-surefire-${{ matrix.group }}
+          name: card-checks-surefire-shard-${{ matrix.shard }}
           path: ${{ env.WORKDIR }}/target/surefire-reports
           if-no-files-found: warn
           retention-days: 30
@@ -138,7 +138,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: card-checks-allure-results-${{ matrix.group }}
+          name: card-checks-allure-results-shard-${{ matrix.shard }}
           path: ${{ env.WORKDIR }}/target/allure-results
           if-no-files-found: warn
           retention-days: 7
@@ -285,5 +285,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate \
-            --jq '.artifacts[] | select(.name | test("^card-checks-([A-Za-z]+-report|allure-results-[A-Za-z]+)$")) | .id' |
+            --jq '.artifacts[] | select(.name | test("^card-checks-([A-Za-z0-9-]+-report|allure-results-[A-Za-z0-9-]+)$")) | .id' |
             xargs -I{} gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/{}"
