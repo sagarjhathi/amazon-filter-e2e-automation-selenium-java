@@ -135,7 +135,7 @@ public class FilterMatcher {
 	// ---------------------------------------------------------------------------------------------
 	public static MatchResult displayTypeMatch(String filter, String title, String keyFeatures, String about, String techDetails) {
 		// The only source is the "Display Type" row of the product page (key features and technical details tables).
-		// The filter must be a whole word in it: "led" is not found in "controlled", "oled" not in "amoled", and "lcd" is not "led".
+		// The filter must be a whole word in it: "led" is not found in "controlled", "oled" not in "pmoled", and "lcd" is not "led".
 		// No other text (title, about) is used: it can name a word for another reason. Decision D52.
 		String rowValue = findRowValue(keyFeatures, techDetails, new String[] { "display type" });
 		if (rowValue.isEmpty()) {
@@ -146,6 +146,12 @@ public class FilterMatcher {
 		// so a row that says "lcd" fits the filters "ips" and "led". The other direction stays a mismatch: "lcd" is not found in a row that says only "led".
 		String wanted = filter == null ? "" : filter.trim().toLowerCase();
 		if ((wanted.equals("ips") || wanted.equals("led")) && hasWord(rowValue, "lcd")) {
+			return new MatchResult(Status.MATCH, rowValue);
+		}
+		// AMOLED is a kind of OLED (an active-matrix OLED), so a row with the whole word "amoled" proves the filter "oled" exactly. The other
+		// direction stays a mismatch: a row that says only "OLED" does not prove an active-matrix panel (it could be a PMOLED), so the filter
+		// "amoled" needs its own word. An AMOLED row still does not fit "lcd", "led", "ips" or "tft". Decision D68 (owner, 2026-12-19).
+		if (wanted.equals("oled") && hasWord(rowValue, "amoled")) {
 			return new MatchResult(Status.MATCH, rowValue);
 		}
 		return new MatchResult(hasWord(rowValue, filter) ? Status.MATCH : Status.MISMATCH, rowValue);

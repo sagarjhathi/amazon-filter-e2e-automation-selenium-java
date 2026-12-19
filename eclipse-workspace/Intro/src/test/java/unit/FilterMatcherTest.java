@@ -115,8 +115,24 @@ public class FilterMatcherTest {
 	public void displayTypeUsesWholeWords() {
 		assertEquals(displayType("led", "tv", "display type led, ips"), Status.MATCH);
 		assertEquals(displayType("led", "tv", "display type controlled"), Status.MISMATCH);   // "led" is not in "controlled"
-		assertEquals(displayType("oled", "tv", "display type amoled"), Status.MISMATCH);      // "oled" is not in "amoled"
+		assertEquals(displayType("oled", "tv", "display type pmoled"), Status.MISMATCH);      // "oled" is not in "pmoled" (the whole-word rule; it was "amoled" before D68)
 		assertEquals(displayType("oled", "tv", "display type oled panel"), Status.MATCH);
+	}
+
+	// Decision D68: AMOLED is a kind of OLED, so an AMOLED row fits the filter "oled". Not the other way round: a row with only "OLED" cannot
+	// prove an active-matrix panel, so "amoled" still needs its own word. An AMOLED row fits no LCD-type filter.
+	@Test
+	public void anAmoledRowFitsOledButAnOledRowDoesNotFitAmoled() {
+		assertEquals(displayType("oled", "tv", "display type amoled"), Status.MATCH);
+		assertEquals(displayType("oled", "tv", "display type super amoled"), Status.MATCH);
+		assertEquals(displayType("oled", "tv", "display type dynamic amoled 2x"), Status.MATCH);
+		assertEquals(displayType("oled", "tv", "display type pmoled"), Status.MISMATCH);
+		assertEquals(displayType("amoled", "tv", "display type oled"), Status.MISMATCH);
+		assertEquals(displayType("amoled", "tv", "display type super amoled, 120hz"), Status.MATCH);
+		assertEquals(displayType("lcd", "tv", "display type amoled"), Status.MISMATCH);
+		assertEquals(displayType("led", "tv", "display type amoled"), Status.MISMATCH);
+		assertEquals(displayType("ips", "tv", "display type amoled"), Status.MISMATCH);
+		assertEquals(displayType("tft", "tv", "display type amoled"), Status.MISMATCH);
 	}
 
 	// Decision D52 (amended for IPS and LED, D60): the Display Type row is the only source. IPS and LED are kinds of LCD, so a row that says
