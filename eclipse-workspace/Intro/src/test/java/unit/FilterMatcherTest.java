@@ -175,7 +175,25 @@ public class FilterMatcherTest {
 		assertTrue(BrandMatcher.titleHasBrand("Creative", "Sound Blaster X5"));
 		assertTrue(BrandMatcher.titleHasBrand("ANT Esports", "Ant Mouse Pad"));   // the "ant" alias is back
 		assertTrue(BrandMatcher.titleHasBrand("ANT Esports", "ANT Esports GM320 Mouse"));   // the brand name itself still passes
-		// "leaf" is deliberately NOT an alias for Leaf Studios (an everyday word), so "Leaf Bass Headphones" does not pass as that brand.
+	}
+
+	// Owner decision 2026-12-19 (amends D5): common words are aliases too, to keep both projects equal. A longer word is still no fit.
+	@Test
+	public void commonWordAliasesFitAndLongerWordsDoNot() {
+		String[][] fits = { { "Plantronics", "Poly Voyager 4220" }, { "Plantronics", "HP RIG 500 Pro" }, { "Xiaomi", "Mi Band 8" },
+				{ "Amazon", "Echo Dot 5th Gen" }, { "Amazon", "Fire Boltt" }, { "Lenovo", "Yoga Slim 7" }, { "Lenovo", "Legion 5" },
+				{ "HP", "OMEN 16" }, { "HP", "Envy x360" }, { "HP", "Spectre x360" }, { "Acer", "Aspire 7" }, { "Acer", "Nitro V" },
+				{ "Acer", "Swift Go 14" }, { "Microsoft", "Surface Pro 11" }, { "Leaf Studios", "Leaf Bass Headphones" }, { "Black Zone", "Blackzone Mouse" } };
+		for (String[] pair : fits) {
+			assertTrue(BrandMatcher.titleHasBrand(pair[0], pair[1]), pair[0] + " should fit \"" + pair[1] + "\"");
+		}
+		String[][] noFit = { { "Plantronics", "Polygon Headset" }, { "Plantronics", "Rigid Stand" }, { "Xiaomi", "Mixer Grinder" },
+				{ "Amazon", "Echoes of Light" }, { "Amazon", "Fireplace Heater" }, { "Lenovo", "Yogal Mat" }, { "Lenovo", "Legions Poster" },
+				{ "HP", "Omens Book" }, { "HP", "Envys Toy" }, { "HP", "Spectres Game" }, { "Acer", "Aspired Mouse" }, { "Acer", "Nitros Pump" },
+				{ "Acer", "Swifts Bird" }, { "Microsoft", "Surfaces Cleaner" }, { "Leaf Studios", "Leafy Salad Bowl" }, { "Black Zone", "Blackzones Mouse" } };
+		for (String[] pair : noFit) {
+			assertFalse(BrandMatcher.titleHasBrand(pair[0], pair[1]), pair[0] + " should not fit \"" + pair[1] + "\"");
+		}
 	}
 
 	// An alias is looked up only in the brand's own list, so it cannot let another brand's product pass.
@@ -207,6 +225,7 @@ public class FilterMatcherTest {
 	public void newAliasesDoNotLeakToOtherBrands() {
 		assertFalse(BrandMatcher.titleHasBrand("Samsung", "Redmi Note 15"));
 		assertFalse(BrandMatcher.titleHasBrand("Lenovo", "Dell Inspiron 15"));
-		assertFalse(BrandMatcher.titleHasBrand("Amazon", "Fire-Boltt Ninja Call Pro Smartwatch"));   // a different brand: "fire" alone is not an alias
+		// "fire" IS an alias of Amazon since the owner decision of 2026-12-19, so "Fire-Boltt" now fits Amazon: a false fit that is accepted.
+		assertTrue(BrandMatcher.titleHasBrand("Amazon", "Fire-Boltt Ninja Call Pro Smartwatch"));
 	}
 }

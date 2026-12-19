@@ -9,9 +9,9 @@ import java.util.Map;
 // Aliases are looked up only in that brand's own list, so an alias cannot let another brand's product pass:
 // the title "Redmi Note 15" passes for the brands xiaomi and mi, and fails for samsung.
 //
-// Deliberately NOT added: aliases for Amazon's own typos ("Radmi", "beyerdymanic"), resellers, titles that only
-// have a model name (Plantronics, Shure, AKG) and brands written as one word ("GADGETSWRAP"). An alias for a typo
-// would hide wrong data, and those tests should keep failing so the data problem stays visible.
+// Deliberately NOT added: aliases for Amazon's own typos ("Radmi", "beyerdymanic"), resellers and brands written as
+// one word ("GADGETSWRAP"). An alias for a typo would hide wrong data, and those tests should keep failing so the data
+// problem stays visible. Product lines and model names that are real alternative names are aliases (Plantronics -> Poly, RIG).
 public class BrandMatcher {
 
 	// Key = brand in lowercase. Value = other names the brand's products use in titles.
@@ -22,24 +22,28 @@ public class BrandMatcher {
 		ALIASES.put("panasonic", new String[] { "technics" });
 		ALIASES.put("itel", new String[] { "zeno" });
 		ALIASES.put("jio", new String[] { "jiobharat", "jiophone", "jiotag" });
-		ALIASES.put("xiaomi", new String[] { "redmi", "poco" });
+		ALIASES.put("xiaomi", new String[] { "redmi", "poco", "mi" });
 		ALIASES.put("mi", new String[] { "redmi" });
+		ALIASES.put("plantronics", new String[] { "poly", "rig" });
+		ALIASES.put("microsoft", new String[] { "surface" });
+		ALIASES.put("leaf studios", new String[] { "leaf" });
+		ALIASES.put("black zone", new String[] { "blackzone" });
 		ALIASES.put("tecno", new String[] { "spark" });
 		ALIASES.put("creative", new String[] { "sound blaster" });
 		ALIASES.put("ant esports", new String[] { "ant" });   // restored: titles say "Ant Glory 20"
 		ALIASES.put("polk audio", new String[] { "polk" });
 		ALIASES.put("samsung", new String[] { "galaxy" });
 		ALIASES.put("google", new String[] { "pixel" });
-		ALIASES.put("amazon", new String[] { "kindle", "fire tv" });
-		ALIASES.put("lenovo", new String[] { "thinkpad", "ideapad", "loq" });
+		ALIASES.put("amazon", new String[] { "kindle", "fire tv", "echo", "fire" });
+		ALIASES.put("lenovo", new String[] { "thinkpad", "ideapad", "loq", "yoga", "legion" });
 		ALIASES.put("asus", new String[] { "rog", "tuf", "vivobook", "zenbook" });
-		ALIASES.put("hp", new String[] { "pavilion", "victus" });
+		ALIASES.put("hp", new String[] { "pavilion", "victus", "omen", "envy", "spectre" });
 		ALIASES.put("dell", new String[] { "inspiron", "latitude", "alienware", "xps", "vostro" });
-		ALIASES.put("acer", new String[] { "predator" });
+		ALIASES.put("acer", new String[] { "predator", "aspire", "nitro", "swift" });
 		ALIASES.put("audio-technica", new String[] { "audio technica" });   // titles drop the hyphen
 		ALIASES.put("bowers & wilkins", new String[] { "zeppelin" });   // a product line sold with no brand in the title
-		// Not aliased on purpose: "leaf" for Leaf Studios and "surface" for Microsoft are everyday words, so an alias would let other
-		// products pass as the brand (see DECISIONS D5: aliases are for real alternative names only).
+		// Common words (leaf, surface, fire, echo, swift, ...) are aliased on the owner's decision of 2026-12-19, to keep this project equal to
+		// the TypeScript twin; a false fit is possible and is accepted. Still whole words only: "leafy" and "surfaces" do not fit.
 	}
 
 	public static boolean titleHasBrand(String brand, String title) {
