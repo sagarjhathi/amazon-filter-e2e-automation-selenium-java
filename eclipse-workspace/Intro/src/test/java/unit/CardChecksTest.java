@@ -3,7 +3,10 @@ package test.java.unit;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -14,9 +17,11 @@ import main.java.amazonfilterapplicatione2e.flows.Card;
 import main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.BadgeFacts;
 import main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.RatingFacts;
 import main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.SellerFacts;
+import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Judged;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Verdict;
+import main.java.amazonfilterapplicatione2e.utilities.ShardPlanner;
 import test.java.tests.CardFilterChecks;
 
 // Unit tests for the card checks: no browser, no Amazon.
@@ -257,9 +262,6 @@ public class CardChecksTest {
 
 	// ---- the card tests: their terms, and the 4 CI shards (TestNG groups) ----
 
-	private static final List<String> SHARDS = Arrays.asList(
-			"CardSeller", "CardBrandsReviewsDelivery", "CardTopBrandsPayOnDelivery", "CardRatingPriceDiscountSelfCheck");
-
 	// The tests TestNG will run: for each card test method, one run per search term listed for it in filterCoverage.json.
 	@Test
 	public void cardFilterChecksHasTenKindsOfTestsAndTheCoveragePromisesFiftyRuns() {
@@ -275,18 +277,120 @@ public class CardChecksTest {
 		Assert.assertEquals(runs, 50, "tests in the suite");
 	}
 
-	// Every card test is in exactly one of the 4 shards (and in CardChecks, which is all of them), so no test is left out of the CI.
+	// Every card test is in the CardChecks group (all of them); the shards are made by run time (ShardPlanner), not by group.
 	@Test
-	public void everyCardTestIsInExactlyOneShard() {
+	public void everyCardTestIsInTheCardChecksGroup() {
 		for (Method method : CardFilterChecks.class.getDeclaredMethods()) {
-			if (!method.isAnnotationPresent(Test.class)) {
-				continue;
+			if (method.isAnnotationPresent(Test.class)) {
+				Assert.assertTrue(Arrays.asList(method.getAnnotation(Test.class).groups()).contains("CardChecks"), method.getName() + " must be in the CardChecks group");
 			}
-			List<String> groups = Arrays.asList(method.getAnnotation(Test.class).groups());
-			long shards = SHARDS.stream().filter(groups::contains).count();
-			Assert.assertEquals(shards, 1, method.getName() + " must be in exactly one shard group, its groups: " + groups);
-			Assert.assertTrue(groups.contains("CardChecks"), method.getName() + " must also be in the CardChecks group");
 		}
+	}
+
+	// ---- J5: the shards, by run time ----
+
+	// The shards as the data provider builds them: for each shard number, the runs ("method|term") it returns. No run may be in no shard or in two.
+	private List<Set<String>> realShards() {
+		List<Set<String>> contents = new ArrayList<>();
+		for (int shard = 1; shard <= ShardPlanner.SHARDS; shard++) {
+			Set<String> runs = new HashSet<>();
+			for (Method method : CardFilterChecks.class.getDeclaredMethods()) {
+				if (method.isAnnotationPresent(Test.class)) {
+					for (String term : CardFilterChecks.termsInShard(method.getName(), shard)) {
+						runs.add(method.getName() + "|" + term);
+					}
+				}
+			}
+			contents.add(runs);
+		}
+		return contents;
+	}
+
+	@Test
+	public void everyCardRunIsInExactlyOneShard() {
+		List<String> runs = CardFilterChecks.allRuns();
+		Map<String, Integer> plan = ShardPlanner.plan(runs, TestInputs.shardEstimates(), ShardPlanner.SHARDS);
+		Assert.assertEquals(ShardPlanner.problems(runs, realShards(), plan), new ArrayList<String>());
+	}
+
+	// The shard times are about equal: the spread (longest shard - shortest) is at most 25 percent of the mean, or the longest single run if that is more.
+	@Test
+	public void theShardTotalsAreAboutEqual() {
+		List<String> runs = CardFilterChecks.allRuns();
+		Map<String, Integer> estimates = TestInputs.shardEstimates();
+		int[] totals = ShardPlanner.totals(ShardPlanner.plan(runs, estimates, ShardPlanner.SHARDS), estimates, ShardPlanner.SHARDS);
+		double mean = Arrays.stream(totals).average().orElse(0);
+		int longestRun = runs.stream().mapToInt(run -> ShardPlanner.secondsOf(estimates, run)).max().orElse(0);
+		double allowed = Math.max(0.25 * mean, longestRun);
+		double spread = Arrays.stream(totals).max().getAsInt() - Arrays.stream(totals).min().getAsInt();
+		Assert.assertTrue(spread <= allowed, "shard totals " + Arrays.toString(totals) + ": spread " + spread + " s, allowed " + allowed + " s");
+	}
+
+	@Test
+	public void aRunWithNoEstimateCountsAsSixtySecondsAndStillGetsAShard() {
+		Map<String, Integer> plan = ShardPlanner.plan(Arrays.asList("a|x", "b|y"), new java.util.HashMap<>(), 4);
+		Assert.assertEquals(plan.size(), 2);
+		Assert.assertEquals(ShardPlanner.secondsOf(new java.util.HashMap<>(), "a|x"), 60);
+	}
+
+	@Test
+	public void theShardCheckReportsNoShardTwoShardsAndTheWrongShard() {
+		List<String> runs = Arrays.asList("a|x", "b|x", "c|x");
+		Map<String, Integer> plan = new java.util.HashMap<>();
+		plan.put("a|x", 1);
+		plan.put("b|x", 2);
+		plan.put("c|x", 1);
+		List<Set<String>> contents = new ArrayList<>();
+		contents.add(new HashSet<>(Arrays.asList("a|x", "b|x")));   // b is in shard 1 and in shard 2
+		contents.add(new HashSet<>(Arrays.asList("b|x")));          // c is in no shard
+		List<String> problems = ShardPlanner.problems(runs, contents, plan);
+		Assert.assertEquals(problems.size(), 2, problems.toString());
+		Assert.assertTrue(problems.get(0).contains("b|x") && problems.get(0).contains("2 shards"), problems.toString());
+		Assert.assertTrue(problems.get(1).contains("c|x") && problems.get(1).contains("no shard"), problems.toString());
+		contents.set(0, new HashSet<>(Arrays.asList("a|x")));
+		contents.set(1, new HashSet<>(Arrays.asList("b|x", "c|x")));   // c is in shard 2, the plan says 1
+		problems = ShardPlanner.problems(runs, contents, plan);
+		Assert.assertEquals(problems.size(), 1, problems.toString());
+		Assert.assertTrue(problems.get(0).contains("c|x") && problems.get(0).contains("the plan says 1"), problems.toString());
+	}
+
+	@Test
+	public void theShardSettingIsBlankOrOneToFour() {
+		Assert.assertNull(ShardPlanner.parseShard("", 4));
+		Assert.assertNull(ShardPlanner.parseShard(null, 4));
+		Assert.assertEquals(ShardPlanner.parseShard(" 3 ", 4), Integer.valueOf(3));
+		for (String bad : new String[] { "0", "5", "abc" }) {
+			try {
+				ShardPlanner.parseShard(bad, 4);
+				Assert.fail("'" + bad + "' must be refused");
+			} catch (IllegalArgumentException expected) {
+				// fine
+			}
+		}
+	}
+
+	// ---- J8: the Top Brands heading is found by the innermost group that holds the option's link ----
+
+	@Test
+	public void headingOfOptionXpathPicksTheInnermostGroupWithoutAClassName() {
+		String xpath = ProductListingPage.headingOfOptionXpath("Top Brands");
+		Assert.assertTrue(xpath.startsWith("(//div[@id='s-refinements']//div[@role='group']["), xpath);
+		Assert.assertTrue(xpath.contains("normalize-space(.)='Top Brands'"), xpath);
+		Assert.assertTrue(xpath.contains("not(.//div[@role='group'][.//a["), xpath);   // a group that holds a smaller group with the link loses
+		Assert.assertTrue(xpath.endsWith("[1]/div[@role='heading']//span"), xpath);
+		Assert.assertFalse(xpath.contains("puis-bold-weight-text") || xpath.contains("@class"), xpath);
+		Assert.assertTrue(ProductListingPage.headingOfOptionXpath("Levi's").contains("\"Levi's\""), "a name with an apostrophe is quoted");
+	}
+
+	// ---- J2: every card unless a number caps it ----
+
+	@Test
+	public void aLimitIsEveryCardUnlessAWholeNumberFromOneCapsIt() {
+		for (String all : new String[] { null, "", "  ", "all", "ALL", "abc", "0", "-3", "2.5" }) {
+			Assert.assertEquals(CardChecks.limitOf(all), Integer.MAX_VALUE, "'" + all + "'");
+		}
+		Assert.assertEquals(CardChecks.limitOf("3"), 3);
+		Assert.assertEquals(CardChecks.limitOf(" 12 "), 12);
 	}
 
 	// ---- delivery filters judged on the card text ----
@@ -340,6 +444,79 @@ public class CardChecksTest {
 	public void firstMrpTakesTheFirstOffer() {
 		String twoOffers = "Motorola G06 Power 3.8 (427) One-time purchase ₹12,299 M.R.P: ₹19,999 (39% off) FREE delivery 21 - 22 Dec Get it faster ₹12,989 M.R.P: ₹13,999 (7% off)";
 		Assert.assertEquals(CardChecks.firstMrp(twoOffers), "₹19,999");
+	}
+
+	// J7, the four cases of the TypeScript card run #50 (blocks written as the card text shows them).
+	@Test
+	public void firstMrpIgnoresASecondOffer() {
+		Assert.assertEquals(CardChecks.firstMrp("Phone ₹64,900 M.R.P: ₹85,000 (24% off) Get it faster ₹64,950 M.R.P: ₹1,13,090"), "₹85,000");
+	}
+
+	@Test
+	public void firstMrpIsEmptyWhenTheMainOfferHasNone() {
+		Assert.assertEquals(CardChecks.firstMrp("Cable ₹499 or ₹520 with coupon M.R.P: ₹999"), "");   // the M.R.P. belongs to the second price
+		Assert.assertEquals(CardChecks.firstMrp("Cable ₹499 ₹520 M.R.P: ₹999"), "");
+	}
+
+	@Test
+	public void firstMrpOfASingleOfferAndOfNothing() {
+		Assert.assertEquals(CardChecks.firstMrp("Cable ₹499 M.R.P: ₹999 (50% off)"), "₹999");
+		Assert.assertEquals(CardChecks.firstMrp("Cable ₹499 (₹49,900/100 g) M.R.P: ₹999"), "₹999");   // a unit price in between is skipped
+		Assert.assertEquals(CardChecks.firstMrp(""), "");
+	}
+
+	// ---- J3: one page read with no matching seller fails the option; a page not read is not judged ----
+
+	@Test
+	public void sellerOptionPassesWhenEveryReadPageFitsAndOneIsUnreadable() {
+		SoftAssert soft = new SoftAssert();
+		CardChecks.checkSeller(soft, "Seller", "Cloudtail",
+				Arrays.asList(new Judged("A1 (Cloudtail, buy box 'Cloudtail', offers [Cloudtail])", Verdict.FITS),
+						new Judged("A2 (Cloudtail, buy box '', offers [])", Verdict.NO_VALUE),
+						new Judged("A3 (Cloudtail, buy box 'Other', offers [Other, Cloudtail])", Verdict.FITS)));
+		soft.assertAll();
+	}
+
+	@Test
+	public void sellerOptionFailsOnOneMismatchAmongReadPages() {
+		SoftAssert soft = new SoftAssert();
+		CardChecks.checkSeller(soft, "Seller", "Cloudtail",
+				Arrays.asList(new Judged("A1 (Cloudtail, buy box 'Cloudtail', offers [Cloudtail])", Verdict.FITS),
+						new Judged("A2 (Cloudtail, buy box 'Appario', offers [Appario])", Verdict.DOES_NOT_FIT)));
+		try {
+			soft.assertAll();
+			Assert.fail("one read page with another seller must fail the option");
+		} catch (AssertionError expected) {
+			Assert.assertTrue(expected.getMessage().contains("A2 (Cloudtail, buy box 'Appario', offers [Appario])"), expected.getMessage());
+		}
+	}
+
+	@Test
+	public void sellerItemTextShowsTheBuyBoxAndTheOffers() {
+		SellerFacts page = new SellerFacts();
+		page.asin = "B0TEST";
+		page.seller = "Appario";
+		page.offerSellers = Arrays.asList("Appario", "Cloudtail");
+		Assert.assertEquals(CardChecks.sellerVerdict(page, "Cloudtail").what, "B0TEST (Cloudtail, buy box 'Appario', offers [Appario, Cloudtail])");
+	}
+
+	@Test
+	public void sameSellerIgnoresATrailingExclamationMark() {
+		Assert.assertTrue(CardChecks.sameSeller("Dawntech Etel!", "Dawntech Etel"));
+		Assert.assertTrue(CardChecks.sameSeller("Dawntech Etel", "Dawntech Etel!"));
+	}
+
+	// ---- J4: the Customer Reviews item shows the rating ----
+
+	@Test
+	public void customerReviewsItemNameShowsTheRating() {
+		Card low = card("Some Headphones With A Very Long Title That Goes On And On And On Past Fifty Characters", "", "", "", "3.9 out of 5 stars", "");
+		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.judge("4 Stars & Up", low), Verdict.DOES_NOT_FIT);
+		Assert.assertTrue(CardChecks.CUSTOMER_REVIEWS.itemName(low).contains("3.9"), CardChecks.CUSTOMER_REVIEWS.itemName(low));
+		Assert.assertTrue(CardChecks.CUSTOMER_REVIEWS.itemName(low).startsWith("Some Headphones With A Very Long Title That Goes"));
+		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.judge("4 Stars & Up", card("x", "", "", "", "4.1 out of 5 stars", "")), Verdict.FITS);
+		Assert.assertEquals(CardChecks.CUSTOMER_REVIEWS.itemName(card("Boat", "", "", "", "", "")), "Boat (no rating)");
+		Assert.assertEquals(CardChecks.BRANDS.itemName(low), low.title.substring(0, 50));   // other filters keep the plain title
 	}
 
 	// Card #27: a unit price "(₹49,900/100 g)" comes before the real M.R.P. and has no "M.R.P:" in front of it.

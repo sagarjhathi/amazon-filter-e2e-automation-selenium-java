@@ -36,6 +36,7 @@ import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.CardRule;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Judged;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
+import main.java.amazonfilterapplicatione2e.utilities.ShardPlanner;
 
 // Checks the filters whose result the page states exactly (numbers, labels, ASINs), against the product cards or the product pages.
 // One test per kind of check and search term (10 kinds x the search terms). A filter the search does not show is skipped, with the reason.
@@ -43,17 +44,44 @@ import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
 // are in flows/CardFilterFlows.java and flows/ProductPageFlows.java. This class only says what to open, what to read and what to compare.
 //
 // Run (own suite file; a technical error is retried once, an assertion failure is not):  mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml"
-//   The CI runs it in 4 shards, one TestNG group each (the group names say what the shard tests):
-//     CardSeller                       Seller (the slowest test: it opens many offer panels)
-//     CardBrandsReviewsDelivery     Brands, Customer Reviews, Eligible for Free Delivery
-//     CardTopBrandsPayOnDelivery     Top Brands, Pay On Delivery
-//     CardRatingPriceDiscountSelfCheck  rating on the card against the product page, Price range, Discount, card self-check
-//   "-Dgroups=CardSeller"   one shard (CardChecks = every card test)
+//   The CI runs it in 4 shards, shared by RUN TIME (J5): a run is one test on one search term, and ShardPlanner puts the longest runs
+//   first, each into the shard with the least total so far (estimates: data/shardEstimates.json). A Seller run is long, so Seller is spread over the shards.
+//   "-DcardChecks.shard=2"   one shard, 1 to 4 (blank = every run). "-Dgroups=CardChecks" = every card test, as before.
 //   "-DcardChecks.terms=Headphones"   only these search terms (comma separated); the terms of each test are in data/filterCoverage.json
-//   "-DsellerProductsPerOption=5"  "-DbadgeProducts=all|N"  "-DratingProducts=8"  "-DpageDelayMs=2000"
+//   "-DsellerProductsPerOption=all|N"  "-DbadgeProducts=all|N"  "-DratingProducts=all|N"  "-DpageDelayMs=2000"
 public class CardFilterChecks extends BaseTest {
 
 	private final Logger log = LoggerUtility.getLogger(CardFilterChecks.class);
+
+	// Every run of the card tests ("method|term"): each @Test method with each search term it covers.
+	public static List<String> allRuns() {
+		List<String> runs = new ArrayList<>();
+		for (Method method : CardFilterChecks.class.getDeclaredMethods()) {
+			if (method.isAnnotationPresent(Test.class)) {
+				TestInputs.termsFor(method.getName()).forEach(term -> runs.add(method.getName() + "|" + term));
+			}
+		}
+		return runs;
+	}
+
+	// The run -> shard plan, worked out once from the estimates.
+	private static Map<String, Integer> shardPlan;
+
+	private static synchronized Map<String, Integer> shardPlan() {
+		if (shardPlan == null) {
+			shardPlan = ShardPlanner.plan(allRuns(), TestInputs.shardEstimates(), ShardPlanner.SHARDS);
+		}
+		return shardPlan;
+	}
+
+	// The search terms of one test that belong to a shard (shard == null: all of them).
+	public static List<String> termsInShard(String testName, Integer shard) {
+		List<String> terms = TestInputs.termsFor(testName);
+		if (shard == null) {
+			return terms;
+		}
+		return terms.stream().filter(term -> shard.equals(shardPlan().get(testName + "|" + term))).collect(Collectors.toList());
+	}
 
 	// A test that reads no cards at all has found nothing to judge.
 	private static final String EXPECT_CARDS = "At least one card was read";
@@ -63,7 +91,7 @@ public class CardFilterChecks extends BaseTest {
 	// parallel = true: the terms of one test run side by side, as many as data-provider-thread-count in the suite file says (2).
 	@DataProvider(name = "SearchTerms", parallel = true)
 	public Object[][] searchTerms(Method testMethod) {
-		List<String> terms = TestInputs.termsFor(testMethod.getName());
+		List<String> terms = termsInShard(testMethod.getName(), ShardPlanner.parseShard(ConfigManager.get("cardChecks.shard"), ShardPlanner.SHARDS));
 		String only = ConfigManager.get("cardChecks.terms");
 		if (only != null && !only.isBlank()) {
 			List<String> wanted = Arrays.stream(only.split(",")).map(String::trim).filter(t -> !t.isEmpty()).collect(Collectors.toList());
@@ -81,28 +109,28 @@ public class CardFilterChecks extends BaseTest {
 	// FILTERS CHECKED ON THE CARDS
 	// ---------------------------------------------------------------------------------------------
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardBrandsReviewsDelivery", "CardChecks" }, description = "Brands filter, checked on the cards")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Brands filter, checked on the cards")
 	public void brandsFilterCheckedOnTheCards(String searchTerm) throws InterruptedException {
 		checkCardRule(searchTerm, CardChecks.BRANDS);
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardBrandsReviewsDelivery", "CardChecks" }, description = "Customer Reviews filter, checked on the cards")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Customer Reviews filter, checked on the cards")
 	public void customerReviewsFilterCheckedOnTheCards(String searchTerm) throws InterruptedException {
 		checkCardRule(searchTerm, CardChecks.CUSTOMER_REVIEWS);
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardBrandsReviewsDelivery", "CardChecks" }, description = "Eligible for Free Delivery filter, checked on the cards")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Eligible for Free Delivery filter, checked on the cards")
 	public void freeDeliveryFilterCheckedOnTheCards(String searchTerm) throws InterruptedException {
 		checkCardRule(searchTerm, CardChecks.FREE_DELIVERY);
 	}
 
 	// Loose rule and a low threshold, because the printed discount is not always the one the filter uses (see CardChecks.DISCOUNT).
-	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "Discount filter, checked on the cards")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Discount filter, checked on the cards")
 	public void discountFilterCheckedOnTheCards(String searchTerm) throws InterruptedException {
 		checkCardRule(searchTerm, CardChecks.DISCOUNT);
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "Price range filter, checked on the cards")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Price range filter, checked on the cards")
 	public void priceRangeFilterCheckedOnTheCards(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Price range filter, checked on the cards",
 				searchTerm + " Price: every range is applied; the URL and both sliders show the range, and every card price is inside it");
@@ -142,7 +170,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertAll();
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "price, M.R.P. and printed discount of each card agree")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "price, M.R.P. and printed discount of each card agree")
 	public void cardSelfCheck(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": price, M.R.P. and printed discount of each card agree",
 				searchTerm + " card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least " + share("selfCheck") + " of the cards must agree");
@@ -164,7 +192,7 @@ public class CardFilterChecks extends BaseTest {
 	// FILTERS AND FACTS CHECKED ON THE PRODUCT PAGES
 	// ---------------------------------------------------------------------------------------------
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardTopBrandsPayOnDelivery", "CardChecks" }, description = "Pay On Delivery filter, checked on the product pages")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Pay On Delivery filter, checked on the product pages")
 	public void payOnDeliveryFilterCheckedOnTheProductPages(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Pay On Delivery filter, checked on the product pages",
 				searchTerm + " Pay On Delivery: the filter is applied; at least " + share("payOnDelivery") + " of the product pages read must show the Pay on Delivery card (a product that cannot be shipped to the location is not judged)");
@@ -194,7 +222,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertAll();
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardTopBrandsPayOnDelivery", "CardChecks" }, description = "Top Brands filter, checked on the product pages")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Top Brands filter, checked on the product pages")
 	public void topBrandsFilterCheckedOnTheProductPages(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Top Brands filter, checked on the product pages",
 				searchTerm + " Top Brands: the filter is applied; at least " + share("topBrand") + " of the product pages read must show the Top Brand card (a product that cannot be shipped to the location is not judged)");
@@ -229,11 +257,11 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertAll();
 	}
 
-	// How reliable the Seller filter is has not been settled yet, so a seller that does not match is reported, not failed.
-	@Test(dataProvider = "SearchTerms", groups = { "CardSeller", "CardChecks" }, description = "Seller filter, checked on the product pages")
+	// A product page that was read and shows no matching seller fails the option (cardChecks.threshold.seller, J3); a page that could not be read is not judged.
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "Seller filter, checked on the product pages")
 	public void sellerFilterCheckedOnTheProductPages(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": Seller filter, checked on the product pages",
-				searchTerm + " Seller: each option is applied; the product must be sold by that seller in the buy box or in another offer (reported, not failed)");
+				searchTerm + " Seller: each option is applied; every product page read must show that seller in the buy box or in another offer (at least " + share("seller") + " of the pages read; a page not read is not judged)");
 		SoftAssert soft = new SoftAssert();
 		ProductListingPage productPage = new ProductListingPage();
 		GenericUtility genericUtility = new GenericUtility();
@@ -255,6 +283,7 @@ public class CardFilterChecks extends BaseTest {
 			saved.add(savedOption(result.option, products));
 			List<Judged> verdicts = products.stream().map(product -> CardChecks.sellerVerdict(product, result.option)).collect(Collectors.toList());
 			CardChecks.logSellerResult(searchTerm + " Seller", result.option, verdicts);
+			CardChecks.checkSeller(soft, searchTerm + " Seller", result.option, verdicts);
 			judged.addAll(verdicts);
 		}
 		CardChecks.saveCollected(searchTerm, "Seller pages", saved);
@@ -268,7 +297,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertAll();
 	}
 
-	@Test(dataProvider = "SearchTerms", groups = { "CardRatingPriceDiscountSelfCheck", "CardChecks" }, description = "rating on the card equals the rating on the product page")
+	@Test(dataProvider = "SearchTerms", groups = { "CardChecks" }, description = "rating on the card equals the rating on the product page")
 	public void ratingOnTheCardEqualsRatingOnTheProductPage(String searchTerm) throws InterruptedException {
 		start(searchTerm + ": rating on the card equals the rating on the product page",
 				searchTerm + " rating: the rating on the card equals the rating on the product page (within 0.1); at least " + share("cardRating") + " must agree");
@@ -317,7 +346,7 @@ public class CardFilterChecks extends BaseTest {
 		soft.assertEquals(cardFilterFlows.notAppliedOptions, new ArrayList<String>(), "Options not applied");
 		for (OptionCards result : results) {
 			List<Judged> judged = result.cards.stream()
-					.map(card -> new Judged(shorten(card.title, 50), rule.judge(result.option, card)))
+					.map(card -> new Judged(rule.itemName(card), rule.judge(result.option, card)))
 					.collect(Collectors.toList());
 			CardChecks.checkShare(soft, searchTerm + " " + heading + " '" + result.option + "'", judged, rule.key);
 		}

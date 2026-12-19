@@ -552,7 +552,7 @@ public class CardFilterFlows extends BasePage {
 		// The M.R.P. of the first offer, from the card text, so it pairs with the main price and the printed discount (a card with a
 		// second "Get it faster" offer has a second M.R.P. further down: Card #50, Motorola G06 Power). The block lookup is the fallback.
 		card.mrp = CardChecks.firstMrp(card.cardText);
-		if (card.mrp.isEmpty()) {
+		if (card.mrp.isEmpty() && !card.cardText.contains("M.R.P")) {   // the block lookup only when the text has no M.R.P. label at all (never a second offer's, J7)
 			card.mrp = partText(element, productPage.cardMrpBy);
 		}
 

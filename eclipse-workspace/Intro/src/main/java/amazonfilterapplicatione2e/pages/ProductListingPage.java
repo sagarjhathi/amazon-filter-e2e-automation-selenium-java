@@ -350,7 +350,7 @@ public class ProductListingPage extends  BasePage{
 
 	// A text as an XPath string. A plain name gets quotes around it; a name that holds a quote is wrapped in the other
 	// kind of quote; a name with both kinds is built with concat().
-	private String xpathLiteral(String text) {
+	private static String xpathLiteral(String text) {
 		if (!text.contains("'")) {
 			return "'" + text + "'";
 		}
@@ -407,7 +407,15 @@ public class ProductListingPage extends  BasePage{
 	// THE HEADING OF A FILTER, found by one of its options. The heading of Top Brands changes with the search
 	// ("Cell Phone Brands" for mobiles), so it is found by the option, not by name.
 	public By headingOfOptionBy(String option) {
-		return By.xpath("//div[@id='s-refinements']//div[@role='group'][.//li//a[normalize-space(.)=" + xpathLiteral(option) + "]]/div[@role='heading']//span");
+		return By.xpath(headingOfOptionXpath(option));
+	}
+
+	// The INNERMOST group that holds a link to the option, and the heading inside it (the same idea as the TypeScript twin's
+	// group filter with a link, then .last()). A group that holds a smaller group with the same link (a container of the whole left
+	// navigation) is left out by the not(...) part, so it can never win. No CSS class is used. Public and static so a unit test can read it.
+	public static String headingOfOptionXpath(String option) {
+		String link = ".//a[normalize-space(.)=" + xpathLiteral(option) + " or @aria-label=" + xpathLiteral("Apply the filter " + option + " to narrow results") + "]";
+		return "(//div[@id='s-refinements']//div[@role='group'][" + link + "][not(.//div[@role='group'][" + link + "])])[1]/div[@role='heading']//span";
 	}
 
 	// A PRODUCT PAGE (one product opened in its own tab). The title is productNameIndividualPage.

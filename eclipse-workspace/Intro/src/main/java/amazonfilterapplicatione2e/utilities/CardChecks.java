@@ -32,17 +32,33 @@ public class CardChecks {
 
 	// ---- Run settings (UtilData.properties, or -D on the command line) ----
 
+	// A limit on the cards or product pages a check opens. A blank value, "all", or anything that is not a whole number from 1 up means
+	// every card on the listing (Integer.MAX_VALUE); a whole number caps it, so an explicit -D value still wins. More page opens raise the
+	// chance of Amazon 503 pages, so a smaller number is the way to a lighter run.
+	public static int limitOf(String value) {
+		if (value != null) {
+			try {
+				int number = Integer.parseInt(value.trim());
+				if (number >= 1) {
+					return number;
+				}
+			} catch (NumberFormatException e) {
+				// "all", blank or text: every card
+			}
+		}
+		return Integer.MAX_VALUE;
+	}
+
 	public static int sellerProducts() {
-		return ConfigManager.getInt("sellerProductsPerOption", 5);   // product pages opened per Seller option
+		return limitOf(ConfigManager.get("sellerProductsPerOption"));   // product pages opened per Seller option
 	}
 
 	public static int badgeProducts() {
-		String value = ConfigManager.get("badgeProducts");           // per Top Brands / Pay on Delivery; "all" or blank means every card
-		return value == null || value.isBlank() || value.equalsIgnoreCase("all") ? Integer.MAX_VALUE : Integer.parseInt(value.trim());
+		return limitOf(ConfigManager.get("badgeProducts"));             // per Top Brands / Pay on Delivery
 	}
 
 	public static int ratingProducts() {
-		return ConfigManager.getInt("ratingProducts", 8);            // for the rating check
+		return limitOf(ConfigManager.get("ratingProducts"));            // for the rating check
 	}
 
 
@@ -123,15 +139,28 @@ public class CardChecks {
 		return number.find() ? Double.parseDouble(number.group().replace(",", "")) : Double.NaN;
 	}
 
-	// The M.R.P. of the FIRST offer on a card, read from the card text: "₹12,299 M.R.P: ₹19,999 (39% off) ... Get it faster ₹12,989 M.R.P: ₹13,999"
-	// gives "₹19,999". The first offer is the one the main price and the printed discount belong to; a second offer further down
-	// has its own M.R.P. A unit price such as "(₹49,900/100 g)" has no "M.R.P:" in front of it, so it is never taken. "" when there is none.
+	private static final Pattern PRICE = Pattern.compile("₹\\s?[\\d,]+(?:\\.\\d+)?");
+	// What may follow the main price: any unit prices in brackets, then "M.R.P:" and its amount.
+	private static final Pattern MRP_RIGHT_AFTER = Pattern.compile("^\\s*(?:\\(₹[^)]*/[^)]*\\)\\s*)*M\\.R\\.P:?\\s*(₹\\s?[\\d,]+(?:\\.\\d+)?)");
+
+	// The M.R.P. of the MAIN offer of a card, read from the card text: "₹12,299 M.R.P: ₹19,999 (39% off) ... Get it faster ₹12,989 M.R.P: ₹13,999"
+	// gives "₹19,999". The main price is the first price that is not an M.R.P. and not a unit price in brackets; its M.R.P. is the one that
+	// comes right after it (a unit price such as "(₹49,900/100 g)" in between is skipped). A second offer's M.R.P. is never used: when the main
+	// offer prints none, the result is "" (the card has no M.R.P.), even if a second offer has one. Same rule as the TypeScript twin (J7).
 	public static String firstMrp(String cardText) {
 		if (cardText == null) {
 			return "";
 		}
-		Matcher mrp = Pattern.compile("M\\.R\\.P:?\\s*(₹\\s?[\\d,]+(?:\\.\\d+)?)").matcher(cardText);
-		return mrp.find() ? mrp.group(1).replaceAll("\\s+", "") : "";
+		Matcher price = PRICE.matcher(cardText);
+		while (price.find()) {
+			String before = cardText.substring(Math.max(0, price.start() - 12), price.start());
+			if (before.matches("(?s).*(M\\.R\\.P:?\\s*|\\()$")) {
+				continue;   // the price of an M.R.P., or the inside of a unit price: not the main price
+			}
+			Matcher mrp = MRP_RIGHT_AFTER.matcher(cardText.substring(price.end()));
+			return mrp.find() ? mrp.group(1).replaceAll("\\s+", "") : "";
+		}
+		return "";
 	}
 
 	// A brand or seller name without the "..." Amazon puts at the end of a long one.
@@ -155,12 +184,23 @@ public class CardChecks {
 		public final String key;           // the name of this check in the settings (cardChecks.threshold.<key>)
 		public final String description;
 		private final java.util.function.BiFunction<String, Card, Verdict> rule;
+		private final java.util.function.Function<Card, String> nameOf;   // how an item of this check is named in a failure message
 
 		CardRule(String heading, String key, String description, java.util.function.BiFunction<String, Card, Verdict> rule) {
+			this(heading, key, description, rule, card -> shorten(card.title, 50));
+		}
+
+		CardRule(String heading, String key, String description, java.util.function.BiFunction<String, Card, Verdict> rule,
+				java.util.function.Function<Card, String> nameOf) {
 			this.heading = heading;
 			this.key = key;
 			this.description = description;
 			this.rule = rule;
+			this.nameOf = nameOf;
+		}
+
+		public String itemName(Card card) {
+			return nameOf.apply(card);
 		}
 
 		// Read from the settings each time, so a -D on the command line is always seen.
@@ -179,7 +219,9 @@ public class CardChecks {
 
 	public static final CardRule CUSTOMER_REVIEWS = new CardRule("Customer Reviews", "customerReviews",
 			"the card's rating is at least the option's stars",
-			(option, card) -> card.rating.isEmpty() ? Verdict.NO_VALUE : firstNumber(card.rating) >= firstNumber(option) ? Verdict.FITS : Verdict.DOES_NOT_FIT);
+			(option, card) -> card.rating.isEmpty() ? Verdict.NO_VALUE : firstNumber(card.rating) >= firstNumber(option) ? Verdict.FITS : Verdict.DOES_NOT_FIT,
+				// "title (rating text)", so a failure shows why; this filter only (J4)
+				card -> shorten(card.title, 50) + " (" + (card.rating.isEmpty() ? "no rating" : card.rating) + ")");
 
 	public static final CardRule FREE_DELIVERY = new CardRule("Eligible for Free Delivery", "freeDelivery",
 			"the card prints a \"FREE delivery\" line",
@@ -260,9 +302,19 @@ public class CardChecks {
 		boolean sold = (!product.seller.isEmpty() && sameSeller(product.seller, option))
 				|| product.offerSellers.stream().anyMatch(seller -> sameSeller(seller, option));
 		boolean noSeller = product.seller.isEmpty() && product.offerSellers.isEmpty();
-		String what = product.asin + " (" + option + ", page shows '" + product.seller + "')";
+		String what = product.asin + " (" + option + ", buy box '" + product.seller + "', offers " + product.offerSellers + ")";
 		Verdict verdict = !product.problem.isEmpty() || noSeller ? Verdict.NO_VALUE : sold ? Verdict.FITS : Verdict.DOES_NOT_FIT;
 		return new Judged(what, verdict);
+	}
+
+	// The Seller check of ONE option: the share of the pages read that are sold by the option's seller must reach cardChecks.threshold.seller
+	// (1.0 by default: one page that was read and shows no matching seller fails the option). Pages that could not be read are not judged.
+	// An option where no page could be judged is left out here; the test still needs at least one page read (it fails otherwise).
+	public static void checkSeller(SoftAssert soft, String label, String option, List<Judged> verdicts) {
+		boolean anyJudged = verdicts.stream().anyMatch(item -> item.verdict != Verdict.NO_VALUE);
+		if (anyJudged) {
+			checkShare(soft, label + " '" + option + "'", verdicts, "seller");
+		}
 	}
 
 	// The rating on the card and on the product page: both print "N out of 5 stars", and a difference of one tenth is rounding.
@@ -357,13 +409,13 @@ public class CardChecks {
 		}
 	}
 
-	// The Seller test does not fail, so its result goes to the log: per option how many products are sold by that seller, and which are not.
+	// The result of one Seller option goes to the log: how many products are sold by that seller, and which are not (checkSeller judges it).
 	public static void logSellerResult(String label, String option, List<Judged> judged) {
 		long fits = judged.stream().filter(item -> item.verdict == Verdict.FITS).count();
 		long other = judged.stream().filter(item -> item.verdict == Verdict.DOES_NOT_FIT).count();
 		long unread = judged.stream().filter(item -> item.verdict == Verdict.NO_VALUE).count();
 		String testName = ThreadContext.get("testName");
-		log.info("[{}] CHECK {} '{}': {} of {} product(s) sold by that seller, {} sold by another, {} unread or with no seller (reported, not failed)",
+		log.info("[{}] CHECK {} '{}': {} of {} product(s) sold by that seller, {} sold by another, {} unread or with no seller (not judged)",
 				testName, label, option, fits, judged.size(), other, unread);
 		List<String> different = judged.stream().filter(item -> item.verdict == Verdict.DOES_NOT_FIT).map(item -> item.what).collect(Collectors.toList());
 		if (!different.isEmpty()) {
