@@ -18,6 +18,7 @@ import com.google.gson.reflect.TypeToken;
 //   filterCoverage.json for each filter, the search terms it applies to. A test runs only for those terms.
 //   filterHeadings.json only the headings that differ from the filter's own name, per search term
 //                       (Amazon calls the same filter "HDD Size" on laptops and "Storage Capacity" on phones).
+//   shardEstimates.json seconds per card test run ("method|term"), used to share the runs between the CI shards (utilities/ShardPlanner)
 //   enabledTests.json   for each filter, true or false: false switches that test off (no run for any search term).
 //                       It is not a skip: nothing is registered, so the report shows no entry for it. A filter missing from the file is ON.
 //
@@ -66,6 +67,8 @@ public class TestInputs {
 	private static final Map<String, Map<String, String>> HEADINGS = read("data/filterHeadings.json", new TypeToken<Map<String, Map<String, String>>>() { }.getType());
 	private static final Map<String, Boolean> ENABLED = read("data/enabledTests.json", new TypeToken<Map<String, Boolean>>() { }.getType());
 
+	private static final Map<String, Integer> SHARD_ESTIMATES = read("data/shardEstimates.json", new TypeToken<Map<String, Integer>>() { }.getType());
+
 	private static <T> T read(String file, Type type) {
 		try (InputStream in = TestInputs.class.getClassLoader().getResourceAsStream(file)) {
 			if (in == null) {
@@ -112,4 +115,5 @@ public class TestInputs {
 	public static Map<String, List<String>> coverage() { return COVERAGE; }
 	public static Map<String, Map<String, String>> headings() { return HEADINGS; }
 	public static Map<String, Boolean> enabledTests() { return ENABLED; }
+	public static Map<String, Integer> shardEstimates() { return SHARD_ESTIMATES; }
 }
