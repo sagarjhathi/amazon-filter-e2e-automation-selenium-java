@@ -9,7 +9,13 @@ on:
       - master
   workflow_dispatch:
   schedule:
-    - cron: "57 19 * * *"   # 19:57 UTC = 1:27 AM IST daily (same time as card-checks.yml, owner's choice 2026-12-11)
+    - cron: "37 18 * * *"   # 18:37 UTC = 12:07 AM IST daily. card-checks.yml starts at 19:27 UTC so the two do not hit amazon.in together (D70, reverses the same-time choice of 2026-12-11)
+
+# A newer push or pull request update to the same ref cancels the older, now outdated run (a cancelled run publishes no report for its commit).
+# The nightly run (fixed group) and a manual run (a group of its own per run) are never cancelled by a push (D70).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'nightly' || github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 permissions:
   contents: read   # only the publish job writes (it sets its own permissions below)
@@ -127,11 +133,12 @@ jobs:
       - name: Run Maven Tests
         working-directory: ${{ env.WORKDIR }}
         run: mvn test -Dgroups=${{ matrix.group }}
-        # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step, and the steps below still run (if: always())
+        # A failed test fails this step and therefore the shard job, so the run turns red (D69, as in the TypeScript twin). The steps below
+        # still run (if: always()): the reports are uploaded here and published by the publish job, which also runs after a failed shard.
+        # Time limit of the test step alone (B-1, D56). When it is hit, the step fails and the steps below still run (if: always())
         # and upload what exists: the Allure results of the finished tests, and the Extent report (flushed after every test).
         # 40 minutes: below the job limit (45) and above a nightly run (about 33 minutes). The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
         timeout-minutes: 40
-        continue-on-error: true
        
 
       - name: Find latest run folder

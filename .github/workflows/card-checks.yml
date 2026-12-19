@@ -3,7 +3,7 @@ name: Card checks
 # Runs only tests/CardFilterChecks (src/test/runners/CardFilterChecks.xml), in 4 shards shared by run time (ShardPlanner, data/shardEstimates.json): one job per shard number.
 # Each test gets its search terms from data/filterCoverage.json; 2 terms run at a time inside a shard.
 # Runs on a push to master, on a pull request to master (reports built and downloadable, nothing published), by hand (Actions > Card checks > Run workflow),
-# and nightly at 19:57 UTC (1:27 AM IST), the same time as main-suite.yml.
+# and nightly at 19:27 UTC (12:57 AM IST), 50 minutes after main-suite.yml so the two do not hit amazon.in together (D70).
 # Only runs on master that are not pull requests publish to gh-pages (the report job): push, nightly, and manual runs started on master.
 # Pull requests and manual runs on other branches build the reports and upload them as the artifact card-checks-site, but publish nothing.
 # Jobs: check (compile + unit tests) -> card-checks (one job per shard) -> report (merged Allure report + one site, published to gh-pages).
@@ -14,9 +14,15 @@ on:
     branches: [master]
   workflow_dispatch:
   schedule:
-    # 19:57 UTC = 1:27 AM IST daily. Off the hour on purpose (GitHub can delay or drop runs at the start of an hour).
-    # main-suite.yml uses the same time (owner's choice 2026-12-11), so the two can hit amazon.in together.
-    - cron: "57 19 * * *"
+    # 19:27 UTC = 12:57 AM IST daily. Off the hour on purpose (GitHub can delay or drop runs at the start of an hour).
+    # main-suite.yml starts at 18:37 UTC (D70, reverses the same-time choice of 2026-12-11).
+    - cron: "27 19 * * *"
+
+# A newer push or pull request update to the same ref cancels the older, now outdated run (a cancelled run publishes no report for its commit).
+# The nightly run (fixed group) and a manual run (a group of its own per run) are never cancelled by a push (D70).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'nightly' || github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -53,6 +59,28 @@ jobs:
         run: mvn -q test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"
         working-directory: ${{ env.WORKDIR }}
 
+  # Only when the compile or the unit tests failed (failure(), not "not success": a cancelled run is not a failure to fix).
+  notify-check-failed:
+    needs: check
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Notify Discord – Checks failed
+        continue-on-error: true   # a missing secret (fork PR, Dependabot) or an unreachable webhook must not turn the job red
+        shell: bash
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
+          commit_short="${GITHUB_SHA:0:7}"
+
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"❌ **Card checks** ($BRANCH): checks failed\n The compile or the unit tests failed, so no browser tests were run.\n Triggered by: $ACTOR\n Commit: \`$commit_short\`\n Time: $timestamp\n [View Run]($RUN_URL)\"}" "$DISCORD_WEBHOOK"
+
   # One job per shard (-DcardChecks.shard=N): runs the card test runs (a test on one search term) that the plan gives that shard and uploads its report, logs and what was read.
   # The plan puts the longest runs first, each into the shard with the least total (Seller runs are long and are spread over all four). Regroup when a shard is more than 25 percent over the mean.
   card-checks:
@@ -65,7 +93,7 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     env:
-      IS_CRON: ${{ github.event_name == 'schedule' }}   # same as main-suite.yml: "true" only for the nightly cron (19:57 UTC). The card checks use the same run size either way for now (both runForAllFilterOptions keys are true)
+      IS_CRON: ${{ github.event_name == 'schedule' }}   # same as main-suite.yml: "true" only for the nightly cron (19:27 UTC). The card checks use the same run size either way for now (both runForAllFilterOptions keys are true)
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -79,6 +107,22 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           cache: maven
 
+      - name: Notify Discord – Start of Card Checks
+        if: always()
+        continue-on-error: true   # a missing secret (fork PR, Dependabot) or an unreachable webhook must not turn the job red
+        shell: bash
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+          SHARD: ${{ matrix.shard }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
+
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"**Card Checks Started - shard $SHARD/4**\n Triggered by: $ACTOR\n Branch: $BRANCH\n Start Time: $timestamp\n [View Run]($RUN_URL)\"}" "$DISCORD_WEBHOOK"
+
       - name: Build project
         run: mvn clean compile
         working-directory: ${{ env.WORKDIR }}
@@ -86,10 +130,11 @@ jobs:
       - name: Run the card filter checks of one shard
         working-directory: ${{ env.WORKDIR }}
         run: mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-DcardChecks.shard=${{ matrix.shard }}"
-        # Time limit of the test step alone (B-1, D56). When it is hit, GitHub stops this step and the steps below still run (if: always()).
+        # A failed check fails this step and therefore the shard job, so the run turns red (D69, as in the TypeScript twin). The steps below
+        # still run (if: always()): the reports are uploaded here and published by the report job, which also runs after a failed shard.
+        # Time limit of the test step alone (B-1, D56). When it is hit, the step fails and the steps below still run (if: always()).
         # 55 minutes: a shard is estimated at about 23 minutes now that every card is opened (J2, D65), and the job limit is 75. The 3-minute trial on 2026-12-11 showed the cut works (D56, B-46).
         timeout-minutes: 55
-        continue-on-error: true   # a failed check is a result: the reports are still uploaded below
 
       - name: Find latest run folder
         if: always()
@@ -287,3 +332,35 @@ jobs:
           gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate \
             --jq '.artifacts[] | select(.name | test("^card-checks-([A-Za-z0-9-]+-report|allure-results-[A-Za-z0-9-]+)$")) | .id' |
             xargs -I{} gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/{}"
+
+      # Last step. Says how the tests ended and whether the reports were published (the hub is only updated on master, not for pull requests).
+      - name: Notify Discord – Card Checks Report Publish
+        if: always()
+        continue-on-error: true   # a missing secret (fork PR, Dependabot) or an unreachable webhook must not turn the job red
+        shell: bash
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # Passed through env, not written into the script: a branch name can contain shell syntax.
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          JOB_STATUS: ${{ job.status }}
+          TESTS_RESULT: ${{ needs.card-checks.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HUB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          if [ "$TESTS_RESULT" = "success" ]; then emoji="✅"; elif [ "$TESTS_RESULT" = "failure" ]; then emoji="❌"; else emoji="⚠️"; fi
+          if [ "$EVENT_NAME" != "pull_request" ] && [ "$REF" = "refs/heads/master" ]; then
+            if [ "$JOB_STATUS" = "success" ]; then
+              publishLine="Reports published: [Report hub]($HUB_URL)"
+            else
+              publishLine="Report publish FAILED: the reports were not published."
+            fi
+          else
+            publishLine="Not published (not master or a pull request). The reports are artifacts on the run page."
+          fi
+          timestamp=$(TZ='IST-5:30' date +"%Y-%m-%d %I:%M %p IST")
+          commit_short="${GITHUB_SHA:0:7}"
+
+          curl -H "Content-Type: application/json" -X POST -d "{\"content\": \"$emoji **Card Checks Report Publish** ($BRANCH): tests $TESTS_RESULT\n $publishLine\n Triggered by: $ACTOR\n Commit: \`$commit_short\`\n Completed at: $timestamp\n [View Full Run Details]($RUN_URL)\"}" "$DISCORD_WEBHOOK"
