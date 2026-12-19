@@ -491,6 +491,43 @@ public class CardChecksTest {
 		}
 	}
 
+	// Live run 2026-12-19: the offers panel timed out (offers []), and the page was counted as another seller. It was not read.
+	@Test
+	public void aPageWhoseOffersCouldNotBeReadIsNotJudged() {
+		SellerFacts page = new SellerFacts();
+		page.asin = "B0HL3QKN1K";
+		page.seller = "SUPREME-TRADES";
+		page.offersComplete = false;
+		Assert.assertEquals(CardChecks.sellerVerdict(page, "RST Digital").verdict, Verdict.NO_VALUE);
+	}
+
+	// Live run 2026-12-19: the panel said 14 other options and 11 sellers were read; the seller was further down the list.
+	@Test
+	public void aCutShortOffersListStillFitsWhenTheSellerIsInIt() {
+		SellerFacts page = new SellerFacts();
+		page.asin = "B09BB8DQKN";
+		page.seller = "GLOBAL WORLD INFOS";
+		page.offerSellers = Arrays.asList("GLOBAL WORLD INFOS", "seller_hub", "ONETIMEOFFER");
+		page.offersComplete = false;
+		Assert.assertEquals(CardChecks.sellerVerdict(page, "ONETIMEOFFER").verdict, Verdict.FITS);
+	}
+
+	@Test
+	public void aCompleteOffersListWithoutTheSellerStillDoesNotFit() {
+		SellerFacts page = new SellerFacts();
+		page.asin = "B0HFULL";
+		page.seller = "Appario";
+		page.offerSellers = Arrays.asList("Appario", "Cloudtail");
+		Assert.assertEquals(CardChecks.sellerVerdict(page, "RST Digital").verdict, Verdict.DOES_NOT_FIT);
+	}
+
+	@Test
+	public void theOfferCountIsTheFirstNumberInThePanelText() {
+		Assert.assertEquals(main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.numberIn("14 other options"), 14);
+		Assert.assertEquals(main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.numberIn("1 other option"), 1);
+		Assert.assertEquals(main.java.amazonfilterapplicatione2e.flows.ProductPageFlows.numberIn(""), 0);
+	}
+
 	@Test
 	public void sellerItemTextShowsTheBuyBoxAndTheOffers() {
 		SellerFacts page = new SellerFacts();

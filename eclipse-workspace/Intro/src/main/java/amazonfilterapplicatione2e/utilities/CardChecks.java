@@ -303,7 +303,9 @@ public class CardChecks {
 				|| product.offerSellers.stream().anyMatch(seller -> sameSeller(seller, option));
 		boolean noSeller = product.seller.isEmpty() && product.offerSellers.isEmpty();
 		String what = product.asin + " (" + option + ", buy box '" + product.seller + "', offers " + product.offerSellers + ")";
-		Verdict verdict = !product.problem.isEmpty() || noSeller ? Verdict.NO_VALUE : sold ? Verdict.FITS : Verdict.DOES_NOT_FIT;
+		// A seller that is not in the offers read says nothing when the offers list was cut short or could not be read.
+		boolean offersUnknown = !sold && !product.offersComplete;
+		Verdict verdict = !product.problem.isEmpty() || noSeller || offersUnknown ? Verdict.NO_VALUE : sold ? Verdict.FITS : Verdict.DOES_NOT_FIT;
 		return new Judged(what, verdict);
 	}
 
