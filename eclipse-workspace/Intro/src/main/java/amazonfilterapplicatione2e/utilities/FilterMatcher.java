@@ -142,6 +142,12 @@ public class FilterMatcher {
 			// No row: nothing can be judged, so the product is not checked (the test counts it as skipped, not as a mismatch).
 			return new MatchResult(Status.UNKNOWN, "");
 		}
+		// IPS and LED are kinds of LCD panel, and Amazon's row often gives only "LCD" (the page cannot tell an IPS or LED panel from another LCD),
+		// so a row that says "lcd" fits the filters "ips" and "led". The other direction stays a mismatch: "lcd" is not found in a row that says only "led".
+		String wanted = filter == null ? "" : filter.trim().toLowerCase();
+		if ((wanted.equals("ips") || wanted.equals("led")) && hasWord(rowValue, "lcd")) {
+			return new MatchResult(Status.MATCH, rowValue);
+		}
 		return new MatchResult(hasWord(rowValue, filter) ? Status.MATCH : Status.MISMATCH, rowValue);
 	}
 

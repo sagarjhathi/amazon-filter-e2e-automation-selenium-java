@@ -320,6 +320,21 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.deliveryVerdict("Phone\nFREE delivery Thu, 3 Dec", allowed), Verdict.FITS);
 	}
 
+	// Card text has no space between its blocks: "TodayAdd to cart". A capital letter after the part is fine (same-day delivery is real).
+	@Test
+	public void deliveryVerdictAcceptsAPartFollowedByACapitalLetter() {
+		java.util.Set<String> today = new java.util.HashSet<>(Arrays.asList("Today", "20 Dec"));
+		Assert.assertEquals(CardChecks.deliveryVerdict("FREE delivery Sun, 20 DecOr fastest delivery TodayAdd to cart", today), Verdict.FITS);
+	}
+
+	// A lowercase letter or a digit after the part is a different word or date.
+	@Test
+	public void deliveryVerdictRejectsAPartFollowedByALetterOrDigit() {
+		Assert.assertEquals(CardChecks.deliveryVerdict("FREE delivery Sun, 20 December", java.util.Collections.singleton("20 Dec")), Verdict.DOES_NOT_FIT);
+		Assert.assertEquals(CardChecks.deliveryVerdict("FREE delivery Tomorrows", java.util.Collections.singleton("Tomorrow")), Verdict.DOES_NOT_FIT);
+		Assert.assertEquals(CardChecks.deliveryVerdict("FREE delivery 12 Dec2", java.util.Collections.singleton("12 Dec")), Verdict.DOES_NOT_FIT);
+	}
+
 	// Card #50, Motorola G06 Power: a second "Get it faster" offer has its own M.R.P.; the first offer's M.R.P. goes with the main price.
 	@Test
 	public void firstMrpTakesTheFirstOffer() {

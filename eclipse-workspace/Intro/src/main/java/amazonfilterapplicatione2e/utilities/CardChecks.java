@@ -212,8 +212,10 @@ public class CardChecks {
 	}
 
 	// True when the part stands alone in the text: "3 Dec" is not found inside "13 Dec", and "Today" not inside "Todays".
+	// A capital letter may follow the part, because the blocks of a card come with no space between them
+	// ("...delivery TodayAdd to cart"); a lowercase letter or a digit may not ("Tomorrows", "12 Dec2"). The text is used as it is (not lower-cased).
 	private static boolean hasWholePart(String text, String part) {
-		return java.util.regex.Pattern.compile("(?<!\\w)" + java.util.regex.Pattern.quote(part) + "(?!\\w)").matcher(text).find();
+		return java.util.regex.Pattern.compile("(?<!\\w)" + java.util.regex.Pattern.quote(part) + "(?![a-z0-9])").matcher(text).find();
 	}
 
 	// The price of the card is inside the range. A side that is open (null) has no limit.

@@ -119,11 +119,16 @@ public class FilterMatcherTest {
 		assertEquals(displayType("oled", "tv", "display type oled panel"), Status.MATCH);
 	}
 
-	// Decision D52: the Display Type row is the only source, and the words are compared as they are.
+	// Decision D52 (amended for IPS and LED, D60): the Display Type row is the only source. IPS and LED are kinds of LCD, so a row that says
+	// "lcd" fits them; the other direction ("lcd" against a row that says only "led") and every other word stay a mismatch.
 	@Test
-	public void ledAndLcdAreDifferentPanels() {
-		assertEquals(displayType("led", "tv", "display type lcd"), Status.MISMATCH);
-		assertEquals(displayType("lcd", "tv", "display type led"), Status.MISMATCH);
+	public void ipsAndLedFitAnLcdRowButNotTheOtherWayRound() {
+		assertEquals(displayType("led", "tv", "display type lcd"), Status.MATCH);
+		assertEquals(displayType("ips", "tv", "display type lcd"), Status.MATCH);
+		assertEquals(displayType("oled", "tv", "display type lcd"), Status.MISMATCH);
+		assertEquals(displayType("amoled", "tv", "display type lcd"), Status.MISMATCH);
+		assertEquals(displayType("ips", "tv", "display type oled"), Status.MISMATCH);
+		assertEquals(displayType("lcd", "tv", "display type led"), Status.MISMATCH);   // this direction stays
 		assertEquals(displayType("led", "tv", "display type oled"), Status.MISMATCH);
 		assertEquals(displayType("lcd", "tv", "display type lcd"), Status.MATCH);
 	}
