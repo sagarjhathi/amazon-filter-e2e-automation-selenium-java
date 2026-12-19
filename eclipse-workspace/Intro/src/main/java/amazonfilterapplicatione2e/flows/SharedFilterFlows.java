@@ -36,6 +36,8 @@ public class SharedFilterFlows extends BasePage {
 
 	// Filter options that did not show as applied after the click. The tests report them (a soft assertion).
 	public List<String> notAppliedOptions = new ArrayList<>();
+	// The folded section of the product page's technical details that the running filter needs ("" = none). Set per call.
+	private String sectionToOpen = "";
 	
 	public SharedFilterFlows() {
 		
@@ -57,6 +59,7 @@ public class SharedFilterFlows extends BasePage {
 		log.info("[{}] Within applyFilterAndValidateProductsWithResult method", ThreadContext.get("testName"));
 
 		notAppliedOptions = new ArrayList<>();
+		sectionToOpen = filterName.equalsIgnoreCase("displaytype") ? "Display" : "";
 
 
 
@@ -206,6 +209,29 @@ public class SharedFilterFlows extends BasePage {
 	}
 
 
+	// The technical details of a product page are folded sections ("Display", "Connectivity", ...). Their rows are not in the page until the
+	// heading is clicked, so the text read before shows only the headings (Main #70 and #72: no "Display Type" row in 186 products).
+	// Opens the section with this heading, if the page has it, and waits for it to show as expanded. No section name: nothing to do.
+	private void openTechnicalDetailsSection(String sectionName) {
+		if (sectionName.isEmpty()) {
+			return;
+		}
+		By header = By.xpath("//div[@id='prodDetails']//a[contains(@class,'a-expander-header')][.//span[normalize-space(text())='" + sectionName + "']]");
+		if (safeAct.safeFindElementIfPresent(header) == null) {
+			log.info("[{}] The technical details have no '{}' section to open", ThreadContext.get("testName"), sectionName);
+			return;
+		}
+		genericUtility.smoothScrollToElement(header);
+		if (safeAct.safeClickIfPresent(header)) {
+			try {
+				wait.until(d -> "true".equals(d.findElement(header).getAttribute("aria-expanded")));
+				log.info("[{}] Opened the '{}' section of the technical details", ThreadContext.get("testName"), sectionName);
+			} catch (Exception e) {
+				log.warn("[{}] The '{}' section did not show as expanded: {}", ThreadContext.get("testName"), sectionName, e.getMessage());
+			}
+		}
+	}
+
 	public Map<String, Object>applyFilterOptionsAndFetchProductDetailsGlobal(
 			 
 		    int productIndex,
@@ -270,6 +296,9 @@ if (productPageLoaded) {
 name = genericUtility.fetchTextWithRetries(productPage.productNameIndividualPage, safeAct);
 String keyFeatures = sectionPresent[1] ? genericUtility.fetchTextWithRetries(productPage.productKeyFeatureBlock, safeAct) : "";
 String about = sectionPresent[2] ? genericUtility.fetchTextWithRetries(productPage.aboutThisItemBulletPoint, safeAct) : "";
+if (sectionPresent[3]) {
+	openTechnicalDetailsSection(sectionToOpen);
+}
 String techDetails = sectionPresent[3] ? genericUtility.fetchTextWithRetries(productPage.technicalDetailsBlockIndividualPage, safeAct) : "";
 
 genericUtility.addFieldIfPresent("title",name ,filterValue,productIndex,productResult);
