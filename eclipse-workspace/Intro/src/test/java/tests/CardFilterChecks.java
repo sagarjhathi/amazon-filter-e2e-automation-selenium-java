@@ -277,15 +277,18 @@ public class CardFilterChecks extends BaseTest {
 		// The product is sold by the option's seller in the buy box or in another offer. An unavailable product has no offer to read, so it is not opened.
 		List<Judged> judged = new ArrayList<>();
 		List<Object> saved = new ArrayList<>();
+		List<SellerFacts> allProducts = new ArrayList<>();
 		for (OptionCards result : results) {
 			List<SellerFacts> products = productPageFlows.readSellers(withMainOffer(result.cards), CardChecks.sellerProducts(),
 					seller -> CardChecks.sameSeller(seller, result.option));
 			saved.add(savedOption(result.option, products));
+			allProducts.addAll(products);
 			List<Judged> verdicts = products.stream().map(product -> CardChecks.sellerVerdict(product, result.option)).collect(Collectors.toList());
 			CardChecks.logSellerResult(searchTerm + " Seller", result.option, verdicts);
 			CardChecks.checkSeller(soft, searchTerm + " Seller", result.option, verdicts);
 			judged.addAll(verdicts);
 		}
+		CardChecks.logSellerSummary(searchTerm + " Seller", allProducts);
 		CardChecks.saveCollected(searchTerm, "Seller pages", saved);
 
 		for (Judged item : judged) {

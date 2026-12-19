@@ -512,6 +512,19 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.sellerVerdict(page, "ONETIMEOFFER").verdict, Verdict.FITS);
 	}
 
+	// The item text says why a page was not judged, so a CI log shows reader trouble apart from Amazon data.
+	@Test
+	public void theItemTextNamesTheReasonWhenTheOffersWereCutShort() {
+		SellerFacts page = new SellerFacts();
+		page.asin = "B0CUT";
+		page.seller = "Appario";
+		page.offerSellers = Arrays.asList("Appario");
+		page.offersComplete = false;
+		page.offersNote = "cut short: 12 of 25 elements";
+		Assert.assertEquals(CardChecks.sellerVerdict(page, "Cloudtail").what, "B0CUT (Cloudtail, buy box 'Appario', offers [Appario], cut short: 12 of 25 elements)");
+		CardChecks.logSellerSummary("Seller", Arrays.asList(page));   // must not throw
+	}
+
 	@Test
 	public void aCompleteOffersListWithoutTheSellerStillDoesNotFit() {
 		SellerFacts page = new SellerFacts();

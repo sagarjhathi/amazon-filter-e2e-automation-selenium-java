@@ -302,7 +302,7 @@ public class CardChecks {
 		boolean sold = (!product.seller.isEmpty() && sameSeller(product.seller, option))
 				|| product.offerSellers.stream().anyMatch(seller -> sameSeller(seller, option));
 		boolean noSeller = product.seller.isEmpty() && product.offerSellers.isEmpty();
-		String what = product.asin + " (" + option + ", buy box '" + product.seller + "', offers " + product.offerSellers + ")";
+		String what = product.asin + " (" + option + ", buy box '" + product.seller + "', offers " + product.offerSellers + (product.offersNote.isEmpty() ? "" : ", " + product.offersNote) + ")";
 		// A seller that is not in the offers read says nothing when the offers list was cut short or could not be read.
 		boolean offersUnknown = !sold && !product.offersComplete;
 		Verdict verdict = !product.problem.isEmpty() || noSeller || offersUnknown ? Verdict.NO_VALUE : sold ? Verdict.FITS : Verdict.DOES_NOT_FIT;
@@ -423,6 +423,17 @@ public class CardChecks {
 		if (!different.isEmpty()) {
 			log.warn("[{}] {} '{}': seller mismatch: {}", testName, label, option, String.join(" | ", different));
 		}
+	}
+
+	// One line per Seller test: how the pages read split into judged and not judged, and why. The reasons are told apart because "not judged"
+	// alone hides whether the reader or Amazon is the cause: a panel cut short or not read points at the reader, no seller at the page.
+	public static void logSellerSummary(String label, List<SellerFacts> products) {
+		long pageNotRead = products.stream().filter(p -> !p.problem.isEmpty()).count();
+		long noSeller = products.stream().filter(p -> p.problem.isEmpty() && p.seller.isEmpty() && p.offerSellers.isEmpty()).count();
+		long cutShort = products.stream().filter(p -> p.problem.isEmpty() && p.offersNote.startsWith("cut short")).count();
+		long panelNotRead = products.stream().filter(p -> p.problem.isEmpty() && p.offersNote.equals("panel not read")).count();
+		log.info("[{}] SELLER SUMMARY {}: {} page(s) opened; sellers of all offers read for {}; not judged: {} offers cut short, {} offers panel not read, {} page not read, {} no seller shown",
+				ThreadContext.get("testName"), label, products.size(), products.stream().filter(p -> !p.offerSellers.isEmpty()).count(), cutShort, panelNotRead, pageNotRead, noSeller);
 	}
 
 	// Says in the test's log which rule the test applies, so the rest of the log can be read against it.

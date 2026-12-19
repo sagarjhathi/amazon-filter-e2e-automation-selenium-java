@@ -49,6 +49,7 @@ public class ProductPageFlows extends BasePage {
 	public static class SellerFacts extends Visit {
 		public String seller = "";                                // the seller of the main offer, "" when the buy box shows none
 		public boolean offersComplete = true;                     // false when the offers panel was cut short or could not be read
+		public String offersNote = "";                           // why it is not complete: "cut short: 12 of 25 elements" or "panel not read" ("" when complete)
 		public List<String> offerSellers = new ArrayList<>();     // the sellers of all the offers, read only when the main offer is not the expected seller
 	}
 
@@ -256,13 +257,16 @@ public class ProductPageFlows extends BasePage {
 		return false;
 	}
 
-	// Scrolls the offers panel (its own scroll box, when it has one) and the last seller into view, so the panel loads more offers.
+	// Scrolls the offers panel to the very end of its own scroll box, which makes it load the next ten offers. The scroll box is
+	// #all-offers-display-scroller. The old selector list "#all-offers-display-scroller, #aod-container" returns the FIRST match in document order,
+	// which is the outer #aod-container (it does not scroll), so the panel stopped at 12 sellers (live check 2026-12-19, "23 other options":
+	// 12 elements, then 22, then all 25 once the real scroll box was moved to its bottom).
 	private void scrollOffersPanelToEnd() {
 		((JavascriptExecutor) driver).executeScript(
-				"var box = document.querySelector('#all-offers-display-scroller, #aod-container');"
+				"var box = document.querySelector('#all-offers-display-scroller') || document.querySelector('#aod-container');"
 				+ "if (box) { box.scrollTop = box.scrollHeight; }"
-				+ "var all = document.querySelectorAll('#aod-offer-soldBy a');"
-				+ "if (all.length) { all[all.length - 1].scrollIntoView({block:'end'}); }");
+				+ "var offers = document.querySelectorAll('#aod-offer');"
+				+ "if (offers.length) { offers[offers.length - 1].scrollIntoView(true); }");
 	}
 
 	// Opens the panel with all the offers of a product page and sets facts.offerSellers to the seller of each offer (each name once).
@@ -273,6 +277,8 @@ public class ProductPageFlows extends BasePage {
 	private void readSellersOfAllOffers(SellerFacts facts) {
 		String asin = facts.asin;
 		facts.offersComplete = false;
+		facts.offersNote = "panel not read";
+		long startedAt = System.currentTimeMillis();
 		log.info("[{}] Product {}: the main offer is not from the expected seller, so the sellers of all the offers are read", ThreadContext.get("testName"), asin);
 		try {
 			List<WebElement> openOffers = driver.findElements(productPage.pageSeeAllBuyingOptionsBy);
@@ -298,12 +304,14 @@ public class ProductPageFlows extends BasePage {
 			int pinned = panelText.contains("other") ? 1 : 0;   // "N other options" leaves out the pinned offer; "N options" does not
 			int rounds = ConfigManager.getInt("retries.ProductPageFlows.sellerScrollRounds", 15);
 			int quietRounds = 0;
+			int scrolls = 0;
 			for (int round = 0; round < rounds; round++) {
 				int before = driver.findElements(productPage.pageOfferSellersBy).size();
 				if (panelCount > 0 && before >= panelCount + pinned + 1) {
 					break;
 				}
 				scrollOffersPanelToEnd();
+				scrolls++;
 				boolean grew = false;
 				for (int waited = 0; waited < 4 && !grew; waited++) {
 					pause(500);
@@ -324,9 +332,12 @@ public class ProductPageFlows extends BasePage {
 				}
 			}
 			facts.offerSellers = new ArrayList<>(names);
-			facts.offersComplete = panelCount <= 0 || elements >= panelCount + pinned;
-			log.info("[{}] Product {}: the offers panel lists {} seller(s) (the panel says '{}', {} seller elements in the page){}", ThreadContext.get("testName"), asin,
-					names.size(), textOfFirst(productPage.pageOfferCountBy), elements, facts.offersComplete ? "" : ": the list is cut short, so this page is not judged");
+			int needed = panelCount > 0 ? panelCount + pinned : 0;   // the elements the panel's own count promises
+			facts.offersComplete = panelCount <= 0 || elements >= needed;
+			facts.offersNote = facts.offersComplete ? "" : "cut short: " + elements + " of " + needed + " elements";
+			log.info("[{}] Product {}: the offers panel lists {} seller(s) (the panel says '{}', {} seller elements in the page, {} needed; {} scroll(s), {} ms){}", ThreadContext.get("testName"), asin,
+					names.size(), textOfFirst(productPage.pageOfferCountBy), elements, needed > 0 ? needed : "no count", scrolls, System.currentTimeMillis() - startedAt,
+					facts.offersComplete ? "" : ": the list is cut short, so this page is not judged");
 		} catch (WebDriverException e) {
 			log.warn("[{}] Product {}: could not read the sellers of all offers: {}", ThreadContext.get("testName"), asin, firstLine(e.getMessage()));
 			facts.offerSellers = new ArrayList<>();
