@@ -48,6 +48,7 @@ public class ProductPageFlows extends BasePage {
 
 	public static class SellerFacts extends Visit {
 		public String seller = "";                                // the seller of the main offer, "" when the buy box shows none
+		public boolean offersComplete = true;                     // false when the offers panel was cut short or could not be read
 		public List<String> offerSellers = new ArrayList<>();     // the sellers of all the offers, read only when the main offer is not the expected seller
 	}
 
@@ -77,7 +78,9 @@ public class ProductPageFlows extends BasePage {
 			facts.seller = textOf(productPage.pageSellerBy);
 
 			boolean mainOfferIsExpected = !facts.seller.isEmpty() && isExpectedSeller.test(facts.seller);
-			facts.offerSellers = mainOfferIsExpected ? new ArrayList<>() : readSellersOfAllOffers(facts.asin);
+			if (!mainOfferIsExpected) {
+				readSellersOfAllOffers(facts);
+			}
 			log.info("[{}] Product {}: buy box seller '{}', offers' sellers {}", ThreadContext.get("testName"), facts.asin,
 					facts.seller.isEmpty() ? "none" : facts.seller, facts.offerSellers);
 
@@ -262,10 +265,14 @@ public class ProductPageFlows extends BasePage {
 				+ "if (all.length) { all[all.length - 1].scrollIntoView({block:'end'}); }");
 	}
 
-	// Opens the panel with all the offers of a product page and returns the seller of each offer (each name once).
+	// Opens the panel with all the offers of a product page and sets facts.offerSellers to the seller of each offer (each name once).
 	// The panel is opened with "See All Buying Options" (no buy box seller) or the "New (n) from" link (a buy box seller).
-	// When the page has neither, the same product is loaded with ?aod=1, which opens the panel by itself. Returns [] if it cannot be read.
-	private List<String> readSellersOfAllOffers(String asin) {
+	// When the page has neither, the same product is loaded with ?aod=1, which opens the panel by itself.
+	// facts.offersComplete says whether the whole list was read: the panel prints its own count ("14 other options") and loads
+	// more sellers only as it is scrolled, so a list shorter than that count is cut short and its page is not judged.
+	private void readSellersOfAllOffers(SellerFacts facts) {
+		String asin = facts.asin;
+		facts.offersComplete = false;
 		log.info("[{}] Product {}: the main offer is not from the expected seller, so the sellers of all the offers are read", ThreadContext.get("testName"), asin);
 		try {
 			List<WebElement> openOffers = driver.findElements(productPage.pageSeeAllBuyingOptionsBy);
@@ -273,6 +280,7 @@ public class ProductPageFlows extends BasePage {
 				openOffers = driver.findElements(productPage.pageOtherOffersLinkBy);
 			}
 			if (!openOffers.isEmpty() && openOffers.get(0).isDisplayed()) {
+				log.info("[{}] Product {}: the link to the offers says '{}'", ThreadContext.get("testName"), asin, collapse(openOffers.get(0).getAttribute("textContent")));
 				openOffers.get(0).click();
 			} else {
 				driver.get(ConfigManager.get("Url") + "dp/" + asin + "?aod=1");
@@ -283,34 +291,58 @@ public class ProductPageFlows extends BasePage {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.presenceOfElementLocated(productPage.pageOfferSellersBy));
 			pause(1000);
 
-			// The panel lists about 12 offers and loads more as it is scrolled. Scroll the panel to its end and wait up to 2 s for new
-			// sellers; repeat until a whole wait brings none (or 5 rounds). Only then are the sellers read.
-			for (int round = 0; round < ConfigManager.getInt("retries.ProductPageFlows.sellerScrollRounds", 5); round++) {
+			// Scroll the panel to its end and wait up to 2 s for new sellers. Stop when the panel's own count is reached, or when two rounds
+			// in a row bring none (or after the round limit). Without a count in the panel, one round without news ends it.
+			String panelText = textOfFirst(productPage.pageOfferCountBy);
+			int panelCount = numberIn(panelText);
+			int pinned = panelText.contains("other") ? 1 : 0;   // "N other options" leaves out the pinned offer; "N options" does not
+			int rounds = ConfigManager.getInt("retries.ProductPageFlows.sellerScrollRounds", 15);
+			int quietRounds = 0;
+			for (int round = 0; round < rounds; round++) {
 				int before = driver.findElements(productPage.pageOfferSellersBy).size();
+				if (panelCount > 0 && before >= panelCount + pinned + 1) {
+					break;
+				}
 				scrollOffersPanelToEnd();
 				boolean grew = false;
 				for (int waited = 0; waited < 4 && !grew; waited++) {
 					pause(500);
 					grew = driver.findElements(productPage.pageOfferSellersBy).size() > before;
 				}
-				if (!grew) {
+				quietRounds = grew ? 0 : quietRounds + 1;
+				if (quietRounds >= (panelCount > 0 ? 2 : 1)) {
 					break;
 				}
 			}
 
 			Set<String> names = new LinkedHashSet<>();
+			int elements = driver.findElements(productPage.pageOfferSellersBy).size();
 			for (WebElement seller : driver.findElements(productPage.pageOfferSellersBy)) {
 				String name = collapse(seller.getAttribute("textContent"));
 				if (!name.isEmpty()) {
 					names.add(name);
 				}
 			}
-			log.info("[{}] Product {}: the offers panel lists {} seller(s)", ThreadContext.get("testName"), asin, names.size());
-			return new ArrayList<>(names);
+			facts.offerSellers = new ArrayList<>(names);
+			facts.offersComplete = panelCount <= 0 || elements >= panelCount + pinned;
+			log.info("[{}] Product {}: the offers panel lists {} seller(s) (the panel says '{}', {} seller elements in the page){}", ThreadContext.get("testName"), asin,
+					names.size(), textOfFirst(productPage.pageOfferCountBy), elements, facts.offersComplete ? "" : ": the list is cut short, so this page is not judged");
 		} catch (WebDriverException e) {
 			log.warn("[{}] Product {}: could not read the sellers of all offers: {}", ThreadContext.get("testName"), asin, firstLine(e.getMessage()));
-			return new ArrayList<>();
+			facts.offerSellers = new ArrayList<>();
 		}
+	}
+
+	// The text of the first element found, "" when there is none.
+	private String textOfFirst(By element) {
+		List<WebElement> found = driver.findElements(element);
+		return found.isEmpty() ? "" : collapse(found.get(0).getAttribute("textContent"));
+	}
+
+	// The first whole number in a text ("14 other options" gives 14), 0 when there is none.
+	public static int numberIn(String text) {
+		java.util.regex.Matcher digits = java.util.regex.Pattern.compile("\\d+").matcher(text);
+		return digits.find() ? Integer.parseInt(digits.group()) : 0;
 	}
 
 

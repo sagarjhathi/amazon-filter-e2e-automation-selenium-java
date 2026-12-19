@@ -425,6 +425,7 @@ public class ProductListingPage extends  BasePage{
 	public By pageSeeAllBuyingOptionsBy = By.xpath("//a[contains(normalize-space(.),'See All Buying Options')]");   // shown when there is no buy box seller
 	public By pageOtherOffersLinkBy = By.id("aod-ingress-link");   // "New (19) from ..." when there is a buy box seller
 	public By pageOfferSellersBy = By.cssSelector("#aod-offer-soldBy a");   // the seller of each offer in the offers panel
+	public By pageOfferCountBy = By.cssSelector("#aod-filter-offer-count-string, #aod-total-offer-count");   // the panel's own count of offers (logged only)
 	public By pageTopBrandBadgeBy = By.id("TOP_BRAND");   // the icon cards under the price: the text is the label
 	public By pagePayOnDeliveryBadgeBy = By.id("PAY_ON_DELIVERY");
 
