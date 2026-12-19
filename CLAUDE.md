@@ -69,7 +69,7 @@ Run from `eclipse-workspace/Intro/`. Anything that opens amazon.in is a **live r
 | Unit tests, no browser (CI `check`) | `mvn -q test "-Dsurefire.suiteXmlFiles=src/test/runners/UnitTests.xml"` (drop `-q` to see `Tests run:` counts) |
 | Main suite by group (live) | `mvn clean test -Dgroups=DeliveryPriceOs` (others: `BatteryProcessorStorage`, `BrandsScreenSizeTypeCamEtc`) |
 | Card checks (live) | `mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml"` |
-| One card shard (live) | same, plus `"-Dgroups=CardSeller"` (also `CardBrandsReviewsDelivery`, `CardTopBrandsPayOnDelivery`, `CardRatingPriceDiscountSelfCheck`) |
+| One card shard (live) | same, plus `"-DcardChecks.shard=2"` (shards 1 to 4, shared by run time: `ShardPlanner`, `data/shardEstimates.json`) |
 | One card search term (live) | same, plus `"-DcardChecks.terms=Headphones"` |
 | Smoke size (live) | `mvn clean test -DrunForAllFilterOptions=false -DoverideFilteOptionsCount=2` |
 | Lint / format | none exists |

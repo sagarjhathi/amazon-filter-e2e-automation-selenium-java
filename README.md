@@ -419,18 +419,18 @@ Card self-check                         cards            (M.R.P. - price) / M.R.
 Card rating vs product page             product pages    within 0.1
 Pay On Delivery                         product pages    the page shows the label
 Top Brands                              product pages    the page shows the label
-Seller                                  product pages    reported as a warning, not failed
+Seller                                  product pages    every product page read must show the seller (buy box or another offer); a page that could not be read is not judged
 ```
 
 How strict each check is lives in `UtilData.properties` (`cardChecks.threshold.<check>`, `cardChecks.noValueIsFailure.<check>`, `cardChecks.nothingJudged`, `cardChecks.discount.bufferPoints`), not in the code. Every share is 1.0 (every judged card must fit) unless the file says otherwise; a check where nothing could be judged fails.
 
 ```bash
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml"
-mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-Dgroups=CardSeller"
+mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-DcardChecks.shard=2"
 mvn test "-Dsurefire.suiteXmlFiles=src/test/runners/CardFilterChecks.xml" "-DcardChecks.terms=Headphones"
 ```
 
-CI (`card-checks.yml`) runs it in four shards, one TestNG group each: `CardSeller`, `CardBrandsReviewsDelivery`, `CardTopBrandsPayOnDelivery`, `CardRatingPriceDiscountSelfCheck` (`CardChecks` = all). It runs on pushes and pull requests to master, by hand, and every night at 19:57 UTC (1:27 AM IST), the same time as the main suite's nightly run. Push, manual and nightly runs publish its section on the Pages site; pull requests build the reports but publish nothing. The nightly run checks the same number of filter options as a push run. Like the main suite, it retries a test once after a technical error (not after a failed assertion).
+CI (`card-checks.yml`) runs it in four shards, `-DcardChecks.shard=1` to `4`, shared by run time (`ShardPlanner` and `data/shardEstimates.json`: the longest test-and-term runs go first, each into the shard with the least total, so Seller is spread over all four). Regroup when a shard is more than 25 percent over the mean. Every card shard opens every card on the listing (Seller, rating, badges), which raises the chance of Amazon 503 pages, so use it sparingly: `-DsellerProductsPerOption=3` (or `badgeProducts`, `ratingProducts`) caps a local run. It runs on pushes and pull requests to master, by hand, and every night at 19:57 UTC (1:27 AM IST), the same time as the main suite's nightly run. Push, manual and nightly runs publish its section on the Pages site; pull requests build the reports but publish nothing. The nightly run checks the same number of filter options as a push run. Like the main suite, it retries a test once after a technical error (not after a failed assertion).
 
 ---
 
