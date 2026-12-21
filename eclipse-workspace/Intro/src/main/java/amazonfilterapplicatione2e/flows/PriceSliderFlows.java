@@ -73,14 +73,25 @@ public class PriceSliderFlows extends BasePage{
 				String minPriceApplied = safeAct.requireElement(productPage.minPriceFilterApplied).getText();
 
 				// Now safely fetch new prices
+				// One price per result card (the first one in the card). Only real result cards are read: carousels
+				// on the page are not filtered by price and gave false "out of range" mismatches.
 				List<String> prices = new ArrayList<>();
-				List<WebElement> priceElements = safeAct.safeFindElements(productPage.productPriceFromProductCards);
-				if (priceElements == null) {
-					log.warn("[{}] No product price elements found for min={} max={}", ThreadContext.get("testName"), min, max);
-					priceElements = new ArrayList<>();
+				List<WebElement> resultCards = safeAct.safeFindElements(productPage.searchResultCardsBy);
+				if (resultCards == null) {
+					log.warn("[{}] No result cards found for min={} max={}", ThreadContext.get("testName"), min, max);
+					resultCards = new ArrayList<>();
 				}
-				for (WebElement priceElement : priceElements) {
-					prices.add(priceElement.getText());
+				for (WebElement resultCard : resultCards) {
+					List<WebElement> cardPrices = resultCard.findElements(productPage.priceWholeInCardBy);
+					if (cardPrices.isEmpty()) {
+						continue;   // a card with no price (for example "currently unavailable") has nothing to compare
+					}
+					WebElement cardPrice = cardPrices.get(0);
+					String text = cardPrice.getText();
+					if (text.isBlank()) {
+						text = cardPrice.getAttribute("textContent");   // getText is empty for a card that is not in view yet
+					}
+					prices.add(text == null ? "" : text);
 				}
 
 
@@ -93,6 +104,7 @@ public class PriceSliderFlows extends BasePage{
 
 			List<String> mismatches = new ArrayList<>();
 			boolean isValid = true;
+			int pricesCompared = 0;
 
 			String testName = ThreadContext.get("logFileName");
 			genericUtility.smoothScrollToElement(productPage.priceMinSliderButton);
@@ -113,6 +125,7 @@ public class PriceSliderFlows extends BasePage{
 							ThreadContext.get("testName"), j, productPrice, e.getMessage());
 					continue;
 				}
+				pricesCompared++;
 
 				if (productPriceVal <= maxPriceFilterAppliedVal &&  productPriceVal>=minPriceFilterAppliedVal) {
 					log.info("[{}] Price Check <= Max & >= Min  Product Price is ->"+productPriceVal, ThreadContext.get("testName"));
@@ -132,6 +145,13 @@ public class PriceSliderFlows extends BasePage{
 					isValid = false;
 				}
 			}
+
+			// A range where no card price could be read proves nothing: it is a failure, not a pass.
+			if (pricesCompared == 0) {
+				mismatches.add("No card price could be read for this range (" + prices.size() + " cards with a price element)");
+				isValid = false;
+			}
+			log.info("[{}] Price range {} - {}: {} card price(s) compared", ThreadContext.get("testName"), min, max, pricesCompared);
 
 			Map<String, Object> result = new HashMap<>();
 			result.put("min", min);

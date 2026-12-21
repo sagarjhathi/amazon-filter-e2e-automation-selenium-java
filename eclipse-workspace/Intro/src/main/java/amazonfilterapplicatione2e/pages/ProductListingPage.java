@@ -118,7 +118,9 @@ public class ProductListingPage extends  BasePage{
 	
 	public By minPriceFilterApplied=By.xpath("//label[@for='p_36/range-slider_slider-item_lower-bound-slider']");
 	
-	public By productPriceFromProductCards=By.xpath("//span[@class='a-price-whole']");
+	// The price of ONE result card, searched inside the card (see searchResultCardsBy). The old page-wide "//span[@class='a-price-whole']" also
+	// matched sponsored and related carousels, which Amazon does not filter by price, and their hidden slides (empty text).
+	public By priceWholeInCardBy=By.xpath(".//span[@class='a-price-whole']");
 	
 	public  By productNameListingPageBy=By.xpath("//div[@data-cy='title-recipe']");
 	
