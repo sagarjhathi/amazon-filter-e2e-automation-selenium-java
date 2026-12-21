@@ -311,12 +311,15 @@ public class CardChecks {
 
 	// The Seller check of ONE option: the share of the pages read that are sold by the option's seller must reach cardChecks.threshold.seller
 	// (1.0 by default: one page that was read and shows no matching seller fails the option). Pages that could not be read are not judged.
-	// An option where no page could be judged is left out here; the test still needs at least one page read (it fails otherwise).
-	public static void checkSeller(SoftAssert soft, String label, String option, List<Judged> verdicts) {
-		boolean anyJudged = verdicts.stream().anyMatch(item -> item.verdict != Verdict.NO_VALUE);
-		if (anyJudged) {
-			checkShare(soft, label + " '" + option + "'", verdicts, "seller");
-		}
+	// An option where no page could be judged fails too ("nothing could be judged", or only a note when cardChecks.nothingJudged=inconclusive):
+	// before, it was left out and a run with 0 pages opened was green (B-76).
+	public static ShareResult checkSeller(SoftAssert soft, String label, String option, List<Judged> verdicts) {
+		// OLD (B-76), delete after the first CI run: an option where nothing was judged was left out here.
+		// boolean anyJudged = verdicts.stream().anyMatch(item -> item.verdict != Verdict.NO_VALUE);
+		// if (anyJudged) {
+		//	checkShare(soft, label + " '" + option + "'", verdicts, "seller");
+		// }
+		return checkShare(soft, label + " '" + option + "'", verdicts, "seller");
 	}
 
 	// The rating on the card and on the product page: both print "N out of 5 stars", and a difference of one tenth is rounding.
@@ -333,9 +336,16 @@ public class CardChecks {
 
 	// ---- Reporting and saving ----
 
+	// What one checkShare found: items that fit, items judged (fits + do not fit), items with no value, and whether the share reached the threshold.
+	// passed is false when nothing was judged (the check proved nothing).
+	public record ShareResult(long fits, long judged, long noValue, boolean passed) { }
+
+	// One option of a filter with what its check found, for the OPTIONS SUMMARY line.
+	public record OptionRow(String option, ShareResult result) { }
+
 	// The usual way to check: the check's key (see "How strict a check is") says the threshold and what a card with no value counts as.
-	public static void checkShare(SoftAssert soft, String label, List<Judged> items, String key) {
-		checkShare(soft, label, applyNoValuePolicy(key, items), thresholdFor(key));
+	public static ShareResult checkShare(SoftAssert soft, String label, List<Judged> items, String key) {
+		return checkShare(soft, label, applyNoValuePolicy(key, items), thresholdFor(key));
 	}
 
 	// When the check's noValueIsFailure is true, a card that shows nothing for the check does not fit: it becomes DOES_NOT_FIT, and the
@@ -353,7 +363,7 @@ public class CardChecks {
 	// Counts the judged items and fails (softly, so every check of the test is reported) when the share that fits is under the threshold.
 	// When nothing could be judged (no item at all, or every item shows no value) the check proves nothing: it fails, unless the setting
 	// cardChecks.nothingJudged is "inconclusive", which only puts a warning on the test.
-	public static void checkShare(SoftAssert soft, String label, List<Judged> items, double threshold) {
+	public static ShareResult checkShare(SoftAssert soft, String label, List<Judged> items, double threshold) {
 		long fits = items.stream().filter(item -> item.verdict == Verdict.FITS).count();
 		List<String> misfits = items.stream().filter(item -> item.verdict == Verdict.DOES_NOT_FIT).map(item -> item.what).collect(Collectors.toList());
 		List<String> unjudged = items.stream().filter(item -> item.verdict == Verdict.NO_VALUE).map(item -> item.what).collect(Collectors.toList());
@@ -378,10 +388,33 @@ public class CardChecks {
 				log.warn("[{}] {}: nothing could be judged, so the check is marked inconclusive (cardChecks.nothingJudged=inconclusive)", testName, label);
 				markInconclusive(message);
 			}
-			return;
+			return new ShareResult(fits, judged, unjudged.size(), false);
 		}
-		soft.assertTrue((double) fits / judged >= threshold,
+		boolean passed = (double) fits / judged >= threshold;
+		soft.assertTrue(passed,
 				label + ": the share that fits must be at least " + threshold + ". Not fitting: " + String.join(" | ", misfits));
+		return new ShareResult(fits, judged, unjudged.size(), passed);
+	}
+
+	// The one line at the end of a test that reads options: what passed, what failed, and what was left out, so a CI log shows it at once.
+	// Pure (no log, no browser). rows = one per option judged; ignored / notApplied / dropped are names (or "name (reason)").
+	public static String optionsSummary(String label, List<OptionRow> rows, List<String> ignored, List<String> notApplied, List<String> dropped) {
+		List<String> failed = rows.stream().filter(row -> !row.result().passed())
+				.map(row -> row.option() + " (" + row.result().fits() + " of " + row.result().judged() + ")").collect(Collectors.toList());
+		long passed = rows.size() - failed.size();
+		return "OPTIONS SUMMARY " + label + ": " + rows.size() + " option(s) judged, " + passed + " passed, " + failed.size() + " failed"
+				+ (failed.isEmpty() ? "" : " [" + String.join(" | ", failed) + "]")
+				+ "; ignored by the list: " + joinOrNone(ignored)
+				+ "; not applied: " + joinOrNone(notApplied)
+				+ "; dropped (no longer listed): " + joinOrNone(dropped);
+	}
+
+	public static String joinOrNone(List<String> names) {
+		return names == null || names.isEmpty() ? "none" : String.join(" | ", names);
+	}
+
+	public static void logOptionsSummary(String label, List<OptionRow> rows, List<String> ignored, List<String> notApplied, List<String> dropped) {
+		log.info("[{}] {}", ThreadContext.get("testName"), optionsSummary(label, rows, ignored, notApplied, dropped));
 	}
 
 	// A check that could not be made is shown on the test in the report as a warning, and is neither a pass nor a failure.

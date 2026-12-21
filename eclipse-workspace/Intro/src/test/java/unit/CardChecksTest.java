@@ -576,4 +576,35 @@ public class CardChecksTest {
 		Assert.assertEquals(CardChecks.firstMrp("Echo Dot ₹4,999 FREE delivery"), "");
 		Assert.assertEquals(CardChecks.firstMrp(null), "");
 	}
+
+	// ---- the OPTIONS SUMMARY line and what checkShare returns ----
+
+	@Test
+	public void checkShareReturnsWhatItFound() {
+		CardChecks.ShareResult empty = CardChecks.checkShare(new SoftAssert(), "empty", new ArrayList<Judged>(), 0.9);
+		Assert.assertFalse(empty.passed());
+		Assert.assertEquals(empty.judged(), 0L);
+		CardChecks.ShareResult some = CardChecks.checkShare(new SoftAssert(), "some",
+				Arrays.asList(judged(Verdict.FITS), judged(Verdict.FITS), judged(Verdict.NO_VALUE)), 0.9);
+		Assert.assertTrue(some.passed());
+		Assert.assertEquals(some.fits(), 2L);
+		Assert.assertEquals(some.judged(), 2L);
+		Assert.assertEquals(some.noValue(), 1L);
+	}
+
+	@Test
+	public void optionsSummaryNamesWhatFailedWasIgnoredNotAppliedAndDropped() {
+		List<CardChecks.OptionRow> rows = Arrays.asList(
+				new CardChecks.OptionRow("Samsung", new CardChecks.ShareResult(16, 16, 0, true)),
+				new CardChecks.OptionRow("Tecno", new CardChecks.ShareResult(15, 16, 0, false)));
+		Assert.assertEquals(CardChecks.optionsSummary("Mobile Brands", rows, Arrays.asList("Redmi"), new ArrayList<String>(), Arrays.asList("Lava")),
+				"OPTIONS SUMMARY Mobile Brands: 2 option(s) judged, 1 passed, 1 failed [Tecno (15 of 16)]; ignored by the list: Redmi; not applied: none; dropped (no longer listed): Lava");
+	}
+
+	@Test
+	public void optionsSummaryWithNothingFailedOrLeftOut() {
+		List<CardChecks.OptionRow> rows = Arrays.asList(new CardChecks.OptionRow("Samsung", new CardChecks.ShareResult(16, 16, 0, true)));
+		Assert.assertEquals(CardChecks.optionsSummary("Mobile Seller", rows, new ArrayList<String>(), new ArrayList<String>(), new ArrayList<String>()),
+				"OPTIONS SUMMARY Mobile Seller: 1 option(s) judged, 1 passed, 0 failed; ignored by the list: none; not applied: none; dropped (no longer listed): none");
+	}
 }

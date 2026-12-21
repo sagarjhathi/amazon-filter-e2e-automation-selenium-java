@@ -29,6 +29,7 @@ import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
+import main.java.amazonfilterapplicatione2e.utilities.IgnoreList;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
 // Applies each option of a filter, reads the product cards that Amazon then shows, and clears the option again.
@@ -162,11 +163,18 @@ public class CardFilterFlows extends BasePage {
 	// Applies each option of the filter one after the other and reads the cards for each. onlyOptions limits the run to
 	// those option names (null = every option the page shows). Returns one OptionCards per option that was applied.
 	public List<OptionCards> applyFilterAndReadCards(String filterName, By optionLinks, List<String> onlyOptions) throws InterruptedException {
+		return applyFilterAndReadCards(filterName, optionLinks, onlyOptions, null);
+	}
+
+	// The same, and skipOptions are option names that are never applied or read (the ignore list, see utilities/IgnoreList). The order is:
+	// the page's options, then onlyOptions, then the skipped names taken out, then the run limit (optionsToUse) on what is left.
+	public List<OptionCards> applyFilterAndReadCards(String filterName, By optionLinks, List<String> onlyOptions, List<String> skipOptions) throws InterruptedException {
 		String testName = ThreadContext.get("testName");
 		List<OptionCards> results = new ArrayList<>();
 
 		List<String> options = readOptionNames(filterName, optionLinks);
 		log.info("[{}] '{}' options on the page: [{}]", testName, filterName, String.join(" | ", options));
+		List<String> listedOnPage = options;
 
 		if (onlyOptions != null) {
 			List<String> listed = options;
@@ -191,6 +199,7 @@ public class CardFilterFlows extends BasePage {
 				}
 			}
 		}
+		options = IgnoreList.leaveOut(testName, filterName, listedOnPage, options, skipOptions);
 		int use = optionsToUse(options.size());
 		log.info("[{}] FILTER '{}': checking {} of {} option(s)", testName, filterName, use, options.size());
 

@@ -35,7 +35,9 @@ import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.CardRule;
 import main.java.amazonfilterapplicatione2e.utilities.CardChecks.Judged;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks.OptionRow;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
+import main.java.amazonfilterapplicatione2e.utilities.IgnoreList;
 import main.java.amazonfilterapplicatione2e.utilities.ShardPlanner;
 
 // Checks the filters whose result the page states exactly (numbers, labels, ASINs), against the product cards or the product pages.
@@ -271,24 +273,33 @@ public class CardFilterChecks extends BaseTest {
 		cardFilterFlows.openSearchResults(searchTerm);
 		genericUtility.skipIfFilterMissing("Seller", searchTerm);
 
-		List<OptionCards> results = cardFilterFlows.applyFilterAndReadCards("Seller", productPage.optionLinksBy("Seller"));
+		// Options on the ignore list (data/ignoredOptions.json) are not applied and not read.
+		List<String> ignored = IgnoreList.ignoredNames("Seller", searchTerm);
+		List<OptionCards> results = cardFilterFlows.applyFilterAndReadCards("Seller", productPage.optionLinksBy("Seller"), null, ignored);
 		soft.assertEquals(cardFilterFlows.notAppliedOptions, new ArrayList<String>(), "Options not applied");
 
 		// The product is sold by the option's seller in the buy box or in another offer. An unavailable product has no offer to read, so it is not opened.
 		List<Judged> judged = new ArrayList<>();
 		List<Object> saved = new ArrayList<>();
 		List<SellerFacts> allProducts = new ArrayList<>();
+		List<OptionRow> rows = new ArrayList<>();
 		for (OptionCards result : results) {
-			List<SellerFacts> products = productPageFlows.readSellers(withMainOffer(result.cards), CardChecks.sellerProducts(),
+			List<Card> offered = withMainOffer(result.cards);
+			List<SellerFacts> products = productPageFlows.readSellers(offered, CardChecks.sellerProducts(),
 					seller -> CardChecks.sameSeller(seller, result.option));
+			if (products.isEmpty()) {
+				log.warn("[{}] {} Seller '{}': no page was opened ({} card(s) read, {} unavailable or without a main offer)", ThreadContext.get("testName"),
+						searchTerm, result.option, result.cards.size(), result.cards.size() - offered.size());
+			}
 			saved.add(savedOption(result.option, products));
 			allProducts.addAll(products);
 			List<Judged> verdicts = products.stream().map(product -> CardChecks.sellerVerdict(product, result.option)).collect(Collectors.toList());
 			CardChecks.logSellerResult(searchTerm + " Seller", result.option, verdicts);
-			CardChecks.checkSeller(soft, searchTerm + " Seller", result.option, verdicts);
+			rows.add(new OptionRow(result.option, CardChecks.checkSeller(soft, searchTerm + " Seller", result.option, verdicts)));
 			judged.addAll(verdicts);
 		}
 		CardChecks.logSellerSummary(searchTerm + " Seller", allProducts);
+		CardChecks.logOptionsSummary(searchTerm + " Seller", rows, ignored, cardFilterFlows.notAppliedOptions, cardFilterFlows.droppedOptions);
 		CardChecks.saveCollected(searchTerm, "Seller pages", saved);
 
 		for (Judged item : judged) {
@@ -343,16 +354,20 @@ public class CardFilterChecks extends BaseTest {
 		cardFilterFlows.openSearchResults(searchTerm);
 		genericUtility.skipIfFilterMissing(heading, searchTerm);
 
-		List<OptionCards> results = cardFilterFlows.applyFilterAndReadCards(heading, productPage.optionLinksBy(heading));
+		// Options on the ignore list (data/ignoredOptions.json) are not applied and not read.
+		List<String> ignored = IgnoreList.ignoredNames(heading, searchTerm);
+		List<OptionCards> results = cardFilterFlows.applyFilterAndReadCards(heading, productPage.optionLinksBy(heading), null, ignored);
 		CardChecks.saveCollected(searchTerm, heading, results);
 
 		soft.assertEquals(cardFilterFlows.notAppliedOptions, new ArrayList<String>(), "Options not applied");
+		List<OptionRow> rows = new ArrayList<>();
 		for (OptionCards result : results) {
 			List<Judged> judged = result.cards.stream()
 					.map(card -> new Judged(rule.itemName(card), rule.judge(result.option, card)))
 					.collect(Collectors.toList());
-			CardChecks.checkShare(soft, searchTerm + " " + heading + " '" + result.option + "'", judged, rule.key);
+			rows.add(new OptionRow(result.option, CardChecks.checkShare(soft, searchTerm + " " + heading + " '" + result.option + "'", judged, rule.key)));
 		}
+		CardChecks.logOptionsSummary(searchTerm + " " + heading, rows, ignored, cardFilterFlows.notAppliedOptions, cardFilterFlows.droppedOptions);
 		soft.assertTrue(countCards(results) > 0, EXPECT_CARDS);
 		soft.assertAll();
 	}
