@@ -30,6 +30,7 @@ import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
 import main.java.amazonfilterapplicatione2e.utilities.FilterMatcher;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
+import main.java.amazonfilterapplicatione2e.utilities.IgnoreList;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 import test.testDataProvider.TestDataProvider;
 
@@ -738,9 +739,15 @@ public class AmazonTests extends BaseTest {
 		}
 
 
-		List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listDisplayTypeOptionsBy ,"displaytype");
+		// Options on the ignore list (data/ignoredOptions.json) are not applied and not read.
+		List<String> ignoredOptions = IgnoreList.ignoredNames("Display Type", input);
+		List<Map<String, Object>> results = sharedFilterFlows.applyFilterAndValidateProductsWithResult(productPage.listDisplayTypeOptionsBy ,"displaytype", false, ignoredOptions);
 		// Every filter option should show as applied (soft: the other checks still run).
 		softAssert.assertTrue(sharedFilterFlows.notAppliedOptions.isEmpty(), "Filter not applied for: " + String.join(", ", sharedFilterFlows.notAppliedOptions));
+		// An option that was in the list when its names were read but was gone when its turn came is dropped (warned in the log), not failed.
+		for (String dropped : sharedFilterFlows.droppedOptions) {
+			IgnoreList.note("dropped-option", "Display Type '" + dropped + "': no longer in the list when its turn came (search term '" + input + "')");
+		}
 
 
 

@@ -1,6 +1,7 @@
 package main.java.amazonfilterapplicatione2e.flows;
 
-import java.util.ArrayList; 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,8 @@ import java.util.concurrent.TimeoutException;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 
 import main.java.amazonfilterapplicatione2e.base.BasePage;
@@ -17,7 +20,9 @@ import main.java.amazonfilterapplicatione2e.configManager.ConfigManager;
 import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.pages.ProductListingPage;
 import main.java.amazonfilterapplicatione2e.safeActions.SafeActions;
+import main.java.amazonfilterapplicatione2e.utilities.CardChecks;
 import main.java.amazonfilterapplicatione2e.utilities.GenericUtility;
+import main.java.amazonfilterapplicatione2e.utilities.IgnoreList;
 import main.java.amazonfilterapplicatione2e.utilities.ScreenshotUtilUpdated;
 
 // The shared flow behind most older tests. For each option of a filter: click it, confirm it shows as applied (the filter group's own "Clear" link),
@@ -36,6 +41,8 @@ public class SharedFilterFlows extends BasePage {
 
 	// Filter options that did not show as applied after the click. The tests report them (a soft assertion).
 	public List<String> notAppliedOptions = new ArrayList<>();
+	// Options that were in the list when the names were read but were gone when their turn came. They are logged, not failed.
+	public List<String> droppedOptions = new ArrayList<>();
 	// The folded section of the product page's technical details that the running filter needs ("" = none). Set per call.
 	private String sectionToOpen = "";
 	
@@ -55,10 +62,19 @@ public class SharedFilterFlows extends BasePage {
 
 	// readListingOnly = true reads only the card in the results list (used by the Discount test) and opens no product page.
 	public List<Map<String, Object>> applyFilterAndValidateProductsWithResult(By filterOptionsBy, String filterName, boolean readListingOnly) throws InterruptedException, TimeoutException {
+		return applyFilterAndValidateProductsWithResult(filterOptionsBy, filterName, readListingOnly, null);
+	}
 
-		log.info("[{}] Within applyFilterAndValidateProductsWithResult method", ThreadContext.get("testName"));
+	// The same, and skipOptions are option names that are never applied or read (the ignore list, see utilities/IgnoreList).
+	// The options are picked BY NAME: the names are read once, the skipped names are taken out, the run limit is applied to what is left,
+	// and each name is applied when its turn comes. A name that is no longer in the live list then is dropped (warning), not failed.
+	public List<Map<String, Object>> applyFilterAndValidateProductsWithResult(By filterOptionsBy, String filterName, boolean readListingOnly, List<String> skipOptions) throws InterruptedException, TimeoutException {
+
+		String testName = ThreadContext.get("testName");
+		log.info("[{}] Within applyFilterAndValidateProductsWithResult method", testName);
 
 		notAppliedOptions = new ArrayList<>();
+		droppedOptions = new ArrayList<>();
 		sectionToOpen = filterName.equalsIgnoreCase("displaytype") ? "Display" : "";
 
 
@@ -77,41 +93,59 @@ public class SharedFilterFlows extends BasePage {
 
 		
 		boolean isCron = Boolean.parseBoolean(System.getenv("IS_CRON"));
-		
-		
-		int filterOptionSize=filterOptions.size();
-		
-		// How many filter options to run: a number or "all", never more than the page shows (see ConfigManager.getLimit).
-		// Discount (readListingOnly) has its own keys.
-		if (readListingOnly) {
-			filterOptionSize = ConfigManager.getLimit("discountFilterOptions", filterOptions.size());
-		} else if (isCron) {
-			filterOptionSize = ConfigManager.getLimit("runForAllFilterOptionsCI", "overideFilteOptionsCount", filterOptions.size());
-		} else {
-			filterOptionSize = ConfigManager.getLimit("runForAllFilterOptions", "overideFilteOptionsCount", filterOptions.size());
+
+		// The names, read once: text trimmed, blank ones left out (a hidden option, for example one under "See more", reads blank and cannot be
+		// clicked), each name once, in the order of the page.
+		LinkedHashSet<String> nameSet = new LinkedHashSet<>();
+		for (WebElement option : filterOptions) {
+			try {
+				String name = collapse(option.getText());
+				if (!name.isEmpty()) {
+					nameSet.add(name);
+				}
+			} catch (WebDriverException e) {
+				log.info("[{}] An option of '{}' changed while its name was read: {}", testName, filterName, firstLine(e.getMessage()));
+			}
+		}
+		List<String> names = new ArrayList<>(nameSet);
+		if (names.isEmpty()) {
+			log.warn("[{}] '{}': the list counted {} option(s) but no option name could be read (the list changed between the count and the read); nothing will be checked",
+					testName, filterName, filterOptions.size());
+			return results;
 		}
 
+		// The ignore list first, then the run limit on what is left.
+		names = IgnoreList.leaveOut(testName, filterName, names, names, skipOptions);
 
+		// How many filter options to run: a number or "all", never more than the page shows (see ConfigManager.getLimit).
+		// Discount (readListingOnly) has its own keys.
+		int filterOptionSize;
+		if (readListingOnly) {
+			filterOptionSize = ConfigManager.getLimit("discountFilterOptions", names.size());
+		} else if (isCron) {
+			filterOptionSize = ConfigManager.getLimit("runForAllFilterOptionsCI", "overideFilteOptionsCount", names.size());
+		} else {
+			filterOptionSize = ConfigManager.getLimit("runForAllFilterOptions", "overideFilteOptionsCount", names.size());
+		}
+		names = names.subList(0, filterOptionSize);
+		log.info("[{}] FILTER '{}': checking {} option(s): [{}]", testName, filterName, names.size(), String.join(" | ", names));
 
 		// The address of the results page before any option is applied. clearOption goes back to it if Clear fails.
 		String listingUrl = driver.getCurrentUrl();
 
-		for (int filterOption = 0; filterOption <filterOptionSize; filterOption++) {
+		for (int filterOption = 0; filterOption < names.size(); filterOption++) {
+			String filterValue = names.get(filterOption);
+			log.info("[{}] OPTION {} of {}: '{}'", testName, filterOption + 1, names.size(), filterValue);
 
-			log.info("[{}] Within filterOptions loop in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-
-			List<WebElement> inloopParent = safeAct.safeFindElements(filterOptionsBy);
-			if (inloopParent == null || filterOption > inloopParent.size() - 1) {
-				log.info("[{}] Limiting traversal to in-loop size to prevent IndexOutOfBoundsException in applyFilterAndValidateProductsWithResult", ThreadContext.get("testName"));
-				return results;
+			// The list may have changed since the names were read (Amazon changes some lists). Look once, wait 3 s, look again: still gone = dropped, not failed.
+			boolean gone = !isStillListed(filterOptionsBy, filterValue);
+			if (gone) {
+				pause(3000);
+				gone = !isStillListed(filterOptionsBy, filterValue);
 			}
-
-			String filterValue = safeAct.safeGetFilterOptionText(filterOptionsBy, filterOption);
-
-			// A hidden option (for example one under "See more") reads as blank text. There is nothing to click or check,
-			// and trying it only costs a reload and a second click, so skip it.
-			if (filterValue == null || filterValue.trim().isEmpty()) {
-				log.info("[{}] Skipping an option with blank text (index {}): it is hidden, so it cannot be applied", ThreadContext.get("testName"), filterOption);
+			if (gone) {
+				droppedOptions.add(filterValue);
+				log.warn("[{}] '{}' is no longer in the '{}' list (Amazon changed it since it was read), so it is dropped, not failed", testName, filterValue, filterName);
 				continue;
 			}
 
@@ -176,9 +210,29 @@ public class SharedFilterFlows extends BasePage {
 			log.info("[{}]==========================================================================================================", ThreadContext.get("testName"));
 
 		}
-		log.info("[{}] returning the 'results' i.e list of Maps", ThreadContext.get("testName"));
+		log.info("[{}] returning the 'results' i.e list of Maps; dropped (no longer listed): {}", ThreadContext.get("testName"), CardChecks.joinOrNone(droppedOptions));
 		return results;
-}
+	}
+
+	// True when the live list has this option, or when the list cannot be read or is empty (that says nothing about this option: it goes on
+	// to be applied and fails there with its own reason). Looks without waiting. The page's text of every option is read in ONE call (an option
+	// under a collapsed "See more" shows no text, but its textContent is there); the text as shown is only looked at when that finds nothing.
+	@SuppressWarnings("unchecked")
+	private boolean isStillListed(By filterOptionsBy, String name) {
+		try {
+			List<WebElement> live = driver.findElements(filterOptionsBy);
+			if (live.isEmpty()) {
+				return true;
+			}
+			List<String> held = (List<String>) ((JavascriptExecutor) driver).executeScript("return arguments[0].map(e => e.textContent);", live);
+			if (held.stream().anyMatch(text -> IgnoreList.sameName(text, name))) {
+				return true;
+			}
+			return live.stream().anyMatch(option -> IgnoreList.sameName(option.getText(), name));
+		} catch (WebDriverException e) {
+			return true;
+		}
+	}
 
 	
 	
