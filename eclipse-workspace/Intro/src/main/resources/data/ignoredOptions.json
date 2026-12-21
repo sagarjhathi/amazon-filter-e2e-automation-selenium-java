@@ -1,0 +1,22 @@
+{
+  "_about": "Options a check must NOT judge, because Amazon's page cannot tell the truth for them. An ignored option is not applied and not read; the log says so for every one ([IgnoreList]). Keys are check names (a card filter's heading as the card rule uses it, 'Seller', 'Display Type'); a key starting with _ is a comment. Each entry: option, terms (optional; missing or empty = every search term), why (real evidence: run and what the page showed). Switch the list off for one run with -DignoreList=off.",
+
+  "Brands": [
+    { "option": "ist computers", "terms": ["Laptop"],     "why": "reseller label, not a brand: 0 of 16 cards carry the name (TS card #64)" },
+    { "option": "AKG",           "terms": ["Headphones"], "why": "one card whose title carries no brand (K182 Studio Headphones), 15 of 16 (TS card #64; the same card is in collected/Headphones__Brands.json of 2026-11-03)" },
+    { "option": "Plantronics",   "terms": ["Headphones"], "why": "one card with no brand in the title (a mobile headset), 15 of 16 (TS card #64)" },
+    { "option": "Shure",         "terms": ["Headphones"], "why": "one card with no brand (a diversity headset system), 15 of 16 (TS card #64)" },
+    { "option": "beyerdynamic",  "terms": ["Headphones"], "why": "one card whose title spells it 'beyerdymanic', 15 of 16 (TS card #64)" },
+    { "option": "KEF",           "terms": ["Speaker"],    "why": "one card with no brand ('P1 Desk Pad Black'), 15 of 16 (TS card #64)" },
+    { "option": "Redmi",         "terms": ["Mobile"],     "why": "one card whose title spells it 'Radmi', 15 of 16 (TS card #64)" },
+    { "option": "YQSAVIOR",      "terms": ["Tablet"],     "why": "one of three titles carries no brand, 2 of 3 (TS card #64; thin evidence)" }
+  ],
+
+  "Seller": [],
+
+  "Display Type": [
+    { "option": "oled",  "terms": ["Laptop", "Tablet"], "why": "Amazon lists products under oled whose Display Type row says lcd (TS main #73, #72, #68)" },
+    { "option": "amoled", "terms": ["Laptop", "Mobile"], "why": "Amazon lists products under amoled whose Display Type row says lcd or led (TS main #73, #72, #67)" },
+    { "option": "tft",   "terms": ["Mobile"],           "why": "one record: the tft option on a product whose Display Type row says amoled (TS main #68)" }
+  ]
+}

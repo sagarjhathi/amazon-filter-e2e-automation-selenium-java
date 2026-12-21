@@ -7,6 +7,7 @@
       <class name="test.java.unit.FilterMatcherTest"/>
       <class name="test.java.unit.CoverageConsistencyTest"/>
       <class name="test.java.unit.CardChecksTest"/>
+      <class name="test.java.unit.IgnoreListTest"/>
     </classes>
   </test>
 </suite>
