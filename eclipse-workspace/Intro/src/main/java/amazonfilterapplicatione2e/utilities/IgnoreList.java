@@ -22,7 +22,7 @@ import main.java.amazonfilterapplicatione2e.logger.LoggerUtility;
 import main.java.amazonfilterapplicatione2e.reporting.ReportManager;
 
 // The ignore list: filter options a check must not judge, because Amazon's page cannot tell the truth for them (a reseller label as a brand,
-// a product whose Display Type row contradicts the filter, one stray accessory card in a brand). The data is data/ignoredOptions.json, one
+// a product whose Display Type row contradicts the filter). The data is data/ignoredOptions.json, one
 // reason and the evidence per entry. An ignored option is not applied and not read; the flows take the names from here as "skipOptions".
 // Nothing here opens a page. -DignoreList=off leaves nothing out, to see the real result of every option.
 public class IgnoreList {
