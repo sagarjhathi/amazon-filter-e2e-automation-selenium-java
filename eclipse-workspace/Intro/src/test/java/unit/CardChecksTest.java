@@ -195,6 +195,10 @@ public class CardChecksTest {
 	public void aMissingSettingMeansStrict() {
 		Assert.assertEquals(CardChecks.thresholdFor("noSuchCheck"), 1.0);
 		Assert.assertFalse(CardChecks.noValueIsFailure("noSuchCheck"));
+		// A card with no M.R.P. has nothing to compare in the self-check, so it is listed; a card with no price or discount still fails.
+		Assert.assertFalse(CardChecks.noValueIsFailure("selfCheck"));
+		Assert.assertTrue(CardChecks.noValueIsFailure("price"));
+		Assert.assertTrue(CardChecks.noValueIsFailure("discount"));
 		Assert.assertEquals(CardChecks.discountBufferPoints(), 0);
 	}
 

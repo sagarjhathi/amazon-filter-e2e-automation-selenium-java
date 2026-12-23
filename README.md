@@ -419,7 +419,7 @@ Customer Reviews                        cards            card rating is at least
 Eligible for Free Delivery              cards            card prints a "FREE delivery" line
 Discount                                cards            the discount printed on the card, "(NN% off)", is the option's level or more; coupon and bank-offer text is ignored
 Price range                             cards            every card price inside the applied range; a card with no price fails
-Card self-check                         cards            (M.R.P. - price) / M.R.P. rounds to the printed percent; a card missing one of them fails
+Card self-check                         cards            (M.R.P. - price) / M.R.P. rounds to the printed percent; a card missing one of them is listed, not judged
 Card rating vs product page             product pages    within 0.1
 Pay On Delivery                         product pages    the page shows the label
 Top Brands                              product pages    the page shows the label
