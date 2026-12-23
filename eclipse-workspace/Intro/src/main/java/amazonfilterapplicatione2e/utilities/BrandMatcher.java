@@ -29,7 +29,7 @@ public class BrandMatcher {
 		ALIASES.put("leaf studios", new String[] { "leaf" });
 		ALIASES.put("black zone", new String[] { "blackzone" });
 		ALIASES.put("tecno", new String[] { "spark" });
-		ALIASES.put("creative", new String[] { "sound blaster" });
+		ALIASES.put("creative", new String[] { "sound blaster", "sound blasterx" });
 		ALIASES.put("ant esports", new String[] { "ant" });   // restored: titles say "Ant Glory 20"
 		ALIASES.put("polk audio", new String[] { "polk" });
 		ALIASES.put("samsung", new String[] { "galaxy" });
@@ -42,6 +42,8 @@ public class BrandMatcher {
 		ALIASES.put("acer", new String[] { "predator", "aspire", "nitro", "swift" });
 		ALIASES.put("audio-technica", new String[] { "audio technica" });   // titles drop the hyphen
 		ALIASES.put("bowers & wilkins", new String[] { "zeppelin" });   // a product line sold with no brand in the title
+		ALIASES.put("lg", new String[] { "xboom" });   // LG speaker line
+		ALIASES.put("ultimate ears", new String[] { "wonderboom" });   // titles say "Logitech UE WONDERBOOM"
 		// Common words (leaf, surface, fire, echo, swift, ...) are aliased on the owner's decision of 2026-12-19, to keep this project equal to
 		// the TypeScript twin; a false fit is possible and is accepted. Still whole words only: "leafy" and "surfaces" do not fit.
 	}

@@ -181,6 +181,17 @@ public class FilterMatcherTest {
 	}
 
 	@Test
+	public void productLineAliasesFitOnlyTheirBrand() {
+		assertTrue(BrandMatcher.titleHasBrand("LG", "XBOOM Go Portable Bluetooth Speaker"));
+		assertTrue(BrandMatcher.titleHasBrand("Ultimate Ears", "Logitech UE WONDERBOOM Portable Speaker"));
+		assertTrue(BrandMatcher.titleHasBrand("Creative", "Sound BlasterX G6, Gaming USB DAC"));
+		assertFalse(BrandMatcher.titleHasBrand("LG", "JBL Go 4 Portable Speaker"));
+		assertFalse(BrandMatcher.titleHasBrand("Ultimate Ears", "Logitech Z313 Speaker System"));
+		assertFalse(BrandMatcher.titleHasBrand("Creative", "Cosmic Byte Blazar Headset"));
+		assertFalse(BrandMatcher.titleHasBrand("Sony", "XBOOM Go Portable Bluetooth Speaker"));
+	}
+
+	@Test
 	public void aliasesPassTheirOwnBrand() {
 		assertTrue(BrandMatcher.titleHasBrand("Motorola", "moto g37 5G"));
 		assertTrue(BrandMatcher.titleHasBrand("Apple", "iPhone 17 Pro 512 GB"));
