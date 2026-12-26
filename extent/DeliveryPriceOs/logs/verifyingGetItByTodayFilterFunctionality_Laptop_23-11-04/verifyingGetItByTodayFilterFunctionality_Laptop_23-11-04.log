@@ -1,0 +1,69 @@
+23:11:04 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+23:11:04 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - WebDriverManager: chromedriver setup OK
+23:11:08 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - chrome started for thread: 35
+23:11:10 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Opening amazon Landing page
+23:11:11 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within safeFindElement method
+23:11:11 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+23:11:11 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] clearBlockers took 20 ms
+23:11:12 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Giving input within the search bar
+23:11:12 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within safeClick method
+23:11:15 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+23:11:15 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Clicking on the submit in the search bar
+23:11:16 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] clearBlockers took 33 ms
+23:11:16 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within validateDeliveryFilterOptionsWithResult method
+23:11:16 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within safeClick method
+23:11:17 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Clicked By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It Today'] (try 1 of 2)
+23:11:17 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within getMoreButtonByFilterTypeAndName method
+23:11:17 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It Today']
+23:11:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Within safeFindElements 
+23:11:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Found 16 elements for By.xpath: //div[@class='a-section a-spacing-small a-spacing-top-small'] (try 1 of 2)
+23:11:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+23:11:18 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] this is the set  [Today, 26 Dec]
+23:11:19 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Card 1 does not fit 'Get It By Today': ASUS Vivobook 15 (2026),Intel Core 3 100U,(i3-14th Gen),Intel iGPU,8GB RAM,512GB SSD,FHD,15.6"(39.6 cm),Windows 11,M365 Basic(1Y),Office 2024,Cool Silver,1.7 Kg,X1504VAP-IN005WS,Thin & Light Laptop
+4.2
+(44)
+500+ bought in past month
+Limited time deal
+₹52,990
+M.R.P:
+₹86,990 (39% off)
+10% Off on select cards
+FREE delivery Mon, 28 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+23:11:19 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Card 6 does not fit 'Get It By Today': Lenovo Yoga Slim 7 Smartchoice Aura Edition Intel Evo Core Ultra 7 256V (16GB RAM/512GB SSD/14 (35.5cm)/WUXGA OLED/Copilot+ PC/Windows 11/MSO 365 Basic+Office 24/Seashell/1.19Kg), 83JX00H2IN AI Laptop
+4.3
+(34)
+₹1,46,990
+M.R.P:
+₹2,46,490 (40% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 28 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+23:11:20 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Delivery cards for 'Get It By Today': 16 judged, 2 do not fit, 0 not judged (no delivery line): []
+23:11:20 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04 - [verifyingGetItByTodayFilterFunctionality_Laptop_23-11-04] Asserting delivery filter: isValid=false, index=1, text=2 of 16 cards do not show an allowed day for 'Get It By Today': #1: ASUS Vivobook 15 (2026),Intel Core 3 100U,(i3-14th Gen),Intel iGPU,8GB RAM,512GB SSD,FHD,15.6"(39.6 cm),Windows 11,M365 Basic(1Y),Office 2024,Cool Silver,1.7 Kg,X1504VAP-IN005WS,Thin & Light Laptop
+4.2
+(44)
+500+ bought in past month
+Limited time deal
+₹52,990
+M.R.P:
+₹86,990 (39% off)
+10% Off on select cards
+FREE delivery Mon, 28 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart || #6: Lenovo Yoga Slim 7 Smartchoice Aura Edition Intel Evo Core Ultra 7 256V (16GB RAM/512GB SSD/14 (35.5cm)/WUXGA OLED/Copilot+ PC/Windows 11/MSO 365 Basic+Office 24/Seashell/1.19Kg), 83JX00H2IN AI Laptop
+4.3
+(34)
+₹1,46,990
+M.R.P:
+₹2,46,490 (40% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 28 Dec
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart

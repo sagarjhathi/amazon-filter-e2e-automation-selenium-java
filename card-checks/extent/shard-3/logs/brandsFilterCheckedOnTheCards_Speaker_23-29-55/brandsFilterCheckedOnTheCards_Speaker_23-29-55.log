@@ -1,0 +1,725 @@
+23:29:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+23:30:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - WebDriverManager: chromedriver setup OK
+23:30:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - chrome started for thread: 35
+23:30:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] TEST: Speaker: Brands filter, checked on the cards
+23:30:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] ==================== RULE: Speaker Brands: every option is applied; the brand, or a known alias of it, is a whole word of the card's title; at least 100% of the cards must fit ====================
+23:30:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Opening amazon Landing page
+23:30:08 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Captcha detected. Attempt 1
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 3727 ms
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Giving input within the search bar
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+23:30:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicking on the submit in the search bar
+23:30:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 144 ms
+23:30:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] SEARCH 'Speaker' -> https://www.amazon.in/s?k=Speaker&ref=nb_sb_noss
+23:30:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within filterCheckUnderList method
+23:30:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found the Filter within the filter check List
+23:30:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Brands' options on the page: [JBL | boAt | Bose | Sony | ZEBRONICS | Portronics | PHILIPS | Tribit | Logitech | YAMAHA | Mivi | amazon basics | Creative | Edifier | Soundcore | Klipsch | Sonos | pTron | Ahuja | Polk Audio | Bang & Olufsen | BLAUPUNKT | Intex | Audio-Technica | Carvaan | LG | UBON | Infinity | Artis | PIONEER | Bowers & Wilkins | Mackie | AKAI | Altec Lansing | Focal | Ant Esports | KEF | GOVO | Jabra | Ultimate Ears]
+23:30:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] FILTER 'Brands': checking 40 of 40 option(s)
+23:30:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'JBL' (1 of 40)
+23:30:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 204 ms
+23:30:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'JBL' applied after 1574 ms
+23:30:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:30:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'JBL': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:30:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:30:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:30:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:30:43 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] The Clear link of 'Brands' did not go.
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: clicking the selected 'JBL' again to uncheck it
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getfilterByTypeAndName method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClickBooleanWithScreenShot method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='JBL'] (try 1 of 3)
+23:30:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:30:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='JBL'] (try 2 of 3)
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='JBL'] (try 3 of 3)
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='JBL']
+23:30:52 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: the click on 'JBL' did not go through
+23:30:52 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Reloading the results page.
+23:30:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 168 ms
+23:30:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'JBL' cleared
+23:30:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'boAt' (2 of 40)
+23:30:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 67 ms
+23:30:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'boAt' applied after 1313 ms
+23:31:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:31:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'boAt': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:31:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:31:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:31:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:31:16 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] The Clear link of 'Brands' did not go.
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: clicking the selected 'boAt' again to uncheck it
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getfilterByTypeAndName method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClickBooleanWithScreenShot method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='boAt'] (try 1 of 3)
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='boAt'] (try 2 of 3)
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='boAt'] (try 3 of 3)
+23:31:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='boAt']
+23:31:25 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: the click on 'boAt' did not go through
+23:31:25 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Reloading the results page.
+23:31:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 111 ms
+23:31:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'boAt' cleared
+23:31:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Bose' (3 of 40)
+23:31:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 69 ms
+23:31:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bose' applied after 1617 ms
+23:31:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Card pictures: the limit of 40 for this test is reached, no more are saved
+23:31:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:31:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bose': 16 card(s): 16 with a price, 16 with a rating, 14 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:31:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:31:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:31:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:31:48 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] The Clear link of 'Brands' did not go.
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: clicking the selected 'Bose' again to uncheck it
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getfilterByTypeAndName method
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClickBooleanWithScreenShot method
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Bose'] (try 1 of 3)
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Bose'] (try 2 of 3)
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Refreshed the page before trying again
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Bose'] (try 3 of 3)
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getAppliedfilterByTypeAndName method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within getMoreButtonByFilterTypeAndName method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within smoothScrollToElement method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeFindElement method
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:31:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Bose']
+23:31:59 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Backup: the click on 'Bose' did not go through
+23:31:59 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Reloading the results page.
+23:32:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 137 ms
+23:32:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bose' cleared
+23:32:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Sony' (4 of 40)
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 85 ms
+23:32:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sony' applied after 1174 ms
+23:32:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:32:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sony': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 82 ms
+23:32:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sony' cleared
+23:32:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'ZEBRONICS' (5 of 40)
+23:32:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 81 ms
+23:32:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'ZEBRONICS' applied after 1534 ms
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'ZEBRONICS': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 78 ms
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'ZEBRONICS' cleared
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Portronics' (6 of 40)
+23:32:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 96 ms
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Portronics' applied after 1437 ms
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Portronics': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 76 ms
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Portronics' cleared
+23:32:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'PHILIPS' (7 of 40)
+23:32:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 92 ms
+23:32:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PHILIPS' applied after 1354 ms
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PHILIPS': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 78 ms
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PHILIPS' cleared
+23:32:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Tribit' (8 of 40)
+23:32:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 225 ms
+23:32:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Tribit' applied after 1487 ms
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 13 card(s) on screen
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Tribit': 13 card(s): 10 with a price, 13 with a rating, 9 with a printed discount, 10 with a delivery line, 0 with no main offer
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 80 ms
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Tribit' cleared
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Logitech' (9 of 40)
+23:32:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 97 ms
+23:32:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Logitech' applied after 1408 ms
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 10 card(s) on screen
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Logitech': 10 card(s): 9 with a price, 9 with a rating, 9 with a printed discount, 10 with a delivery line, 0 with no main offer
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 119 ms
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Logitech' cleared
+23:32:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'YAMAHA' (10 of 40)
+23:32:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 118 ms
+23:32:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'YAMAHA' applied after 1636 ms
+23:32:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:32:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'YAMAHA': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 96 ms
+23:32:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'YAMAHA' cleared
+23:32:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Mivi' (11 of 40)
+23:32:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 120 ms
+23:32:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mivi' applied after 1059 ms
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 5 card(s) on screen
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mivi': 5 card(s): 5 with a price, 5 with a rating, 5 with a printed discount, 3 with a delivery line, 0 with no main offer
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 85 ms
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mivi' cleared
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'amazon basics' (12 of 40)
+23:32:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 202 ms
+23:32:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'amazon basics' applied after 1288 ms
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 10 card(s) on screen
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'amazon basics': 10 card(s): 10 with a price, 10 with a rating, 10 with a printed discount, 10 with a delivery line, 0 with no main offer
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 99 ms
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'amazon basics' cleared
+23:33:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Creative' (13 of 40)
+23:33:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 95 ms
+23:33:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Creative' applied after 1452 ms
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Creative': 16 card(s): 16 with a price, 16 with a rating, 14 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 95 ms
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Creative' cleared
+23:33:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Edifier' (14 of 40)
+23:33:13 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 127 ms
+23:33:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Edifier' applied after 1436 ms
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Edifier': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 90 ms
+23:33:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Edifier' cleared
+23:33:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Soundcore' (15 of 40)
+23:33:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 93 ms
+23:33:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Soundcore' applied after 1375 ms
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 9 card(s) on screen
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Soundcore': 9 card(s): 9 with a price, 9 with a rating, 9 with a printed discount, 9 with a delivery line, 0 with no main offer
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 94 ms
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Soundcore' cleared
+23:33:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Klipsch' (16 of 40)
+23:33:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 87 ms
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Klipsch' applied after 1586 ms
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Klipsch': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 89 ms
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Klipsch' cleared
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Sonos' (17 of 40)
+23:33:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 99 ms
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sonos' applied after 1453 ms
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 22 card(s) on screen
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sonos': 22 card(s): 22 with a price, 22 with a rating, 19 with a printed discount, 22 with a delivery line, 0 with no main offer
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 92 ms
+23:33:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Sonos' cleared
+23:33:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'pTron' (18 of 40)
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 99 ms
+23:33:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'pTron' applied after 1379 ms
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 15 card(s) on screen
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'pTron': 15 card(s): 15 with a price, 15 with a rating, 15 with a printed discount, 12 with a delivery line, 0 with no main offer
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 90 ms
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'pTron' cleared
+23:33:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Ahuja' (19 of 40)
+23:33:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 100 ms
+23:33:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ahuja' applied after 1383 ms
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ahuja': 16 card(s): 16 with a price, 15 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 98 ms
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ahuja' cleared
+23:33:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Polk Audio' (20 of 40)
+23:33:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 109 ms
+23:33:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Polk Audio' applied after 1402 ms
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Polk Audio': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 97 ms
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Polk Audio' cleared
+23:34:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Bang & Olufsen' (21 of 40)
+23:34:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 97 ms
+23:34:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bang & Olufsen' applied after 1333 ms
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 14 card(s) on screen
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bang & Olufsen': 14 card(s): 14 with a price, 14 with a rating, 5 with a printed discount, 14 with a delivery line, 0 with no main offer
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 101 ms
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bang & Olufsen' cleared
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'BLAUPUNKT' (22 of 40)
+23:34:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 101 ms
+23:34:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'BLAUPUNKT' applied after 1323 ms
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'BLAUPUNKT': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 104 ms
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'BLAUPUNKT' cleared
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Intex' (23 of 40)
+23:34:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 101 ms
+23:34:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Intex' applied after 1335 ms
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Intex': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 10 with a delivery line, 0 with no main offer
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 101 ms
+23:34:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Intex' cleared
+23:34:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Audio-Technica' (24 of 40)
+23:34:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 105 ms
+23:34:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Audio-Technica' applied after 1585 ms
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Audio-Technica': 16 card(s): 16 with a price, 16 with a rating, 13 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 97 ms
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Audio-Technica' cleared
+23:34:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Carvaan' (25 of 40)
+23:34:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 108 ms
+23:34:34 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Carvaan' applied after 1355 ms
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Carvaan': 16 card(s): 16 with a price, 16 with a rating, 12 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 111 ms
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Carvaan' cleared
+23:34:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'LG' (26 of 40)
+23:34:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 105 ms
+23:34:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'LG' applied after 1341 ms
+23:34:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'LG': 16 card(s): 16 with a price, 14 with a rating, 16 with a printed discount, 12 with a delivery line, 0 with no main offer
+23:34:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 101 ms
+23:34:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'LG' cleared
+23:34:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'UBON' (27 of 40)
+23:34:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 111 ms
+23:34:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'UBON' applied after 1352 ms
+23:34:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 9 card(s) on screen
+23:34:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'UBON': 9 card(s): 9 with a price, 7 with a rating, 9 with a printed discount, 9 with a delivery line, 0 with no main offer
+23:34:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 132 ms
+23:34:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'UBON' cleared
+23:34:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Infinity' (28 of 40)
+23:34:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 100 ms
+23:34:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Infinity' applied after 1324 ms
+23:34:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:34:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Infinity': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:34:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:34:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 132 ms
+23:34:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Infinity' cleared
+23:34:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Artis' (29 of 40)
+23:35:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 111 ms
+23:35:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Artis' applied after 1447 ms
+23:35:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 13 card(s) on screen
+23:35:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Artis': 13 card(s): 13 with a price, 13 with a rating, 13 with a printed discount, 12 with a delivery line, 0 with no main offer
+23:35:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 108 ms
+23:35:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Artis' cleared
+23:35:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'PIONEER' (30 of 40)
+23:35:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 109 ms
+23:35:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PIONEER' applied after 1350 ms
+23:35:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:35:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PIONEER': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:35:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 104 ms
+23:35:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'PIONEER' cleared
+23:35:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Bowers & Wilkins' (31 of 40)
+23:35:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 111 ms
+23:35:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bowers & Wilkins' applied after 1351 ms
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 8 card(s) on screen
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bowers & Wilkins': 8 card(s): 8 with a price, 8 with a rating, 4 with a printed discount, 8 with a delivery line, 0 with no main offer
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 110 ms
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Bowers & Wilkins' cleared
+23:35:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Mackie' (32 of 40)
+23:35:21 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 115 ms
+23:35:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mackie' applied after 1514 ms
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mackie': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 109 ms
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Mackie' cleared
+23:35:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'AKAI' (33 of 40)
+23:35:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 110 ms
+23:35:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'AKAI' applied after 1391 ms
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 14 card(s) on screen
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'AKAI': 14 card(s): 14 with a price, 14 with a rating, 14 with a printed discount, 13 with a delivery line, 0 with no main offer
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 110 ms
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'AKAI' cleared
+23:35:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Altec Lansing' (34 of 40)
+23:35:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 110 ms
+23:35:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Altec Lansing' applied after 1522 ms
+23:35:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:35:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Altec Lansing': 16 card(s): 16 with a price, 16 with a rating, 3 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:35:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 114 ms
+23:35:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Altec Lansing' cleared
+23:35:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Focal' (35 of 40)
+23:35:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 121 ms
+23:35:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Focal' applied after 1391 ms
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Focal': 16 card(s): 16 with a price, 14 with a rating, 10 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 114 ms
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Focal' cleared
+23:35:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Ant Esports' (36 of 40)
+23:35:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 114 ms
+23:35:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ant Esports' applied after 1412 ms
+23:35:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 10 card(s) on screen
+23:35:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ant Esports': 10 card(s): 10 with a price, 8 with a rating, 10 with a printed discount, 7 with a delivery line, 0 with no main offer
+23:35:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:35:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:35:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:35:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 108 ms
+23:35:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ant Esports' cleared
+23:35:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'KEF' (37 of 40)
+23:35:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 119 ms
+23:35:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'KEF' applied after 1464 ms
+23:36:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:36:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'KEF': 16 card(s): 16 with a price, 14 with a rating, 9 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:36:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:36:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:36:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:36:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 114 ms
+23:36:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'KEF' cleared
+23:36:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'GOVO' (38 of 40)
+23:36:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 117 ms
+23:36:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'GOVO' applied after 1403 ms
+23:36:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:36:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'GOVO': 16 card(s): 14 with a price, 15 with a rating, 14 with a printed discount, 13 with a delivery line, 0 with no main offer
+23:36:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:36:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:36:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:36:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 116 ms
+23:36:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'GOVO' cleared
+23:36:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Jabra' (39 of 40)
+23:36:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 494 ms
+23:36:13 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Jabra' applied after 1370 ms
+23:36:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:36:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Jabra': 16 card(s): 16 with a price, 15 with a rating, 12 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 121 ms
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Jabra' cleared
+23:36:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTION 'Ultimate Ears' (40 of 40)
+23:36:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 116 ms
+23:36:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ultimate Ears' applied after 1383 ms
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 16 card(s) on screen
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ultimate Ears': 16 card(s): 14 with a price, 16 with a rating, 11 with a printed discount, 14 with a delivery line, 0 with no main offer
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Within safeClick method
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Cleared 'Brands' (the Clear link is gone)
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] clearBlockers took 117 ms
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] 'Ultimate Ears' cleared
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] DONE: 40 option(s) read, not applied: [], dropped (no longer listed): []
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Saved what was read to collected\Speaker__Brands.json
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'JBL': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'boAt': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Bose': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Sony': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'ZEBRONICS': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Portronics': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'PHILIPS': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Tribit': 13 of 13 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Logitech': 10 of 10 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'YAMAHA': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Mivi': 5 of 5 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'amazon basics': 10 of 10 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Creative': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Edifier': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Soundcore': 9 of 9 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Klipsch': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Sonos': 22 of 22 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'pTron': 15 of 15 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Ahuja': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Polk Audio': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Bang & Olufsen': 14 of 14 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'BLAUPUNKT': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Intex': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Audio-Technica': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Carvaan': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'LG': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'UBON': 9 of 9 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Infinity': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Artis': 13 of 13 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'PIONEER': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Bowers & Wilkins': 8 of 8 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Mackie': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'AKAI': 13 of 14 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Speaker Brands 'AKAI': do not fit: Plug-in Speaker
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Altec Lansing': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Focal': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Ant Esports': 10 of 10 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'KEF': 15 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Speaker Brands 'KEF': do not fit: KW1 Wireless Subwoofer Adapter Kit, KW1TXRX
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'GOVO': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Jabra': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] CHECK Speaker Brands 'Ultimate Ears': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] OPTIONS SUMMARY Speaker Brands: 40 option(s) judged, 38 passed, 2 failed [AKAI (13 of 14) | KEF (15 of 16)]; ignored by the list: none; not applied: none; dropped (no longer listed): none
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55] Finished 'brandsFilterCheckedOnTheCards': failed in 375181 ms
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55]   The following asserts failed:
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55]   	Speaker Brands 'AKAI': the share that fits must be at least 1.0. Not fitting: Plug-in Speaker expected [true] but found [false],
+23:36:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Speaker_23-29-55 - [brandsFilterCheckedOnTheCards_Speaker_23-29-55]   	Speaker Brands 'KEF': the share that fits must be at least 1.0. Not fitting: KW1 Wireless Subwoofer Adapter Kit, KW1TXRX expected [true] but found [false]

@@ -1,0 +1,18 @@
+23:34:30 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+23:34:30 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - WebDriverManager: chromedriver setup OK
+23:34:32 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - chrome started for thread: 81
+23:34:32 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] TEST: Tablet: price, M.R.P. and printed discount of each card agree
+23:34:32 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] ==================== RULE: Tablet card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+23:34:33 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Opening amazon Landing page
+23:34:33 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] clearBlockers took 133 ms
+23:34:33 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Within safeFindElement method
+23:34:35 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+23:34:36 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Giving input within the search bar
+23:34:36 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Within safeClick method
+23:34:39 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+23:34:39 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Clicking on the submit in the search bar
+23:34:39 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] clearBlockers took 256 ms
+23:34:39 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] SEARCH 'Tablet' -> https://www.amazon.in/s?k=Tablet&crid=12VEFTCKWXHFN&sprefix=%2Caps%2C278&ref=nb_sb_noss
+23:34:47 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] 16 card(s) on screen
+23:34:47 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] Saved what was read to collected\Tablet__Card_self-check.json
+23:34:47 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_23-34-30 - [cardSelfCheck_Tablet_23-34-30] CHECK Tablet card self-check: 16 of 16 judged fit (needs at least 1.0), 0 show no value

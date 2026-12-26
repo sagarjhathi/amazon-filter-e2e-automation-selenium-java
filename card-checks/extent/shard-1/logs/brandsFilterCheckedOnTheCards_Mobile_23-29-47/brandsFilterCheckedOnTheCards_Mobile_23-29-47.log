@@ -1,0 +1,549 @@
+23:29:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+23:29:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - WebDriverManager: chromedriver setup OK
+23:30:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - chrome started for thread: 35
+23:30:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] TEST: Mobile: Brands filter, checked on the cards
+23:30:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] ==================== RULE: Mobile Brands: every option is applied; the brand, or a known alias of it, is a whole word of the card's title; at least 100% of the cards must fit ====================
+23:30:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Opening amazon Landing page
+23:30:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 181 ms
+23:30:01 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+23:30:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Giving input within the search bar
+23:30:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+23:30:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicking on the submit in the search bar
+23:30:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 286 ms
+23:30:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] SEARCH 'Mobile' -> https://www.amazon.in/s?k=Mobile&crid=P8L26UM9LHXC&sprefix=%2Caps%2C211&ref=nb_sb_noss
+23:30:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within filterCheckUnderList method
+23:30:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found the Filter within the filter check List
+23:30:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Brands' options on the page: [Samsung | realme | OnePlus | Apple | OPPO | Xiaomi | Motorola | Nokia | Tecno | vivo | Infinix | Google | Redmi | POCO | Micromax | Itel | Nothing | JIO | Lava | Karbonn | HONOR | Snexian | HMD | PHILIPS]
+23:30:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] FILTER 'Brands': checking 24 of 24 option(s)
+23:30:09 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Samsung' (1 of 24)
+23:30:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 108 ms
+23:30:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Samsung' applied after 1629 ms
+23:30:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:30:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Samsung': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:30:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:30:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:30:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:30:36 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] The Clear link of 'Brands' did not go.
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: clicking the selected 'Samsung' again to uncheck it
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getfilterByTypeAndName method
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClickBooleanWithScreenShot method
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:36 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:37 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Samsung'] (try 1 of 3)
+23:30:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:30:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:41 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Samsung'] (try 2 of 3)
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Samsung'] (try 3 of 3)
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:30:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='Samsung']
+23:30:46 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: the click on 'Samsung' did not go through
+23:30:46 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Reloading the results page.
+23:30:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 150 ms
+23:30:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Samsung' cleared
+23:30:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'realme' (2 of 24)
+23:30:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 74 ms
+23:30:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'realme' applied after 1350 ms
+23:30:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 17 card(s) on screen
+23:30:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'realme': 17 card(s): 17 with a price, 16 with a rating, 17 with a printed discount, 17 with a delivery line, 0 with no main offer
+23:30:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:30:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:31:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:31:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:31:11 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] The Clear link of 'Brands' did not go.
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: clicking the selected 'realme' again to uncheck it
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getfilterByTypeAndName method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClickBooleanWithScreenShot method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:13 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='realme'] (try 1 of 3)
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:16 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='realme'] (try 2 of 3)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='realme'] (try 3 of 3)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:20 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='realme']
+23:31:20 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: the click on 'realme' did not go through
+23:31:20 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Reloading the results page.
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 147 ms
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'realme' cleared
+23:31:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'OnePlus' (3 of 24)
+23:31:24 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 122 ms
+23:31:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OnePlus' applied after 1274 ms
+23:31:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Card pictures: the limit of 40 for this test is reached, no more are saved
+23:31:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:31:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OnePlus': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:31:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2): ElementClickInterceptedException
+23:31:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Could not click By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 2 of 2): ElementClickInterceptedException
+23:31:33 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 2 attempts - By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear']
+23:31:43 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] The Clear link of 'Brands' did not go.
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: clicking the selected 'OnePlus' again to uncheck it
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getfilterByTypeAndName method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClickBooleanWithScreenShot method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:44 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='OnePlus'] (try 1 of 3)
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:48 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='OnePlus'] (try 2 of 3)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Refreshed the page before trying again
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cannot click By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='OnePlus'] (try 3 of 3)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getAppliedfilterByTypeAndName method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within getMoreButtonByFilterTypeAndName method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within smoothScrollToElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeFindElement method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Found By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Successfully scrolled to element: By.xpath: //a[@aria-label='See more, Brands']
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:31:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //a[@aria-label='See more, Brands'] (try 1 of 2)
+23:31:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Skipping click action: element not clickable after 3 attempts - By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Brands']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base a-text-bold' and text()='OnePlus']
+23:31:53 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Backup: the click on 'OnePlus' did not go through
+23:31:53 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Reloading the results page.
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 137 ms
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OnePlus' cleared
+23:31:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Apple' (4 of 24)
+23:31:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 108 ms
+23:31:58 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Apple' applied after 1752 ms
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 22 card(s) on screen
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Apple': 22 card(s): 22 with a price, 20 with a rating, 18 with a printed discount, 22 with a delivery line, 0 with no main offer
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 89 ms
+23:32:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Apple' cleared
+23:32:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'OPPO' (5 of 24)
+23:32:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 88 ms
+23:32:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OPPO' applied after 1476 ms
+23:32:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:32:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OPPO': 16 card(s): 16 with a price, 14 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 86 ms
+23:32:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'OPPO' cleared
+23:32:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Xiaomi' (6 of 24)
+23:32:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 95 ms
+23:32:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Xiaomi' applied after 1442 ms
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Xiaomi': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 82 ms
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Xiaomi' cleared
+23:32:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Motorola' (7 of 24)
+23:32:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 104 ms
+23:32:23 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Motorola' applied after 1956 ms
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Motorola': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 126 ms
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Motorola' cleared
+23:32:27 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Nokia' (8 of 24)
+23:32:30 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 90 ms
+23:32:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nokia' applied after 1421 ms
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nokia': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 125 ms
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nokia' cleared
+23:32:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Tecno' (9 of 24)
+23:32:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 93 ms
+23:32:40 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Tecno' applied after 1599 ms
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 13 card(s) on screen
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Tecno': 13 card(s): 13 with a price, 11 with a rating, 13 with a printed discount, 13 with a delivery line, 0 with no main offer
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 110 ms
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Tecno' cleared
+23:32:43 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'vivo' (10 of 24)
+23:32:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 84 ms
+23:32:47 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'vivo' applied after 1546 ms
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'vivo': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 107 ms
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'vivo' cleared
+23:32:51 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Infinix' (11 of 24)
+23:32:54 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 88 ms
+23:32:55 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Infinix' applied after 1403 ms
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 15 card(s) on screen
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Infinix': 15 card(s): 14 with a price, 15 with a rating, 14 with a printed discount, 14 with a delivery line, 0 with no main offer
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 92 ms
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Infinix' cleared
+23:33:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Google' (12 of 24)
+23:33:03 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 101 ms
+23:33:04 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Google' applied after 1462 ms
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Google': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 94 ms
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Google' cleared
+23:33:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Redmi' (13 of 24)
+23:33:10 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 94 ms
+23:33:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Redmi' applied after 1508 ms
+23:33:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Redmi': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:14 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 95 ms
+23:33:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Redmi' cleared
+23:33:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'POCO' (14 of 24)
+23:33:17 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 102 ms
+23:33:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'POCO' applied after 1603 ms
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'POCO': 16 card(s): 16 with a price, 16 with a rating, 15 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 103 ms
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'POCO' cleared
+23:33:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Micromax' (15 of 24)
+23:33:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 90 ms
+23:33:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Micromax' applied after 1319 ms
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 7 card(s) on screen
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Micromax': 7 card(s): 6 with a price, 7 with a rating, 2 with a printed discount, 3 with a delivery line, 1 with no main offer
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 90 ms
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Micromax' cleared
+23:33:28 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Itel' (16 of 24)
+23:33:31 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 94 ms
+23:33:32 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Itel' applied after 1336 ms
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Itel': 16 card(s): 16 with a price, 8 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 91 ms
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Itel' cleared
+23:33:35 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Nothing' (17 of 24)
+23:33:38 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 97 ms
+23:33:39 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nothing' applied after 1473 ms
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nothing': 16 card(s): 16 with a price, 15 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 98 ms
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Nothing' cleared
+23:33:42 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'JIO' (18 of 24)
+23:33:45 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 105 ms
+23:33:46 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'JIO' applied after 1360 ms
+23:33:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 14 card(s) on screen
+23:33:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'JIO': 14 card(s): 14 with a price, 14 with a rating, 13 with a printed discount, 14 with a delivery line, 0 with no main offer
+23:33:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:49 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 103 ms
+23:33:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'JIO' cleared
+23:33:50 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Lava' (19 of 24)
+23:33:52 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 99 ms
+23:33:53 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Lava' applied after 1346 ms
+23:33:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:33:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Lava': 16 card(s): 16 with a price, 16 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:33:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:33:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:33:56 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:33:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 110 ms
+23:33:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Lava' cleared
+23:33:57 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Karbonn' (20 of 24)
+23:33:59 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 103 ms
+23:34:00 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Karbonn' applied after 1334 ms
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 6 card(s) on screen
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Karbonn': 6 card(s): 6 with a price, 5 with a rating, 6 with a printed discount, 6 with a delivery line, 0 with no main offer
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 104 ms
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Karbonn' cleared
+23:34:02 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'HONOR' (21 of 24)
+23:34:05 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 101 ms
+23:34:06 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HONOR' applied after 1326 ms
+23:34:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 2 card(s) on screen
+23:34:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HONOR': 2 card(s): 2 with a price, 2 with a rating, 2 with a printed discount, 2 with a delivery line, 0 with no main offer
+23:34:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:34:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:07 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 93 ms
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HONOR' cleared
+23:34:08 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'Snexian' (22 of 24)
+23:34:11 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 109 ms
+23:34:12 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Snexian' applied after 1383 ms
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Snexian': 16 card(s): 16 with a price, 12 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 98 ms
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'Snexian' cleared
+23:34:15 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'HMD' (23 of 24)
+23:34:18 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 104 ms
+23:34:19 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HMD' applied after 1417 ms
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HMD': 16 card(s): 16 with a price, 11 with a rating, 16 with a printed discount, 16 with a delivery line, 0 with no main offer
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 110 ms
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'HMD' cleared
+23:34:22 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTION 'PHILIPS' (24 of 24)
+23:34:25 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 109 ms
+23:34:26 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'PHILIPS' applied after 1361 ms
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 16 card(s) on screen
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'PHILIPS': 16 card(s): 15 with a price, 16 with a rating, 12 with a printed discount, 16 with a delivery line, 1 with no main offer
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Within safeClick method
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Clicked By.xpath: //div[@id='s-refinements']//div[@role='group'][div[@role='heading']/span[normalize-space(.)='Brands']]//a[normalize-space(.)='Clear'] (try 1 of 2)
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Cleared 'Brands' (the Clear link is gone)
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] clearBlockers took 103 ms
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] 'PHILIPS' cleared
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] DONE: 24 option(s) read, not applied: [], dropped (no longer listed): []
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Saved what was read to collected\Mobile__Brands.json
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Samsung': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'realme': 17 of 17 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'OnePlus': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Apple': 21 of 22 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Mobile Brands 'Apple': do not fit: 40W Dynamic Power Adapter with 60W Max
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'OPPO': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Xiaomi': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Motorola': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Nokia': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Tecno': 13 of 13 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'vivo': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Infinix': 15 of 15 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Google': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Redmi': 15 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Mobile Brands 'Redmi': do not fit: Radmi Note 14 Pro+ 5G (Spectre Blue, 8GB RAM+ 256G
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'POCO': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Micromax': 7 of 7 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Itel': 15 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] WARN  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Mobile Brands 'Itel': do not fit: it5027 Slim with 2.4" Big Display, 1200 mAh Batter
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Nothing': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'JIO': 14 of 14 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Lava': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Karbonn': 6 of 6 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'HONOR': 2 of 2 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'Snexian': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'HMD': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] CHECK Mobile Brands 'PHILIPS': 16 of 16 judged fit (needs at least 1.0), 0 show no value
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] OPTIONS SUMMARY Mobile Brands: 24 option(s) judged, 21 passed, 3 failed [Apple (21 of 22) | Redmi (15 of 16) | Itel (15 of 16)]; ignored by the list: none; not applied: none; dropped (no longer listed): none
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47] Finished 'brandsFilterCheckedOnTheCards': failed in 269349 ms
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47]   The following asserts failed:
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47]   	Mobile Brands 'Apple': the share that fits must be at least 1.0. Not fitting: 40W Dynamic Power Adapter with 60W Max expected [true] but found [false],
+23:34:29 [TestNG-PoolService-2] INFO  brandsFilterCheckedOnTheCards_Mobile_23-29-47 - [brandsFilterCheckedOnTheCards_Mobile_23-29-47]   	Mobile Brands 'Redmi': the share that fits must be at least 1.0. Not fitting: Radmi Note 14 Pro+ 5G (Spectre Blue, 8GB RAM+ 256G expected [true] but found [false],
