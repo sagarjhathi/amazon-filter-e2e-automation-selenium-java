@@ -1,0 +1,15 @@
+00:01:23 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:01:23 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - WebDriverManager: chromedriver setup OK
+00:01:25 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - chrome started for thread: 34
+00:01:26 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Opening amazon Landing page
+00:01:26 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Within safeFindElement method
+00:01:31 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Element not found for By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:01:33 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Refreshed the page before trying again
+00:01:33 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Found By.xpath: //a[@id='nav-logo-sprites'] (try 2 of 2)
+00:01:33 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] clearBlockers took 20 ms
+00:01:33 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Giving input within the search bar
+00:01:33 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Within safeClick method
+00:01:36 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:01:36 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] Clicking on the submit in the search bar
+00:01:36 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23] clearBlockers took 52 ms
+00:01:47 [TestNG-test-Test-1] WARN  verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23 - [verifyingGetItIn2DaysFilterFunctionality_Laptop_00-01-23]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.

@@ -1,0 +1,20 @@
+00:56:44 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:56:45 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - WebDriverManager: chromedriver setup OK
+00:56:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - chrome started for thread: 60
+00:56:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] TEST: Headphones: price, M.R.P. and printed discount of each card agree
+00:56:47 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] ==================== RULE: Headphones card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+00:56:48 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Opening amazon Landing page
+00:56:48 [TestNG-PoolService-1] WARN  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Captcha detected. Attempt 1
+00:56:52 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] clearBlockers took 3946 ms
+00:56:52 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Within safeFindElement method
+00:56:52 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:56:52 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Giving input within the search bar
+00:56:52 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Within safeClick method
+00:56:55 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:56:55 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Clicking on the submit in the search bar
+00:56:55 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] clearBlockers took 139 ms
+00:56:55 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] SEARCH 'Headphones' -> https://www.amazon.in/s?k=Headphones&crid=5NKPHU95OSUP&sprefix=h%2Caps%2C197&ref=nb_sb_noss_2
+00:57:01 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] 16 card(s) on screen
+00:57:01 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Saved what was read to collected\Headphones__Card_self-check.json
+00:57:01 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] CHECK Headphones card self-check: 16 of 16 judged fit (needs at least 1.0), 0 show no value
+00:57:01 [TestNG-PoolService-1] INFO  cardSelfCheck_Headphones_00-56-44 - [cardSelfCheck_Headphones_00-56-44] Finished 'cardSelfCheck': passed in 13878 ms

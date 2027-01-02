@@ -1,0 +1,15 @@
+00:00:38 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:00:38 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - WebDriverManager: chromedriver setup OK
+00:00:41 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - chrome started for thread: 36
+00:00:42 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Opening amazon Landing page
+00:00:42 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Within safeFindElement method
+00:00:47 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Element not found for By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:00:48 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Refreshed the page before trying again
+00:00:48 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Found By.xpath: //a[@id='nav-logo-sprites'] (try 2 of 2)
+00:00:48 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] clearBlockers took 9 ms
+00:00:49 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Giving input within the search bar
+00:00:49 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Within safeClick method
+00:00:56 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:00:56 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] Clicking on the submit in the search bar
+00:00:57 [TestNG-test-Test-3] INFO  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38] clearBlockers took 86 ms
+00:01:07 [TestNG-test-Test-3] WARN  verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38 - [verifyingGetItByTomorrowFilterFunctionality_Laptop_00-00-38]   Filter option 'Get It by Tomorrow' does not exist. Skipping the test.

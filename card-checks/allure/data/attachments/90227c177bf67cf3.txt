@@ -1,0 +1,19 @@
+00:54:49 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:54:49 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - WebDriverManager: chromedriver setup OK
+00:54:52 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - chrome started for thread: 82
+00:54:52 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] TEST: Tablet: price, M.R.P. and printed discount of each card agree
+00:54:52 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] ==================== RULE: Tablet card self-check: (M.R.P. - price) / M.R.P. rounds to the printed discount; at least 100% of the cards must agree ====================
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Opening amazon Landing page
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] clearBlockers took 55 ms
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Within safeFindElement method
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Found By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Giving input within the search bar
+00:54:54 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Within safeClick method
+00:54:57 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:54:57 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Clicking on the submit in the search bar
+00:54:57 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] clearBlockers took 91 ms
+00:54:57 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] SEARCH 'Tablet' -> https://www.amazon.in/s?k=Tablet&ref=nb_sb_noss
+00:55:01 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] 16 card(s) on screen
+00:55:01 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Saved what was read to collected\Tablet__Card_self-check.json
+00:55:01 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] CHECK Tablet card self-check: 15 of 15 judged fit (needs at least 1.0), 1 show no value
+00:55:01 [TestNG-PoolService-2] INFO  cardSelfCheck_Tablet_00-54-49 - [cardSelfCheck_Tablet_00-54-49] Tablet card self-check: not judged (no value): Samsung Galaxy Tab A11+ [Smartchoice], 1

@@ -1,0 +1,15 @@
+00:01:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:01:48 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - WebDriverManager: chromedriver setup OK
+00:01:50 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - chrome started for thread: 34
+00:01:50 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Opening amazon Landing page
+00:01:50 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Within safeFindElement method
+00:01:55 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Element not found for By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:01:58 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Refreshed the page before trying again
+00:01:58 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Found By.xpath: //a[@id='nav-logo-sprites'] (try 2 of 2)
+00:01:58 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] clearBlockers took 8 ms
+00:01:58 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Giving input within the search bar
+00:01:58 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Within safeClick method
+00:02:01 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:02:01 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] Clicking on the submit in the search bar
+00:02:01 [TestNG-test-Test-1] INFO  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48] clearBlockers took 120 ms
+00:02:11 [TestNG-test-Test-1] WARN  verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48 - [verifyingGetItIn2DaysFilterFunctionality_Tablet_00-01-48]  Filter option 'Get It in 2 Days' does not exist. Skipping the test.

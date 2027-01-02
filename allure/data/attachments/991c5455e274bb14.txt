@@ -1,0 +1,46 @@
+00:00:40 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - No existing WebDriver found for current thread. Starting a new one (browser: chrome)...
+00:00:40 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - WebDriverManager: chromedriver setup OK
+00:00:42 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - chrome started for thread: 35
+00:00:42 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Opening amazon Landing page
+00:00:42 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within safeFindElement method
+00:00:48 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Element not found for By.xpath: //a[@id='nav-logo-sprites'] (try 1 of 2)
+00:00:54 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Refreshed the page before trying again
+00:00:55 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Found By.xpath: //a[@id='nav-logo-sprites'] (try 2 of 2)
+00:00:55 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] clearBlockers took 23 ms
+00:00:55 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Giving input within the search bar
+00:00:55 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within safeClick method
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Clicked By.xpath: //input[@id='nav-search-submit-button'] (try 1 of 2)
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Clicking on the submit in the search bar
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] clearBlockers took 10 ms
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within validateDeliveryFilterOptionsWithResult method
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within safeClick method
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Clicked By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It Today'] (try 1 of 2)
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within getMoreButtonByFilterTypeAndName method
+00:00:58 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Clicked on By.xpath: //span[@class='a-size-base a-color-base puis-bold-weight-text' and text()='Delivery Day']/parent::div/following-sibling::ul//span[@class='a-size-base a-color-base' and text()='Get It Today']
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Within safeFindElements 
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Found 16 elements for By.xpath: //div[@class='a-section a-spacing-small a-spacing-top-small'] (try 1 of 2)
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Created hashset with required data to assert with Within validateDeliveryFilterOptionsWithResult method
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] this is the set  [Today, 2 Jan]
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Card 9 does not fit 'Get It By Today': Lenovo Yoga Slim 7 Smartchoice Aura Edition Intel Evo Core Ultra 7 256V (16GB RAM/512GB SSD/14 (35.5cm)/WUXGA OLED/Copilot+ PC/Windows 11/MSO 365 Basic+Office 24/Seashell/1.19Kg), 83JX00H2IN AI Laptop
+4.4
+(38)
+₹1,55,490
+M.R.P:
+₹2,46,490 (37% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 4 Jan
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Delivery cards for 'Get It By Today': 16 judged, 1 do not fit, 0 not judged (no delivery line): []
+00:01:00 [TestNG-test-Test-2] INFO  verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40 - [verifyingGetItByTodayFilterFunctionality_Laptop_00-00-40] Asserting delivery filter: isValid=false, index=9, text=1 of 16 cards do not show an allowed day for 'Get It By Today': #9: Lenovo Yoga Slim 7 Smartchoice Aura Edition Intel Evo Core Ultra 7 256V (16GB RAM/512GB SSD/14 (35.5cm)/WUXGA OLED/Copilot+ PC/Windows 11/MSO 365 Basic+Office 24/Seashell/1.19Kg), 83JX00H2IN AI Laptop
+4.4
+(38)
+₹1,55,490
+M.R.P:
+₹2,46,490 (37% off)
+Save extra with No Cost EMI
+FREE delivery Mon, 4 Jan
+Or fastest delivery Tomorrow 8 am - 12 pm
+Service: Device Setup
+Add to cart
